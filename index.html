@@ -11,25 +11,59 @@
 main{max-width:1060px;margin:auto;padding:30px 22px 50px}header{margin:26px 0 24px}h1{font-size:clamp(1.85rem,5vw,3.35rem);line-height:1.15;max-width:18em;margin:.2em 0 .38em}h2{font-size:1.24rem;margin:0 0 .35rem}p{margin:.45em 0;color:var(--muted)}a{color:var(--cyan)}.brand{color:var(--cyan);font-weight:800;letter-spacing:.12em}
 .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}.panel,details{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:20px;min-width:0}.chart{position:relative;margin:18px 0 14px;height:180px;border-radius:10px;background:repeating-linear-gradient(0deg,transparent 0 35px,#26395b 36px 37px),#0a142a}.chart canvas{width:100%;height:100%;display:block}
 label,legend{font-weight:650}select,input,button{font:inherit;color:inherit}select,input{width:100%;background:#101832;border:1px solid #4b5c83;border-radius:9px;padding:8px 10px}fieldset{border:0;padding:0;margin:12px 0}.side{display:flex;gap:18px}.side input{width:auto}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--cyan);color:#07172b;font-weight:750}button.secondary{background:#29385d;color:var(--text)}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid var(--violet);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.metrics div{padding:8px 10px;background:#0d162c;border-radius:9px}.metrics dt{font-size:.83rem;color:var(--muted)}.metrics dd{margin:0;font-variant-numeric:tabular-nums}.loss{color:var(--loss)}.gain{color:var(--cyan)}#message{min-height:1.6em}details{margin-top:16px}summary{cursor:pointer;font-weight:700}footer{margin-top:16px;font-size:.86rem;color:var(--muted)}[hidden]{display:none!important}@media(max-width:690px){.layout{grid-template-columns:minmax(0,1fr)}main{padding:18px 14px 34px}.chart{height:150px}}
+.start-practice,.chart-hint{display:none}
+@media(max-width:690px){
+  main{padding:12px 12px 28px}
+  header{margin:4px 0 14px}
+  h1{font-size:clamp(1.4rem,6vw,1.85rem)}
+  header p{font-size:.9rem;line-height:1.45}
+  header a{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem}
+  header .start-practice{display:inline-flex;margin-right:12px;padding:0 12px;border-radius:9px;background:var(--cyan);color:#07172b;font-weight:750;text-decoration:none}
+  .layout{gap:10px}
+  .panel,details{padding:12px;border-radius:14px}
+  .market-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .market-settings p{margin:0;color:inherit;min-width:0}
+  .market-settings label{font-size:.85rem}
+  select,input,button{min-height:44px}
+  select,input{font-size:16px}
+  select{padding-inline:6px}
+  .side label{display:flex;align-items:center;gap:6px;min-height:44px}
+  .side input{min-height:0}
+  #scenario-note,.chart-hint{font-size:.82rem;line-height:1.35}
+  .chart{height:88px;margin:8px 0}
+  .chart-hint:not([hidden]){display:block}
+  .metrics{gap:6px;margin:8px 0}
+  .metrics div{padding:5px 8px}
+  .metrics dd{font-size:.92rem}
+  .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .controls label{min-width:0;font-size:.8rem}
+  .controls input{padding-inline:6px}
+  .actions{gap:8px}
+  #order-heading{scroll-margin-top:12px}
+  #restart{font-size:.85rem}
+}
 </style>
 </head>
 <body>
 <main>
-<header><div class="brand">HAIYI FX</div><h1>在用真錢之前，先練習風險</h1><p>公開練習版・用示範行情和虛擬資金，從不同市場情境練習停損、停利與復盤。</p><a href="./campaign.html">了解 HAIYI FX 募資計畫</a></header>
+<header><div class="brand">HAIYI FX</div><h1>在用真錢之前，先練習風險</h1><p>公開練習版・用示範行情和虛擬資金，從不同市場情境練習停損、停利與復盤。</p><a class="start-practice" href="#order-heading">開始第一筆模擬</a><a href="./campaign.html">了解 HAIYI FX 募資計畫</a></header>
 <div class="layout">
 <section class="panel" aria-labelledby="market-heading">
 <h2 id="market-heading">示範行情</h2>
-<label for="market">選擇練習商品</label>
-<select id="market"><option value="eur">EUR/USD 歐元／美元</option><option value="gold">XAU/USD 黃金／美元</option></select>
+<div class="market-settings">
+<div><label for="market">選擇練習商品</label>
+<select id="market"><option value="eur">EUR/USD 歐元／美元</option><option value="gold">XAU/USD 黃金／美元</option></select></div>
 <p><label for="scenario">選擇練習情境</label>
 <select id="scenario"><option value="reversal">回升後反轉</option><option value="trend">趨勢延伸</option><option value="range">區間震盪</option></select></p>
+</div>
 <p id="scenario-note"></p>
 <div class="chart"><canvas id="chart" width="800" height="360" role="img" aria-label="目前練習的示範價走勢"></canvas></div>
+<p class="chart-hint" id="chart-hint">目前只有第一筆行情。送出模擬單後，按「下一筆示範行情」畫出走勢。</p>
 <dl class="metrics"><div><dt>示範中間價</dt><dd id="mid"></dd></div><div><dt>買賣價差</dt><dd id="spread"></dd></div><div><dt>每輪虛擬起始資金</dt><dd>US$10,000.00</dd></div><div><dt>練習進度</dt><dd id="progress"></dd></div></dl>
 <button class="secondary" id="restart" type="button">重新練習</button>
 </section>
 <section class="panel" aria-labelledby="order-heading">
-<h2 id="order-heading">完成第一筆模擬</h2>
+<h2 id="order-heading" tabindex="-1">完成第一筆模擬</h2>
 <form id="order">
 <fieldset id="input-fields"><legend>交易設定</legend>
 <div class="side"><label><input type="radio" name="side" value="buy" checked> 買入</label><label><input type="radio" name="side" value="sell"> 賣出</label></div>
@@ -129,6 +163,7 @@ function render() {
     $("realized-r").textContent = (result.pnl/result.trade.risk).toFixed(2) + " R";
     $("reason").textContent = result.reason;
   }
+  $("chart-hint").hidden = tick > 0;
   renderChart();
 }
 function exitPrice(trade) { return trade.side === "buy" ? quote().bid : quote().ask; }
