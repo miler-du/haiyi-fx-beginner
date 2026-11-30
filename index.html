@@ -42,42 +42,76 @@ label,legend{font-weight:650}select,input,button{font:inherit;color:inherit}sele
   #order-heading{scroll-margin-top:12px}
   #restart{font-size:.85rem}
 }
+
+.study-launch{margin-left:12px}.phone-bar,.phone-status{display:none}
+#lesson{width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:18px;color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:18px;overflow:auto}
+#lesson::backdrop{background:#060a17bd}.lesson-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.lesson-tabs button[aria-pressed="true"]{background:var(--cyan);color:#07172b}.lesson-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.lesson-actions button,.lesson-tabs button{min-height:44px}
+.candle-demo{margin:12px 0;padding:10px 16px;background:#0a142a;border-radius:12px}.candle-demo figcaption{font-size:.86rem;color:var(--muted)}.candle-diagram{height:132px;position:relative;margin:8px auto;width:min(230px,100%);color:var(--cyan)}.candle-diagram::before,.candle-diagram::after{content:"";position:absolute;background:currentColor;left:27px}.candle-diagram::before{width:2px;top:9px;height:112px}.candle-diagram::after{width:24px;left:16px;top:37px;height:56px;border-radius:2px}.candle-diagram span{position:absolute;left:55px;font-size:.82rem;color:var(--text);line-height:1}.candle-diagram span:nth-child(1){top:3px}.candle-diagram span:nth-child(2){top:31px}.candle-diagram span:nth-child(3){top:87px}.candle-diagram span:nth-child(4){top:115px}
+.sim-details{background:none;border:0;padding:0;margin:0}.sim-details summary{display:none}
+@media(max-width:690px){
+  .phone-ready{padding:10px 12px calc(132px + env(safe-area-inset-bottom))}
+  .phone-ready header{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}.phone-ready header h1,.phone-ready header p,.phone-ready header a,.phone-ready .study-launch,.phone-ready footer,.phone-ready #data-guide{display:none}
+  .phone-ready header::after{content:"新手教學・虛擬資金";color:var(--muted);font-size:.78rem}
+  .phone-ready .layout{display:block}.phone-ready .layout>section{display:none}
+  .phone-ready[data-screen="market"] #market-panel,.phone-ready[data-screen="order"] #order-panel,.phone-ready[data-screen="review"] #order-panel{display:block}
+  .phone-ready[data-screen="order"] #review,.phone-ready[data-screen="review"] #order,.phone-ready[data-screen="review"] #order-heading{display:none}
+  .phone-ready .phone-status{display:block;font-size:.86rem}
+  .phone-ready .chart{height:132px;height:clamp(80px,24dvh,200px)}
+  .phone-ready .chart-hint{display:none}.phone-ready .sim-details summary{display:list-item;min-height:44px;padding:9px 0;font-size:.9rem}
+  .phone-ready #order .actions{display:none}.phone-ready #order #message{font-size:.84rem;margin:.3em 0}.phone-ready #order-panel fieldset{margin:8px 0}
+  .phone-bar{position:fixed;z-index:2;left:0;right:0;bottom:0;background:#0b1328;border-top:1px solid var(--edge);padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:6px}
+  .phone-ready .phone-bar,.phone-bar .phone-actions{display:grid}.phone-actions{grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.phone-actions button{padding-inline:6px}.phone-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.phone-nav button{background:#172340;color:var(--muted);padding:5px 4px}.phone-nav button[aria-current="step"]{color:var(--cyan);background:#233654}
+  #lesson{margin:auto auto max(10px,env(safe-area-inset-bottom));padding:12px;max-height:calc(100dvh - 24px)}.lesson-actions{justify-content:stretch}.lesson-actions button{flex:1}
+}
 </style>
 </head>
 <body>
 <main>
-<header><div class="brand">HAIYI FX</div><h1>在用真錢之前，先練習風險</h1><p>公開練習版・用示範行情和虛擬資金，從不同市場情境練習停損、停利與復盤。</p><a class="start-practice" href="#order-heading">開始第一筆模擬</a><a href="./campaign.html">了解 HAIYI FX 募資計畫</a></header>
+<header><div class="brand">HAIYI FX</div><h1>在用真錢之前，先練習風險</h1><p>公開練習版・用示範行情和虛擬資金，從不同市場情境練習停損、停利與復盤。</p><a href="./campaign.html">了解 HAIYI FX 募資計畫</a><button class="secondary study-launch" id="desktop-study" type="button">外匯與 K 線教學</button></header>
 <div class="layout">
-<section class="panel" aria-labelledby="market-heading">
-<h2 id="market-heading">示範行情</h2>
-<div class="market-settings">
+<section class="panel" id="market-panel" aria-labelledby="market-heading">
+<h2 id="market-heading" tabindex="-1">示範行情</h2>
+<p class="phone-status" id="phone-market-status" role="status" hidden></p>
+<details class="sim-details" id="market-settings-toggle" open><summary>商品、情境與重設</summary><div class="market-settings">
 <div><label for="market">選擇練習商品</label>
 <select id="market"><option value="eur">EUR/USD 歐元／美元</option><option value="gold">XAU/USD 黃金／美元</option></select></div>
 <p><label for="scenario">選擇練習情境</label>
 <select id="scenario"><option value="reversal">回升後反轉</option><option value="trend">趨勢延伸</option><option value="range">區間震盪</option></select></p>
 </div>
-<p id="scenario-note"></p>
+<p id="scenario-note"></p><button class="secondary" id="restart" type="button">重新練習</button></details>
 <div class="chart"><canvas id="chart" width="800" height="360" role="img" aria-label="目前練習的示範價走勢"></canvas></div>
 <p class="chart-hint" id="chart-hint">目前只有第一筆行情。送出模擬單後，按「下一筆示範行情」畫出走勢。</p>
 <dl class="metrics"><div><dt>示範中間價</dt><dd id="mid"></dd></div><div><dt>買賣價差</dt><dd id="spread"></dd></div><div><dt>每輪虛擬起始資金</dt><dd>US$10,000.00</dd></div><div><dt>練習進度</dt><dd id="progress"></dd></div></dl>
-<button class="secondary" id="restart" type="button">重新練習</button>
 </section>
-<section class="panel" aria-labelledby="order-heading">
+<section class="panel" id="order-panel" aria-labelledby="order-heading">
 <h2 id="order-heading" tabindex="-1">完成第一筆模擬</h2>
 <form id="order">
 <fieldset id="input-fields"><legend>交易設定</legend>
 <div class="side"><label><input type="radio" name="side" value="buy" checked> 買入</label><label><input type="radio" name="side" value="sell"> 賣出</label></div>
 <div class="controls"><label>數量（單位）<input id="units" type="number" min="1" max="100" value="10" required></label><label>停損距離（%）<input id="stop" type="number" min="0.1" max="10" step="0.1" value="0.5" required></label><label>停利距離（%）<input id="target" type="number" min="0.1" max="10" step="0.1" value="1" required></label></div>
 </fieldset>
-<dl class="metrics"><div><dt>示範成交價</dt><dd id="entry"></dd></div><div><dt>保證金估算（10:1）</dt><dd id="margin"></dd></div><div><dt>開倉即時點差成本</dt><dd id="cost"></dd></div><div><dt>停損參考價</dt><dd id="stop-price"></dd></div><div><dt>停利參考價</dt><dd id="target-price"></dd></div><div><dt>計畫風險金額（1R）</dt><dd id="planned-risk"></dd></div></dl>
+<details class="sim-details" id="order-estimates" open><summary>成交價、保證金與風險估算</summary><dl class="metrics"><div><dt>示範成交價</dt><dd id="entry"></dd></div><div><dt>保證金估算（10:1）</dt><dd id="margin"></dd></div><div><dt>開倉即時點差成本</dt><dd id="cost"></dd></div><div><dt>停損參考價</dt><dd id="stop-price"></dd></div><div><dt>停利參考價</dt><dd id="target-price"></dd></div><div><dt>計畫風險金額（1R）</dt><dd id="planned-risk"></dd></div></dl></details>
 <div class="actions"><button id="open" type="submit">送出模擬單</button><button id="advance" type="button" disabled>下一筆示範行情</button><button id="close" class="secondary" type="button" disabled>手動平倉</button></div>
 <p id="message" role="status" aria-live="polite"></p>
 </form>
-<div id="review" hidden><h2>交易後回顧</h2><dl class="metrics"><div><dt>出場價</dt><dd id="exit"></dd></div><div><dt>示範損益</dt><dd id="pnl"></dd></div><div><dt>實際損益／計畫風險</dt><dd id="realized-r"></dd></div><div><dt>出場原因</dt><dd id="reason"></dd></div></dl><p>1R 是入場價到預設停損價的價差乘上數量。行情跨過停損或停利價時，依當筆示範買賣價結算，實際損益可能與原計畫不同。</p></div>
+<div id="review" hidden><h2 id="review-heading" tabindex="-1">交易後回顧</h2><dl class="metrics"><div><dt>出場價</dt><dd id="exit"></dd></div><div><dt>示範損益</dt><dd id="pnl"></dd></div><div><dt>實際損益／計畫風險</dt><dd id="realized-r"></dd></div><div><dt>出場原因</dt><dd id="reason"></dd></div></dl><p>1R 是入場價到預設停損價的價差乘上數量。行情跨過停損或停利價時，依當筆示範買賣價結算，實際損益可能與原計畫不同。</p></div>
 </section>
 </div>
 <details id="data-guide"><summary>選讀｜Twelve Data 註冊與練習指南</summary><ol><li>前往 <a href="https://twelvedata.com/" target="_blank" rel="noopener noreferrer">Twelve Data</a>，從 Sign in 進入 Sign up。送出註冊後，開啟確認信完成驗證。</li><li>登入自己的 Dashboard 查看 API 金鑰與方案。金鑰請保留在自己的帳號內，錄影時遮住金鑰、信箱與通知。</li><li>回到本頁，選擇商品，查看點差和保證金，設定停損後送出模擬單。推進示範行情，最後讀取回顧。</li></ol><p>本頁僅使用內建示範行情，不會要求 API 金鑰。<a href="https://support.twelvedata.com/en/articles/5544963-how-do-i-create-a-twelve-data-account" target="_blank" rel="noopener noreferrer">官方註冊步驟</a> · <a href="https://twelvedata.com/pricing" target="_blank" rel="noopener noreferrer">官方方案</a></p></details>
 <footer>教育模擬。沒有實際報價、真實下單或資金往來。示範條件不代表券商交易條件。</footer>
+<div class="phone-bar" aria-label="新手練習操作">
+<div class="phone-actions"><button id="phone-primary" type="button">開始第一筆模擬</button><button class="secondary" id="phone-close" type="button" hidden>手動平倉</button></div>
+<nav class="phone-nav" aria-label="練習頁面"><button type="button" id="phone-market" aria-current="step">看行情</button><button type="button" id="phone-order">設定下單</button><button type="button" id="phone-study">外匯／K 線</button></nav>
+</div>
+<dialog id="lesson" aria-labelledby="lesson-heading">
+<h2 id="lesson-heading">外匯入門</h2>
+<div class="lesson-tabs"><button type="button" class="secondary" id="topic-forex" aria-pressed="true">什麼是外匯？</button><button type="button" class="secondary" id="topic-candle" aria-pressed="false">K 線是什麼？</button></div>
+<section id="forex-lesson"><p>外匯是不同貨幣之間的兌換。<strong>EUR/USD＝1.0824</strong> 表示 1 歐元約值 1.0824 美元。</p><p>買入 EUR/USD 表示你預期歐元相對美元升值；賣出則表示你預期它相對美元貶值。<strong>點差</strong>是同一時間的買價和賣價之差。</p><p>試著先選 EUR/USD，送出一筆模擬單，再推進行情觀察價格和損益。</p></section>
+<section id="candle-lesson" hidden><p>一根 K 線彙整一段時間內的<strong>開盤、最高、最低、收盤</strong>。粗的實體連接開盤和收盤，細的影線延伸到最高和最低。</p>
+<figure class="candle-demo"><figcaption>示意｜收盤高於開盤</figcaption><div class="candle-diagram"><span>最高 1.0850</span><span>收盤 1.0830</span><span>開盤 1.0790</span><span>最低 1.0770</span></div></figure>
+<p>如果收盤低於開盤，收盤就在實體下方。練習畫面目前用折線連接每筆示範價，K 線圖例另外示範開高低收。</p></section>
+<div class="lesson-actions"><a href="./campaign.html" class="lesson-campaign">募資計畫</a><button class="secondary" id="lesson-close" type="button">返回</button><button id="lesson-start" type="button">開始練習</button></div>
+</dialog>
 </main>
 <script>
 "use strict";
@@ -165,6 +199,7 @@ function render() {
   }
   $("chart-hint").hidden = tick > 0;
   renderChart();
+  showPhoneScreen(phoneScreen);
 }
 function exitPrice(trade) { return trade.side === "buy" ? quote().bid : quote().ask; }
 function close(reason) {
@@ -175,9 +210,12 @@ function close(reason) {
   position = null;
   $("message").textContent = "模擬單已結束。請看下方交易回顧。";
   render();
+  if (phoneMedia.matches) showPhoneScreen("review", true);
 }
 function reset() {
+  const returnToMarket = phoneScreen !== "market";
   tick = 0; position = null; result = null;
+  showPhoneScreen("market", returnToMarket);
   $("message").textContent = "先確認示範成交價、點差與保證金。";
   render();
 }
@@ -196,6 +234,7 @@ $("order").addEventListener("submit",event => {
   position = trade;
   $("message").textContent = "模擬單已成交。按「下一筆示範行情」觀察變化。";
   render();
+  if (phoneMedia.matches) showPhoneScreen("market", true);
 });
 $("advance").addEventListener("click",() => {
   if (!position) return;
@@ -209,6 +248,69 @@ $("advance").addEventListener("click",() => {
   else render();
 });
 $("close").addEventListener("click",() => close("手動平倉"));
+const phoneMedia = matchMedia("(max-width:690px)");
+const simulator = document.querySelector("main");
+let phoneScreen = "market";
+
+function showPhoneScreen(screen, focusHeading = false) {
+  phoneScreen = screen;
+  simulator.dataset.screen = screen;
+  const orderScreen = screen !== "market";
+  $("phone-market").setAttribute("aria-current", orderScreen ? "false" : "step");
+  $("phone-order").setAttribute("aria-current", orderScreen ? "step" : "false");
+  $("phone-order").textContent = result ? "交易復盤" : "設定下單";
+  $("phone-order").disabled = Boolean(position);
+  $("phone-close").hidden = !position;
+  $("phone-primary").textContent = {market: position ? "下一筆示範行情" : result ? "查看交易復盤" : "開始第一筆模擬", order:"送出模擬單", review:"重新練習"}[screen];
+  $("phone-primary").disabled = screen === "order" && $("open").disabled;
+  $("phone-market-status").hidden = !position;
+  if (position) $("phone-market-status").textContent = (position.side === "buy" ? "買入" : "賣出") + "已成交 · 進場價 " + formatPrice(position.entry);
+  if (focusHeading && phoneMedia.matches) {
+    const headings = {market:"market-heading",order:"order-heading",review:"review-heading"};
+    $(headings[screen]).focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+}
+
+function configureScreen() {
+  const phone = phoneMedia.matches;
+  $("market-settings-toggle").open = !phone;
+  $("order-estimates").open = !phone;
+  simulator.classList.toggle("phone-ready", phone);
+  showPhoneScreen(result ? "review" : "market");
+}
+
+function showTopic(topic) {
+  const candles = topic === "candle";
+  $("forex-lesson").hidden = candles;
+  $("candle-lesson").hidden = !candles;
+  $("topic-forex").setAttribute("aria-pressed", String(!candles));
+  $("topic-candle").setAttribute("aria-pressed", String(candles));
+}
+
+for (const id of ["desktop-study", "phone-study"]) {
+  $(id).addEventListener("click", () => $("lesson").showModal());
+}
+$("topic-forex").addEventListener("click", () => showTopic("forex"));
+$("topic-candle").addEventListener("click", () => showTopic("candle"));
+$("lesson-close").addEventListener("click", () => $("lesson").close());
+$("lesson-start").addEventListener("click", () => {
+  $("lesson").close();
+  if (phoneMedia.matches) showPhoneScreen("market", true);
+  else $("market-heading").focus();
+});
+$("phone-market").addEventListener("click", () => showPhoneScreen("market", true));
+$("phone-order").addEventListener("click", () => showPhoneScreen(result ? "review" : "order", true));
+$("phone-close").addEventListener("click", () => $("close").click());
+$("phone-primary").addEventListener("click", () => {
+  if (position) $("advance").click();
+  else if (phoneScreen === "review") $("restart").click();
+  else if (result) showPhoneScreen("review", true);
+  else if (phoneScreen === "order") $("order").requestSubmit($("open"));
+  else showPhoneScreen("order", true);
+});
+phoneMedia.addEventListener("change", configureScreen);
+configureScreen();
 reset();
 </script>
 </body>
