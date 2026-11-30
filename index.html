@@ -15,12 +15,15 @@ label,legend{font-weight:650}select,input,button{font:inherit;color:inherit}sele
 </head>
 <body>
 <main>
-<header><div class="brand">HAIYI FX</div><h1>在用真錢之前，先練習風險</h1><p>新手模式・預設使用示範行情與虛擬資金。先看成本，設定停損，再回顧結果。</p></header>
+<header><div class="brand">HAIYI FX</div><h1>在用真錢之前，先練習風險</h1><p>公開練習版・用示範行情和虛擬資金，從不同市場情境練習停損、停利與復盤。</p><a href="./campaign.html">了解 HAIYI FX 募資計畫</a></header>
 <div class="layout">
 <section class="panel" aria-labelledby="market-heading">
 <h2 id="market-heading">示範行情</h2>
 <label for="market">選擇練習商品</label>
 <select id="market"><option value="eur">EUR/USD 歐元／美元</option><option value="gold">XAU/USD 黃金／美元</option></select>
+<p><label for="scenario">選擇練習情境</label>
+<select id="scenario"><option value="reversal">回升後反轉</option><option value="trend">趨勢延伸</option><option value="range">區間震盪</option></select></p>
+<p id="scenario-note"></p>
 <div class="chart"><canvas id="chart" width="800" height="360" role="img" aria-label="目前練習的示範價走勢"></canvas></div>
 <dl class="metrics"><div><dt>示範中間價</dt><dd id="mid"></dd></div><div><dt>買賣價差</dt><dd id="spread"></dd></div><div><dt>每輪虛擬起始資金</dt><dd>US$10,000.00</dd></div><div><dt>練習進度</dt><dd id="progress"></dd></div></dl>
 <button class="secondary" id="restart" type="button">重新練習</button>
@@ -30,13 +33,13 @@ label,legend{font-weight:650}select,input,button{font:inherit;color:inherit}sele
 <form id="order">
 <fieldset id="input-fields"><legend>交易設定</legend>
 <div class="side"><label><input type="radio" name="side" value="buy" checked> 買入</label><label><input type="radio" name="side" value="sell"> 賣出</label></div>
-<div class="controls"><label>數量（單位）<input id="units" type="number" min="1" max="100" value="10" required></label><label>停損距離（%）<input id="stop" type="number" min="0.1" max="10" step="0.1" value="0.5" required></label></div>
+<div class="controls"><label>數量（單位）<input id="units" type="number" min="1" max="100" value="10" required></label><label>停損距離（%）<input id="stop" type="number" min="0.1" max="10" step="0.1" value="0.5" required></label><label>停利距離（%）<input id="target" type="number" min="0.1" max="10" step="0.1" value="1" required></label></div>
 </fieldset>
-<dl class="metrics"><div><dt>示範成交價</dt><dd id="entry"></dd></div><div><dt>保證金估算（10:1）</dt><dd id="margin"></dd></div><div><dt>開倉即時點差成本</dt><dd id="cost"></dd></div><div><dt>停損參考價</dt><dd id="stop-price"></dd></div></dl>
+<dl class="metrics"><div><dt>示範成交價</dt><dd id="entry"></dd></div><div><dt>保證金估算（10:1）</dt><dd id="margin"></dd></div><div><dt>開倉即時點差成本</dt><dd id="cost"></dd></div><div><dt>停損參考價</dt><dd id="stop-price"></dd></div><div><dt>停利參考價</dt><dd id="target-price"></dd></div><div><dt>計畫風險金額（1R）</dt><dd id="planned-risk"></dd></div></dl>
 <div class="actions"><button id="open" type="submit">送出模擬單</button><button id="advance" type="button" disabled>下一筆示範行情</button><button id="close" class="secondary" type="button" disabled>手動平倉</button></div>
 <p id="message" role="status" aria-live="polite"></p>
 </form>
-<div id="review" hidden><h2>交易後回顧</h2><dl class="metrics"><div><dt>出場價</dt><dd id="exit"></dd></div><div><dt>示範損益</dt><dd id="pnl"></dd></div><div><dt>開倉點差成本</dt><dd id="review-cost"></dd></div><div><dt>出場原因</dt><dd id="reason"></dd></div></dl><p>回想你設停損的理由，並比較預計風險和實際結果。示範行情跳過停損價時，會依當筆示範出場價結算。</p></div>
+<div id="review" hidden><h2>交易後回顧</h2><dl class="metrics"><div><dt>出場價</dt><dd id="exit"></dd></div><div><dt>示範損益</dt><dd id="pnl"></dd></div><div><dt>實際損益／計畫風險</dt><dd id="realized-r"></dd></div><div><dt>出場原因</dt><dd id="reason"></dd></div></dl><p>1R 是入場價到預設停損價的價差乘上數量。行情跨過停損或停利價時，依當筆示範買賣價結算，實際損益可能與原計畫不同。</p></div>
 </section>
 </div>
 <details id="data-guide"><summary>選讀｜Twelve Data 註冊與練習指南</summary><ol><li>前往 <a href="https://twelvedata.com/" target="_blank" rel="noopener noreferrer">Twelve Data</a>，從 Sign in 進入 Sign up。送出註冊後，開啟確認信完成驗證。</li><li>登入自己的 Dashboard 查看 API 金鑰與方案。金鑰請保留在自己的帳號內，錄影時遮住金鑰、信箱與通知。</li><li>回到本頁，選擇商品，查看點差和保證金，設定停損後送出模擬單。推進示範行情，最後讀取回顧。</li></ol><p>本頁僅使用內建示範行情，不會要求 API 金鑰。<a href="https://support.twelvedata.com/en/articles/5544963-how-do-i-create-a-twelve-data-account" target="_blank" rel="noopener noreferrer">官方註冊步驟</a> · <a href="https://twelvedata.com/pricing" target="_blank" rel="noopener noreferrer">官方方案</a></p></details>
@@ -49,16 +52,24 @@ const markets = {
   eur: {base:1.0824, spread:0.0002, digits:5},
   gold: {base:2650, spread:0.35, digits:2}
 };
-const moves = [0, 0.002, -0.0015, 0.0038, -0.004, -0.0078, -0.002, 0.006, 0.0108, 0.004];
+const scenarios = {
+  reversal: {moves:[0,.002,-.0015,.0038,-.004,-.0078,-.002,.006,.0108,.004],
+    note:"觀察價格回升後轉弱，對照預設停損和實際出場價。"},
+  trend: {moves:[0,.0018,.0034,.0021,.005,.0078,.0108,.0122,.0117,.0144],
+    note:"觀察價格逐步走高時，停利和提早平倉會帶來什麼差異。"},
+  range: {moves:[0,.0015,-.0012,.0026,-.0021,.0024,-.0017,.0011,-.0014,.0003],
+    note:"價格來回震盪。比較窄幅波動中的點差成本與交易結果。"}
+};
 const startingFunds = 10000;
 const money = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
 let tick = 0;
 let position = null;
 let result = null;
 function market() { return markets[$("market").value]; }
+function scenario() { return scenarios[$("scenario").value]; }
 function quote(index = tick) {
   const {base,spread} = market();
-  const mid = base * (1 + moves[index]);
+  const mid = base * (1 + scenario().moves[index]);
   return {mid,bid:mid-spread/2,ask:mid+spread/2};
 }
 function formatPrice(value) { return value.toFixed(market().digits); }
@@ -66,15 +77,19 @@ function values() {
   const side = new FormData($("order")).get("side");
   const quantity = $("units").valueAsNumber;
   const distance = $("stop").valueAsNumber / 100;
+  const targetDistance = $("target").valueAsNumber / 100;
   const price = quote();
   const entry = side === "buy" ? price.ask : price.bid;
+  const direction = side === "buy" ? 1 : -1;
   return {side, quantity, entry, margin:entry*quantity/10, cost:(price.ask-price.bid)*quantity,
-    stopPrice:entry*(side === "buy" ? 1-distance : 1+distance)};
+    stopPrice:entry*(1-direction*distance), targetPrice:entry*(1+direction*targetDistance),
+    risk:entry*distance*quantity};
 }
 function renderChart() {
   const canvas = $("chart");
   const ctx = canvas.getContext("2d");
   const width = canvas.width, height = canvas.height;
+  const moves = scenario().moves;
   const points = moves.slice(0,tick+1);
   ctx.clearRect(0,0,width,height);
   const y = move => height/2 - move*height/0.033;
@@ -88,16 +103,21 @@ function renderChart() {
 }
 function render() {
   const current = position || result?.trade || values();
-  const valid = Number.isFinite(current.margin) && Number.isFinite(current.stopPrice);
+  const valid = Number.isFinite(current.margin) && Number.isFinite(current.stopPrice)
+    && Number.isFinite(current.targetPrice);
   $("mid").textContent = formatPrice(quote().mid);
   $("spread").textContent = formatPrice(market().spread);
-  $("progress").textContent = (tick+1) + " / " + moves.length;
+  $("progress").textContent = (tick+1) + " / " + scenario().moves.length;
+  $("scenario-note").textContent = scenario().note;
   $("entry").textContent = formatPrice(current.entry);
   $("margin").textContent = valid ? money.format(current.margin) : "—";
   $("cost").textContent = valid ? money.format(current.cost) : "—";
   $("stop-price").textContent = valid ? formatPrice(current.stopPrice) : "—";
+  $("target-price").textContent = valid ? formatPrice(current.targetPrice) : "—";
+  $("planned-risk").textContent = valid ? money.format(current.risk) : "—";
   $("input-fields").disabled = Boolean(position || result);
   $("market").disabled = Boolean(position || result);
+  $("scenario").disabled = Boolean(position || result);
   $("open").disabled = Boolean(position || result) || !valid;
   $("advance").disabled = !position;
   $("close").disabled = !position;
@@ -106,7 +126,7 @@ function render() {
     $("exit").textContent = formatPrice(result.exit);
     $("pnl").textContent = money.format(result.pnl);
     $("pnl").className = result.pnl < 0 ? "loss" : "gain";
-    $("review-cost").textContent = money.format(result.trade.cost);
+    $("realized-r").textContent = (result.pnl/result.trade.risk).toFixed(2) + " R";
     $("reason").textContent = result.reason;
   }
   renderChart();
@@ -128,6 +148,7 @@ function reset() {
 }
 $("order").addEventListener("input",render);
 $("market").addEventListener("change",reset);
+$("scenario").addEventListener("change",reset);
 $("restart").addEventListener("click",reset);
 $("order").addEventListener("submit",event => {
   event.preventDefault();
@@ -146,8 +167,10 @@ $("advance").addEventListener("click",() => {
   tick += 1;
   const exit = exitPrice(position);
   const stopHit = position.side === "buy" ? exit <= position.stopPrice : exit >= position.stopPrice;
+  const targetHit = position.side === "buy" ? exit >= position.targetPrice : exit <= position.targetPrice;
   if (stopHit) close("觸發停損");
-  else if (tick === moves.length-1) close("練習行情結束");
+  else if (targetHit) close("觸發停利");
+  else if (tick === scenario().moves.length-1) close("練習行情結束");
   else render();
 });
 $("close").addEventListener("click",() => close("手動平倉"));
