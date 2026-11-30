@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1024">
+<title>HAIYI FX｜新手練習</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1024;--panel:#111c36;--edge:#2a3a5c;--text:#f2f6ff;--muted:#b5c4de;--cyan:#63e9f2;--violet:#bba7ff;--loss:#ffaaa9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#19284c,var(--bg) 56%);color:var(--text);font:16px/1.6 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:1060px;margin:auto;padding:30px 22px 50px}header{margin:26px 0 24px}h1{font-size:clamp(1.85rem,5vw,3.35rem);line-height:1.15;max-width:18em;margin:.2em 0 .38em}h2{font-size:1.24rem;margin:0 0 .35rem}p{margin:.45em 0;color:var(--muted)}a{color:var(--cyan)}.brand{color:var(--cyan);font-weight:800;letter-spacing:.12em}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}.panel,details{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:20px;min-width:0}.chart{position:relative;margin:18px 0 14px;height:180px;border-radius:10px;background:repeating-linear-gradient(0deg,transparent 0 35px,#26395b 36px 37px),#0a142a}.chart canvas{width:100%;height:100%;display:block}
+label,legend{font-weight:650}select,input,button{font:inherit;color:inherit}select,input{width:100%;background:#101832;border:1px solid #4b5c83;border-radius:9px;padding:8px 10px}fieldset{border:0;padding:0;margin:12px 0}.side{display:flex;gap:18px}.side input{width:auto}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--cyan);color:#07172b;font-weight:750}button.secondary{background:#29385d;color:var(--text)}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid var(--violet);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.metrics div{padding:8px 10px;background:#0d162c;border-radius:9px}.metrics dt{font-size:.83rem;color:var(--muted)}.metrics dd{margin:0;font-variant-numeric:tabular-nums}.loss{color:var(--loss)}.gain{color:var(--cyan)}#message{min-height:1.6em}details{margin-top:16px}summary{cursor:pointer;font-weight:700}footer{margin-top:16px;font-size:.86rem;color:var(--muted)}[hidden]{display:none!important}@media(max-width:690px){.layout{grid-template-columns:minmax(0,1fr)}main{padding:18px 14px 34px}.chart{height:150px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">HAIYI FX</div><h1>在用真錢之前，先練習風險</h1><p>新手模式・預設使用示範行情與虛擬資金。先看成本，設定停損，再回顧結果。</p></header>
+<div class="layout">
+<section class="panel" aria-labelledby="market-heading">
+<h2 id="market-heading">示範行情</h2>
+<label for="market">選擇練習商品</label>
+<select id="market"><option value="eur">EUR/USD 歐元／美元</option><option value="gold">XAU/USD 黃金／美元</option></select>
+<div class="chart"><canvas id="chart" width="800" height="360" role="img" aria-label="目前練習的示範價走勢"></canvas></div>
+<dl class="metrics"><div><dt>示範中間價</dt><dd id="mid"></dd></div><div><dt>買賣價差</dt><dd id="spread"></dd></div><div><dt>每輪虛擬起始資金</dt><dd>US$10,000.00</dd></div><div><dt>練習進度</dt><dd id="progress"></dd></div></dl>
+<button class="secondary" id="restart" type="button">重新練習</button>
+</section>
+<section class="panel" aria-labelledby="order-heading">
+<h2 id="order-heading">完成第一筆模擬</h2>
+<form id="order">
+<fieldset id="input-fields"><legend>交易設定</legend>
+<div class="side"><label><input type="radio" name="side" value="buy" checked> 買入</label><label><input type="radio" name="side" value="sell"> 賣出</label></div>
+<div class="controls"><label>數量（單位）<input id="units" type="number" min="1" max="100" value="10" required></label><label>停損距離（%）<input id="stop" type="number" min="0.1" max="10" step="0.1" value="0.5" required></label></div>
+</fieldset>
+<dl class="metrics"><div><dt>示範成交價</dt><dd id="entry"></dd></div><div><dt>保證金估算（10:1）</dt><dd id="margin"></dd></div><div><dt>開倉即時點差成本</dt><dd id="cost"></dd></div><div><dt>停損參考價</dt><dd id="stop-price"></dd></div></dl>
+<div class="actions"><button id="open" type="submit">送出模擬單</button><button id="advance" type="button" disabled>下一筆示範行情</button><button id="close" class="secondary" type="button" disabled>手動平倉</button></div>
+<p id="message" role="status" aria-live="polite"></p>
+</form>
+<div id="review" hidden><h2>交易後回顧</h2><dl class="metrics"><div><dt>出場價</dt><dd id="exit"></dd></div><div><dt>示範損益</dt><dd id="pnl"></dd></div><div><dt>開倉點差成本</dt><dd id="review-cost"></dd></div><div><dt>出場原因</dt><dd id="reason"></dd></div></dl><p>回想你設停損的理由，並比較預計風險和實際結果。示範行情跳過停損價時，會依當筆示範出場價結算。</p></div>
+</section>
+</div>
+<details id="data-guide"><summary>選讀｜Twelve Data 註冊與練習指南</summary><ol><li>前往 <a href="https://twelvedata.com/" target="_blank" rel="noopener noreferrer">Twelve Data</a>，從 Sign in 進入 Sign up。送出註冊後，開啟確認信完成驗證。</li><li>登入自己的 Dashboard 查看 API 金鑰與方案。金鑰請保留在自己的帳號內，錄影時遮住金鑰、信箱與通知。</li><li>回到本頁，選擇商品，查看點差和保證金，設定停損後送出模擬單。推進示範行情，最後讀取回顧。</li></ol><p>本頁僅使用內建示範行情，不會要求 API 金鑰。<a href="https://support.twelvedata.com/en/articles/5544963-how-do-i-create-a-twelve-data-account" target="_blank" rel="noopener noreferrer">官方註冊步驟</a> · <a href="https://twelvedata.com/pricing" target="_blank" rel="noopener noreferrer">官方方案</a></p></details>
+<footer>教育模擬。沒有實際報價、真實下單或資金往來。示範條件不代表券商交易條件。</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const markets = {
+  eur: {base:1.0824, spread:0.0002, digits:5},
+  gold: {base:2650, spread:0.35, digits:2}
+};
+const moves = [0, 0.002, -0.0015, 0.0038, -0.004, -0.0078, -0.002, 0.006, 0.0108, 0.004];
+const startingFunds = 10000;
+const money = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+let tick = 0;
+let position = null;
+let result = null;
+function market() { return markets[$("market").value]; }
+function quote(index = tick) {
+  const {base,spread} = market();
+  const mid = base * (1 + moves[index]);
+  return {mid,bid:mid-spread/2,ask:mid+spread/2};
+}
+function formatPrice(value) { return value.toFixed(market().digits); }
+function values() {
+  const side = new FormData($("order")).get("side");
+  const quantity = $("units").valueAsNumber;
+  const distance = $("stop").valueAsNumber / 100;
+  const price = quote();
+  const entry = side === "buy" ? price.ask : price.bid;
+  return {side, quantity, entry, margin:entry*quantity/10, cost:(price.ask-price.bid)*quantity,
+    stopPrice:entry*(side === "buy" ? 1-distance : 1+distance)};
+}
+function renderChart() {
+  const canvas = $("chart");
+  const ctx = canvas.getContext("2d");
+  const width = canvas.width, height = canvas.height;
+  const points = moves.slice(0,tick+1);
+  ctx.clearRect(0,0,width,height);
+  const y = move => height/2 - move*height/0.033;
+  const x = i => 28+i*(width-56)/(moves.length-1);
+  ctx.beginPath();
+  points.forEach((move,i) => i ? ctx.lineTo(x(i),y(move)) : ctx.moveTo(x(i),y(move)));
+  ctx.strokeStyle="#63e9f2"; ctx.lineWidth=4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x(tick),y(moves[tick]),6,0,Math.PI*2);
+  ctx.fillStyle="#bba7ff"; ctx.fill();
+  canvas.setAttribute("aria-label","已顯示 " + points.length + " 筆示範行情，最新 " + formatPrice(quote().mid));
+}
+function render() {
+  const current = position || result?.trade || values();
+  const valid = Number.isFinite(current.margin) && Number.isFinite(current.stopPrice);
+  $("mid").textContent = formatPrice(quote().mid);
+  $("spread").textContent = formatPrice(market().spread);
+  $("progress").textContent = (tick+1) + " / " + moves.length;
+  $("entry").textContent = formatPrice(current.entry);
+  $("margin").textContent = valid ? money.format(current.margin) : "—";
+  $("cost").textContent = valid ? money.format(current.cost) : "—";
+  $("stop-price").textContent = valid ? formatPrice(current.stopPrice) : "—";
+  $("input-fields").disabled = Boolean(position || result);
+  $("market").disabled = Boolean(position || result);
+  $("open").disabled = Boolean(position || result) || !valid;
+  $("advance").disabled = !position;
+  $("close").disabled = !position;
+  $("review").hidden = !result;
+  if (result) {
+    $("exit").textContent = formatPrice(result.exit);
+    $("pnl").textContent = money.format(result.pnl);
+    $("pnl").className = result.pnl < 0 ? "loss" : "gain";
+    $("review-cost").textContent = money.format(result.trade.cost);
+    $("reason").textContent = result.reason;
+  }
+  renderChart();
+}
+function exitPrice(trade) { return trade.side === "buy" ? quote().bid : quote().ask; }
+function close(reason) {
+  if (!position) return;
+  const exit = exitPrice(position);
+  const pnl = (exit-position.entry)*position.quantity*(position.side === "buy" ? 1 : -1);
+  result = {trade:position,exit,pnl,reason};
+  position = null;
+  $("message").textContent = "模擬單已結束。請看下方交易回顧。";
+  render();
+}
+function reset() {
+  tick = 0; position = null; result = null;
+  $("message").textContent = "先確認示範成交價、點差與保證金。";
+  render();
+}
+$("order").addEventListener("input",render);
+$("market").addEventListener("change",reset);
+$("restart").addEventListener("click",reset);
+$("order").addEventListener("submit",event => {
+  event.preventDefault();
+  if (position || result || !$("order").reportValidity()) return;
+  const trade = values();
+  if (trade.margin + trade.cost > startingFunds) {
+    $("message").textContent = "虛擬資金不足，請減少數量。";
+    return;
+  }
+  position = trade;
+  $("message").textContent = "模擬單已成交。按「下一筆示範行情」觀察變化。";
+  render();
+});
+$("advance").addEventListener("click",() => {
+  if (!position) return;
+  tick += 1;
+  const exit = exitPrice(position);
+  const stopHit = position.side === "buy" ? exit <= position.stopPrice : exit >= position.stopPrice;
+  if (stopHit) close("觸發停損");
+  else if (tick === moves.length-1) close("練習行情結束");
+  else render();
+});
+$("close").addEventListener("click",() => close("手動平倉"));
+reset();
+</script>
+</body>
+</html>
