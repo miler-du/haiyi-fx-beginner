@@ -63,6 +63,16 @@ label,legend{font-weight:650}select,input,button{font:inherit;color:inherit}sele
   .phone-ready .phone-bar,.phone-bar .phone-actions{display:grid}.phone-actions{grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.phone-actions button{padding-inline:6px}.phone-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.phone-nav button{background:#172340;color:var(--muted);padding:5px 4px}.phone-nav button[aria-current="step"]{color:var(--cyan);background:#233654}
   #lesson{margin:auto auto max(10px,env(safe-area-inset-bottom));padding:12px;max-height:calc(100dvh - 24px)}.lesson-actions{justify-content:stretch}.lesson-actions button{flex:1}
 }
+
+.lab-toolbar,.lab-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lab-values div,.lab-record{padding:8px 10px;border-radius:8px;background:#0a142a}
+.lab-values dt,.lab-caption{color:var(--muted);font-size:.82rem}.lab-values dd{margin:0}
+.lab-chart{background:#0a142a;border:1px solid var(--edge);border-radius:10px;margin:8px 0}
+.lab-chart canvas{width:100%;height:auto;display:block}
+#lesson .lesson-tabs{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}
+#lesson .lesson-tabs button,.lab-toolbar button{padding:6px;min-height:44px}
+.lab-record{margin:6px 0}.lab-record p{margin:0}.lab-quote{width:100%;margin:4px 0;text-align:left}
+.lab-toolbar select{font-size:16px}
 </style>
 </head>
 <body>
@@ -105,12 +115,21 @@ label,legend{font-weight:650}select,input,button{font:inherit;color:inherit}sele
 </div>
 <dialog id="lesson" aria-labelledby="lesson-heading">
 <h2 id="lesson-heading">外匯入門</h2>
-<div class="lesson-tabs"><button type="button" class="secondary" id="topic-forex" aria-pressed="true">什麼是外匯？</button><button type="button" class="secondary" id="topic-candle" aria-pressed="false">K 線是什麼？</button></div>
+<div class="lesson-tabs"><button type="button" class="secondary" id="topic-forex" aria-pressed="true">什麼是外匯？</button><button type="button" class="secondary" id="topic-candle" aria-pressed="false">K 線是什麼？</button><button class="secondary" id="topic-quotes" type="button">行情</button><button class="secondary" id="topic-history" type="button">歷史交易</button><button class="secondary" id="topic-backtest" type="button">回測</button></div>
 <section id="forex-lesson"><p>外匯是不同貨幣之間的兌換。<strong>EUR/USD＝1.0824</strong> 表示 1 歐元約值 1.0824 美元。</p><p>買入 EUR/USD 表示你預期歐元相對美元升值；賣出則表示你預期它相對美元貶值。<strong>點差</strong>是同一時間的買價和賣價之差。</p><p>試著先選 EUR/USD，送出一筆模擬單，再推進行情觀察價格和損益。</p></section>
-<section id="candle-lesson" hidden><p>一根 K 線彙整一段時間內的<strong>開盤、最高、最低、收盤</strong>。粗的實體連接開盤和收盤，細的影線延伸到最高和最低。</p>
-<figure class="candle-demo"><figcaption>示意｜收盤高於開盤</figcaption><div class="candle-diagram"><span>最高 1.0850</span><span>收盤 1.0830</span><span>開盤 1.0790</span><span>最低 1.0770</span></div></figure>
-<p>如果收盤低於開盤，收盤就在實體下方。練習畫面目前用折線連接每筆示範價，K 線圖例另外示範開高低收。</p></section>
-<div class="lesson-actions"><a href="./campaign.html" class="lesson-campaign">募資計畫</a><button class="secondary" id="lesson-close" type="button">返回</button><button id="lesson-start" type="button">開始練習</button></div>
+<section id="candle-lesson" hidden>
+<div class="lab-toolbar"><label>商品<select id="lab-symbol"></select></label><label>圖表指標<select id="lab-overlay"><option value="none">無</option><option value="ma">SMA 20／60</option><option value="bb">布林通道 20／2</option></select></label></div>
+<p class="lab-caption">教學合成行情 · 每根 K 線代表一小時</p>
+<div class="lab-chart"><canvas id="lab-chart" width="740" height="300" role="img" aria-label="示範 K 線圖"></canvas></div>
+<div class="lab-toolbar"><button class="secondary" id="lab-prev" type="button">上一根</button><button id="lab-next" type="button">下一根</button></div>
+<p id="lab-bar" role="status"></p>
+<dl id="lab-ohlc" class="lab-values"></dl>
+<p id="lab-reading"></p><p id="lab-indicator"></p>
+<details><summary>如何讀影線與實體？</summary><p>最上端是最高價，最下端是最低價。實體連接開盤與收盤。青色示範收盤高於開盤，粉紅色示範收盤低於開盤。</p></details>
+</section>
+<section id="quotes-lesson" hidden><p>以下是教學合成報價。點商品即可開啟對應的 K 線練習。</p><div id="lab-quotes"></div></section>
+<section id="history-lesson" hidden><p>已實現損益與交易筆數只計入這次開頁後已平倉的模擬單。</p><div id="lab-history" aria-live="polite"></div></section>
+<section id="backtest-lesson" hidden><p>回測是用一套固定規則跑過已知行情。此示範使用教學合成行情與固定點差。SMA 20 收盤時向下穿越 SMA 60，下一根開盤模擬賣出 1 單位，持有 5 根後於下一個開盤買回。</p><p>規則一筆一筆執行，結果含點差，未計入其他費用。可切回 K 線換商品。這組結果只能用來讀懂回測。</p><button id="lab-run" type="button">執行回測</button><div id="lab-report" aria-live="polite"></div></section><div class="lesson-actions"><a href="./campaign.html" class="lesson-campaign">募資計畫</a><button class="secondary" id="lesson-close" type="button">返回</button><button id="lesson-start" type="button">開始練習</button></div>
 </dialog>
 </main>
 <script>
@@ -133,6 +152,7 @@ const money = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
 let tick = 0;
 let position = null;
 let result = null;
+const sessionTrades = [];
 function market() { return markets[$("market").value]; }
 function scenario() { return scenarios[$("scenario").value]; }
 function quote(index = tick) {
@@ -207,6 +227,7 @@ function close(reason) {
   const exit = exitPrice(position);
   const pnl = (exit-position.entry)*position.quantity*(position.side === "buy" ? 1 : -1);
   result = {trade:position,exit,pnl,reason};
+  sessionTrades.unshift({...result, symbol: $("market").selectedOptions[0].text.split(" ")[0]});
   position = null;
   $("message").textContent = "模擬單已結束。請看下方交易回顧。";
   render();
@@ -281,18 +302,21 @@ function configureScreen() {
 }
 
 function showTopic(topic) {
-  const candles = topic === "candle";
-  $("forex-lesson").hidden = candles;
-  $("candle-lesson").hidden = !candles;
-  $("topic-forex").setAttribute("aria-pressed", String(!candles));
-  $("topic-candle").setAttribute("aria-pressed", String(candles));
+  for (const name of ["forex", "candle", "quotes", "history", "backtest"]) {
+    $(name + "-lesson").hidden = name !== topic;
+    $("topic-" + name).setAttribute("aria-pressed", String(name === topic));
+  }
+  if (topic === "candle") renderLab();
+  if (topic === "history") renderHistory();
 }
 
 for (const id of ["desktop-study", "phone-study"]) {
   $(id).addEventListener("click", () => $("lesson").showModal());
 }
 $("topic-forex").addEventListener("click", () => showTopic("forex"));
-$("topic-candle").addEventListener("click", () => showTopic("candle"));
+for (const topic of ["candle", "quotes", "history", "backtest"]) {
+  $("topic-" + topic).addEventListener("click", () => showTopic(topic));
+}
 $("lesson-close").addEventListener("click", () => $("lesson").close());
 $("lesson-start").addEventListener("click", () => {
   $("lesson").close();
@@ -309,9 +333,159 @@ $("phone-primary").addEventListener("click", () => {
   else if (phoneScreen === "order") $("order").requestSubmit($("open"));
   else showPhoneScreen("order", true);
 });
+
+const labMarkets = [
+  {symbol:"EUR/USD", name:"歐元／美元", base:1.0824, digits:5, spread:0.0002},
+  {symbol:"USD/JPY", name:"美元／日圓", base:152.4, digits:3, spread:0.02},
+  {symbol:"XAU/USD", name:"黃金／美元", base:2650, digits:2, spread:0.35}
+];
+const labData = labMarkets.map((item, series) => Array.from({length:112}, (_, i) => {
+  const path = n => item.base * (1 + 0.011 * Math.sin((n + series * 3) / 10) + 0.002 * Math.sin(n * 1.6 + series));
+  const open = path(i - 1), close = path(i);
+  return {
+    open, close,
+    high:Math.max(open, close) + item.base * (0.0004 + (i % 4) * 0.00017),
+    low:Math.min(open, close) - item.base * (0.0004 + (i % 5) * 0.00013)
+  };
+}));
+const labStart = 64;
+let labIndex = labStart;
+let labSeries = 0;
+function labPrice(value) { return value.toFixed(labMarkets[labSeries].digits); }
+function labStats(data, index, period) {
+  if (index + 1 < period) return null;
+  const sample = data.slice(index + 1 - period, index + 1);
+  const mean = sample.reduce((sum, bar) => sum + bar.close, 0) / period;
+  const deviation = Math.sqrt(sample.reduce((sum, bar) => sum + (bar.close - mean) ** 2, 0) / period);
+  return {mean, deviation};
+}
+function labCross(data, index) {
+  if (index < 60) return false;
+  return labStats(data,index-1,20).mean >= labStats(data,index-1,60).mean &&
+    labStats(data,index,20).mean < labStats(data,index,60).mean;
+}
+function labValueList(container, entries) {
+  container.replaceChildren(...entries.map(([label, value]) => {
+    const row = document.createElement("div");
+    const term = document.createElement("dt");
+    const detail = document.createElement("dd");
+    term.textContent = label;
+    detail.textContent = value;
+    row.append(term, detail);
+    return row;
+  }));
+}
+function labRecord(label, details) {
+  const article = document.createElement("article");
+  article.className = "lab-record";
+  const heading = document.createElement("strong");
+  const text = document.createElement("p");
+  heading.textContent = label;
+  text.textContent = details;
+  article.append(heading, text);
+  return article;
+}
+function renderLab() {
+  const data = labData[labSeries], current = data[labIndex], overlay = $("lab-overlay").value;
+  const chart = $("lab-chart"), ctx = chart.getContext("2d");
+  const first = Math.max(0,labIndex-17);
+  const rows = data.slice(first,labIndex+1).map((bar, offset) => {
+    const index = first + offset, fast = labStats(data,index,20), slow = labStats(data,index,60);
+    const lines = overlay === "bb" ? [fast.mean,fast.mean + 2*fast.deviation,fast.mean - 2*fast.deviation] :
+      overlay === "ma" ? [fast.mean,slow?.mean] : [];
+    return {bar,lines,index};
+  });
+  const extent = rows.flatMap(({bar,lines}) => [bar.low,bar.high,...lines]).filter(Number.isFinite);
+  const low = Math.min(...extent), high = Math.max(...extent), span = high-low;
+  const x = i => 24 + i*(chart.width-48)/(rows.length-1);
+  const y = price => 18 + (high-price)*(chart.height-36)/span;
+  ctx.clearRect(0,0,chart.width,chart.height);
+  ctx.fillStyle="#172b48";
+  for (let i=1;i<5;i++) ctx.fillRect(0,chart.height*i/5,chart.width,1);
+  rows.forEach(({bar,index},i) => {
+    const color = bar.close >= bar.open ? "#63e9f2" : "#ff9aaa";
+    ctx.fillStyle = color;
+    ctx.fillRect(x(i)-1,y(bar.high),2,y(bar.low)-y(bar.high));
+    ctx.fillRect(x(i)-8,Math.min(y(bar.open),y(bar.close)),16,Math.max(2,Math.abs(y(bar.open)-y(bar.close))));
+    if(index===labIndex){ctx.strokeStyle="#f2f6ff";ctx.strokeRect(x(i)-11,y(bar.high)-3,22,y(bar.low)-y(bar.high)+6);}
+  });
+  ["#ffd479","#bba7ff","#bba7ff"].forEach((color,k) => {
+    ctx.beginPath(); let started = false;
+    rows.forEach(({lines},i) => {
+      if (!Number.isFinite(lines[k])) return;
+      if (started) ctx.lineTo(x(i),y(lines[k]));
+      else {ctx.moveTo(x(i),y(lines[k]));started=true;}
+    });
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
+  });
+  const values = [["最高",current.high],["最低",current.low],["開盤",current.open],["收盤",current.close]];
+  labValueList($("lab-ohlc"), values.map(([label,value])=>[label,labPrice(value)]));
+  $("lab-bar").textContent = "第 " + (labIndex-labStart+1) + "／" + (data.length-labStart) + " 根";
+  chart.setAttribute("aria-label", labMarkets[labSeries].symbol + " K 線。" + values.map(([label,value])=>label+labPrice(value)).join("，"));
+  $("lab-reading").textContent = current.close >= current.open ?
+    "這根收盤在實體上方，開盤在下方。影線兩端是最高與最低。" :
+    "這根開盤在實體上方，收盤在下方。影線兩端是最高與最低。";
+  $("lab-indicator").textContent = overlay === "bb" ?
+    "金線是 20 期均線，紫線是均線上下各 2 個標準差。碰到上下軌只表示價格接近區間邊緣。" :
+    overlay === "ma" ? (labCross(data,labIndex) ? "這根出現死亡交叉：金色 SMA 20 向下穿過紫色 SMA 60，只反映短期均價相對轉弱。" :
+    "SMA 是收盤價的平均。金線是 20 期，紫線是 60 期。死亡交叉是短均線由上往下穿過長均線，單靠它無法預測下一根。") : "";
+  $("lab-next").disabled = labIndex === data.length-1;
+  $("lab-prev").disabled = labIndex === labStart;
+}
+function selectLabSeries(series) {
+  labSeries = series;
+  labIndex = labStart;
+  $("lab-symbol").value = String(series);
+  $("lab-report").replaceChildren();
+  showTopic("candle");
+}
+function renderHistory() {
+  const net = sessionTrades.reduce((sum,trade)=>sum+trade.pnl,0);
+  const count = sessionTrades.length;
+  $("lab-history").replaceChildren(labRecord("已實現損益 " + money.format(net),
+    "交易筆數 " + count + " · 獲利筆數占比 " + (count ? (100*sessionTrades.filter(t=>t.pnl>0).length/count).toFixed(0)+"%" : "—")),
+    ...sessionTrades.map(({symbol,trade,exit,pnl,reason}) => labRecord(symbol+" · "+(trade.side==="buy"?"買入":"賣出")+" · "+money.format(pnl),
+      trade.quantity+" 單位 · 進場 "+trade.entry.toFixed(symbol==="XAU/USD"?2:5)+" → 出場 "+exit.toFixed(symbol==="XAU/USD"?2:5)+" · "+reason)));
+  if (!count) $("lab-history").append(labRecord("目前沒有已平倉紀錄","回到模擬，完成第一筆交易後再來查看。"),
+    labRecord("介面範例 · EUR/USD · 買入 · +US$0.02","10 單位 · 進場 1.08250 → 出場 1.08450 · 手動平倉"));
+}
+function backtest(data, spread) {
+  const trades=[];
+  for(let i=60;i+6<data.length;i++){
+    if(!labCross(data,i)) continue;
+    const entry=data[i+1].open-spread/2, exit=data[i+6].open+spread/2;
+    trades.push({signal:i,entry,exit,pnl:entry-exit});
+    i+=5;
+  }
+  return trades;
+}
+$("lab-run").addEventListener("click", () => {
+  const item=labMarkets[labSeries], trades=backtest(labData[labSeries],item.spread);
+  const currency=item.symbol.split("/")[1];
+  const net=trades.reduce((sum,trade)=>sum+trade.pnl,0);
+  $("lab-report").replaceChildren(labRecord(item.symbol+" · "+trades.length+" 筆",
+    "合計損益 "+net.toFixed(item.digits)+" "+currency),
+    ...trades.map(trade=>labRecord("第 "+(trade.signal+1)+" 根觸發死亡交叉",
+      "賣出 "+labPrice(trade.entry)+" → 買回 "+labPrice(trade.exit)+" · 損益 "+labPrice(trade.pnl)+" "+currency)));
+});
+labMarkets.forEach((item,index) => {
+  $("lab-symbol").add(new Option(item.symbol+" "+item.name,index));
+  const quoteButton=document.createElement("button");
+  quoteButton.type="button";
+  quoteButton.className="secondary lab-quote";
+  quoteButton.textContent=item.symbol+" "+item.name+" · "+labData[index][labStart].close.toFixed(item.digits);
+  quoteButton.addEventListener("click",()=>selectLabSeries(index));
+  $("lab-quotes").append(quoteButton);
+});
+$("lab-symbol").addEventListener("change", event=>selectLabSeries(Number(event.target.value)));
+$("lab-overlay").addEventListener("change",renderLab);
+$("lab-prev").addEventListener("click",()=>{labIndex=Math.max(labStart,labIndex-1);renderLab();});
+$("lab-next").addEventListener("click",()=>{labIndex=Math.min(labData[labSeries].length-1,labIndex+1);renderLab();});
+
 phoneMedia.addEventListener("change", configureScreen);
 configureScreen();
 reset();
 </script>
 </body>
 </html>
+
