@@ -88,6 +88,8 @@ button,a,summary,select,input,canvas{touch-action:manipulation}
   #candle-lesson .lab-chart canvas{height:clamp(105px,25dvh,210px)}
   #candle-lesson details{margin-top:6px}
 }
+:root{--bg:#070b18;--panel:#0c1326;--edge:#1e2a4c;--text:#e8ecf8;--muted:#a9b5d1;--cyan:#22d3ee;--violet:#ab91ff;--loss:#ff8f8c}body{background:var(--bg)}button.secondary{background:#141d38}#lesson .lesson-tabs{grid-template-columns:minmax(0,1fr);gap:6px}#lesson .lesson-tabs button{text-align:left;padding:8px 12px;border:1px solid var(--edge)}#lesson .lesson-tabs button[aria-current="page"]{background:#142541;color:var(--cyan);border-color:var(--cyan);box-shadow:inset 3px 0 var(--cyan)}#lesson-heading:focus{outline:none}.chapter-dock .lab-caption{margin:3px 0}.chapter p{font-size:.9rem}.chapter-switch{display:flex;gap:8px}.history-head{display:flex;justify-content:space-between;align-items:center;background:#141d38;padding:12px;border:1px solid var(--edge);border-radius:10px;margin-bottom:10px}.history-stats div{border:1px solid var(--edge)}#lab-history details{margin:6px 0;padding:10px;background:#141d38}#lab-history summary{min-height:36px}#lab-history .lab-values{margin-bottom:0}.history-stats dd,#history-net{font-variant-numeric:tabular-nums}
+@media(max-width:690px){#lab-controls #lab-next{display:none}#lab-controls .lab-chart canvas{height:clamp(105px,25dvh,210px)}#lesson .lesson-actions{align-items:center}}
 </style>
 </head>
 <body>
@@ -107,17 +109,15 @@ button,a,summary,select,input,canvas{touch-action:manipulation}
 <div class="chart"><canvas id="chart" width="800" height="360" role="img" aria-label="目前練習的示範價走勢"></canvas></div>
 <p class="lab-caption">合成 K 線；交易依每筆收盤報價推進。</p><p class="chart-hint" id="chart-hint">目前只有第一筆行情。送出模擬單後，按「下一筆示範行情」新增 K 線。</p>
 <dl class="metrics"><div><dt>示範中間價</dt><dd id="mid"></dd></div><div><dt>買賣價差</dt><dd id="spread"></dd></div><div><dt>每輪虛擬起始資金</dt><dd>US$10,000.00</dd></div><div><dt>練習進度</dt><dd id="progress"></dd></div></dl></div>
-<section id="candle-lesson" aria-labelledby="lab-title" hidden>
-<h3 id="lab-title" tabindex="-1">K 線練習</h3>
-<div class="lab-toolbar"><label>商品<select id="lab-symbol"></select></label><label>圖表指標<select id="lab-overlay"><option value="none">無</option><option value="ma">SMA 20／60</option><option value="bb">布林通道 20／2</option></select></label></div>
-<p class="lab-caption">教學合成行情 · 每根 K 線代表一小時</p>
-<div class="lab-chart"><canvas id="lab-chart" tabindex="0" width="740" height="300" role="img" aria-label="示範 K 線圖"></canvas></div>
-<div class="lab-toolbar"><button class="secondary" id="lab-prev" type="button">上一根</button><button id="lab-next" type="button">下一根</button></div>
-<p id="lab-bar" role="status"></p><p id="draw-notice" role="status" hidden></p><button type="button" class="secondary" id="draw-clear" hidden>清除畫線</button>
-<dl id="lab-ohlc" class="lab-values"></dl>
-<p id="lab-reading"></p><p id="lab-indicator"></p>
-<details><summary>如何讀影線與實體？</summary><p>最上端是最高價，最下端是最低價。實體連接開盤與收盤。青色示範收盤高於開盤，粉紅色示範收盤低於開盤。</p></details>
-</section>
+<div id="lab-controls" hidden><label>商品<select id="lab-symbol"></select></label><p class="lab-caption">教學合成行情 · 1H</p><div class="lab-chart"><canvas id="lab-chart" tabindex="0" width="740" height="300" role="img" aria-label="示範 K 線圖"></canvas></div><div class="lab-toolbar"><button class="secondary" id="lab-prev" type="button">上一根</button><button id="lab-next" type="button">下一根</button></div><p id="lab-bar" role="status"></p></div>
+<section class="chapter" id="candle-lesson" hidden><div class="chapter-dock"></div><dl id="lab-ohlc" class="lab-values"></dl><p id="lab-reading"></p><p>實體連接開盤與收盤。上影線頂端是最高價，下影線底端是最低價。顏色比較同一根的收盤與開盤。</p></section>
+<section class="chapter" id="bb-lesson" hidden><div class="chapter-dock"></div><div class="chapter-switch"><button class="secondary" id="bb-width" type="button" aria-pressed="false">顯示通道寬度</button></div><dl class="lab-values" id="bb-values"></dl><p id="bb-reading"></p><p>中軌是 20 根收盤價的平均。上下軌距中軌各 2 個標準差。通道變寬表示這段價格的波動較大，碰到軌道本身不能判斷接下來的方向。</p></section>
+<section class="chapter" id="ma-lesson" hidden><div class="chapter-dock"></div><button class="secondary" id="ma-cross" type="button">查看死亡交叉範例</button><dl class="lab-values" id="ma-values"></dl><p id="lab-indicator"></p></section>
+<section class="chapter" id="draw-lesson" hidden><div class="chapter-dock"></div><p id="draw-notice" role="status"></p><button type="button" class="secondary" id="draw-clear">清除畫線</button></section>
+<section id="forex-lesson" hidden><p>外匯是不同貨幣之間的兌換。<strong>EUR/USD＝1.0824</strong> 表示 1 歐元約值 1.0824 美元。</p><p>買入 EUR/USD 表示你預期歐元相對美元升值；賣出則表示你預期它相對美元貶值。<strong>點差</strong>是同一時間的買價和賣價之差。</p><p>試著先選 EUR/USD，送出一筆模擬單，再推進行情觀察價格和損益。</p></section>
+<section id="quotes-lesson" hidden><p>以下是教學合成報價。點商品即可開啟對應的 K 線練習。</p><div id="lab-quotes"></div></section>
+<section id="history-lesson" hidden><div class="history-head"><strong>已實現損益</strong><span id="history-net"></span></div><label>紀錄來源<select id="history-source"><option value="example">教學範例</option><option value="session">本次模擬</option></select></label><dl class="lab-values history-stats" id="history-stats"></dl><h3>成交明細</h3><div id="lab-history" aria-live="polite"></div></section>
+<section id="backtest-lesson" hidden><p>回測是用一套固定規則跑過已知行情。此示範使用教學合成行情與固定點差。SMA 20 收盤時向下穿越 SMA 60，下一根開盤模擬賣出 1 單位，持有 5 根後於下一個開盤買回。</p><p>規則一筆一筆執行，結果含點差，未計入其他費用。可切回 K 線換商品。這組結果只能用來讀懂回測。</p><button id="lab-run" type="button">執行回測</button><div id="lab-report" aria-live="polite"></div></section>
 <button type="button" class="secondary lab-return" id="lab-return" hidden>返回交易模擬</button>
 </section>
 <section class="panel" id="order-panel" aria-labelledby="order-heading">
@@ -141,13 +141,13 @@ button,a,summary,select,input,canvas{touch-action:manipulation}
 <nav class="phone-nav" aria-label="練習頁面"><button type="button" id="phone-market" aria-current="step">看行情</button><button type="button" id="phone-order">設定下單</button><button type="button" id="phone-study">教學</button></nav>
 </div>
 <dialog id="lesson" aria-labelledby="lesson-heading">
-<h2 id="lesson-heading">教學</h2>
-<div class="lesson-tabs"><button type="button" class="secondary" id="topic-forex" aria-pressed="true">什麼是外匯？</button><button type="button" class="secondary" id="topic-candle" aria-pressed="false">K 線教學</button><button class="secondary" id="topic-bb" type="button">布林通道教學</button><button class="secondary" id="topic-ma" type="button">均線教學</button><button class="secondary" id="topic-draw" type="button">畫線教學</button><button class="secondary" id="topic-quotes" type="button">行情</button><button class="secondary" id="topic-history" type="button">歷史交易</button><button class="secondary" id="topic-backtest" type="button">回測</button></div>
-<section id="forex-lesson" hidden><p>外匯是不同貨幣之間的兌換。<strong>EUR/USD＝1.0824</strong> 表示 1 歐元約值 1.0824 美元。</p><p>買入 EUR/USD 表示你預期歐元相對美元升值；賣出則表示你預期它相對美元貶值。<strong>點差</strong>是同一時間的買價和賣價之差。</p><p>試著先選 EUR/USD，送出一筆模擬單，再推進行情觀察價格和損益。</p></section>
+<h2 id="lesson-heading" tabindex="-1" autofocus>教學</h2>
+<div class="lesson-tabs"><button type="button" class="secondary" id="topic-forex" aria-pressed="false">什麼是外匯？</button><button type="button" class="secondary" id="topic-candle" aria-pressed="false">K 線教學</button><button class="secondary" id="topic-bb" type="button">布林通道教學</button><button class="secondary" id="topic-ma" type="button">均線教學</button><button class="secondary" id="topic-draw" type="button">畫線教學</button><button class="secondary" id="topic-quotes" type="button">行情</button><button class="secondary" id="topic-history" type="button">歷史交易</button><button class="secondary" id="topic-backtest" type="button">回測</button></div>
 
-<section id="quotes-lesson" hidden><p>以下是教學合成報價。點商品即可開啟對應的 K 線練習。</p><div id="lab-quotes"></div></section>
-<section id="history-lesson" hidden><p>已實現損益與交易筆數只計入這次開頁後已平倉的模擬單。</p><div id="lab-history" aria-live="polite"></div></section>
-<section id="backtest-lesson" hidden><p>回測是用一套固定規則跑過已知行情。此示範使用教學合成行情與固定點差。SMA 20 收盤時向下穿越 SMA 60，下一根開盤模擬賣出 1 單位，持有 5 根後於下一個開盤買回。</p><p>規則一筆一筆執行，結果含點差，未計入其他費用。可切回 K 線換商品。這組結果只能用來讀懂回測。</p><button id="lab-run" type="button">執行回測</button><div id="lab-report" aria-live="polite"></div></section><div class="lesson-actions"><a href="./campaign.html" class="lesson-campaign">募資計畫</a><button class="secondary" id="lesson-close" type="button">返回</button><button id="lesson-start" type="button">回到交易</button></div>
+
+
+
+<div class="lesson-actions"><a href="./campaign.html" class="lesson-campaign">募資計畫</a><button class="secondary" id="lesson-close" type="button">返回</button><button id="lesson-start" type="button">回到交易</button></div>
 </dialog>
 </main>
 <script>
@@ -201,7 +201,7 @@ function renderChart() {
   moves.slice(0,tick+1).forEach((close,index) => {
     const open = moves[Math.max(0,index-1)];
     const wick = .0005 + (index%3)*.00018;
-    ctx.fillStyle = close >= open ? "#63e9f2" : "#ff9aaa";
+    ctx.fillStyle = close >= open ? "#26a69a" : "#ef5350";
     ctx.fillRect(x(index)-1,y(Math.max(open,close)+wick),3,y(Math.min(open,close)-wick)-y(Math.max(open,close)+wick));
     ctx.fillRect(x(index)-10,Math.min(y(open),y(close)),20,Math.max(3,Math.abs(y(open)-y(close))));
   });
@@ -245,7 +245,7 @@ function close(reason) {
   const exit = exitPrice(position);
   const pnl = (exit-position.entry)*position.quantity*(position.side === "buy" ? 1 : -1);
   result = {trade:position,exit,pnl,reason};
-  sessionTrades.unshift({...result, symbol: $("market").selectedOptions[0].text.split(" ")[0]});
+  sessionTrades.unshift({...result, opened:position.opened, closed:new Date().toLocaleTimeString("zh-TW",{hour12:false}), symbol: $("market").selectedOptions[0].text.split(" ")[0]});
   position = null;
   $("message").textContent = "模擬單已結束。請看下方交易回顧。";
   render();
@@ -271,7 +271,7 @@ $("order").addEventListener("submit",event => {
     return;
   }
   if (activeLab) setLabMode(null, false);
-  position = trade;
+  position = {...trade, opened:new Date().toLocaleTimeString("zh-TW",{hour12:false})};
   $("message").textContent = "模擬單已成交。按「下一筆示範行情」觀察變化。";
   render();
   if (phoneMedia.matches) showPhoneScreen("market", true);
@@ -307,8 +307,9 @@ function showPhoneScreen(screen, focusHeading = false) {
   $("phone-market-status").hidden = !position;
   if (position) $("phone-market-status").textContent = (position.side === "buy" ? "買入" : "賣出") + "已成交 · 進場價 " + formatPrice(position.entry);
   if (activeLab) {
-    $("phone-primary").textContent = "下一根 K 線";
-    $("phone-primary").disabled = $("lab-next").disabled;
+    $("phone-primary").textContent = labTitles[activeLab] ? "下一根 K 線" : "返回交易模擬";
+    $("phone-primary").disabled = Boolean(labTitles[activeLab] && $("lab-next").disabled);
+    $("phone-close").hidden = !labTitles[activeLab];
   }
   if (focusHeading && phoneMedia.matches) {
     const headings = {market:"market-heading",order:"order-heading",review:"review-heading"};
@@ -326,20 +327,19 @@ function configureScreen() {
 }
 
 function showTopic(topic) {
-  for (const name of ["forex", "quotes", "history", "backtest"]) {
-    $(name + "-lesson").hidden = name !== topic;
-    $("topic-" + name).setAttribute("aria-pressed", String(name === topic));
-  }
-
-  if (topic === "history") renderHistory();
+  setLabMode(topic);
 }
-
 for (const id of ["desktop-study", "phone-study"]) {
-  $(id).addEventListener("click", () => { showTopic(null); $("lesson").showModal(); });
+  $(id).addEventListener("click", () => {
+    $("lesson").showModal();
+    $(activeLab ? "topic-"+activeLab : "lesson-heading").focus();
+  });
 }
-$("topic-forex").addEventListener("click", () => showTopic("forex"));
-for (const topic of ["quotes", "history", "backtest"]) {
-  $("topic-" + topic).addEventListener("click", () => showTopic(topic));
+for (const topic of ["forex", "quotes", "history", "backtest"]) {
+  $("topic-"+topic).addEventListener("click", () => {
+    $("lesson").close();
+    showTopic(topic);
+  });
 }
 $("lesson-close").addEventListener("click", () => $("lesson").close());
 $("lesson-start").addEventListener("click", () => {
@@ -350,7 +350,8 @@ $("phone-market").addEventListener("click", () => setLabMode(null));
 $("phone-order").addEventListener("click", () => { if (activeLab) setLabMode(null, false); showPhoneScreen(result ? "review" : "order", true); });
 $("phone-close").addEventListener("click", () => activeLab ? setLabMode(null) : $("close").click());
 $("phone-primary").addEventListener("click", () => {
-  if (activeLab) $("lab-next").click();
+  if (labTitles[activeLab]) $("lab-next").click();
+  else if (activeLab) setLabMode(null);
   else if (position) $("advance").click();
   else if (phoneScreen === "review") $("restart").click();
   else if (result) showPhoneScreen("review", true);
@@ -410,7 +411,7 @@ function labRecord(label, details) {
   return article;
 }
 function renderLab() {
-  const data = labData[labSeries], current = data[labIndex], overlay = $("lab-overlay").value;
+  const data = labData[labSeries], selected = inspectedCandle ?? labIndex, current = data[selected], overlay = activeLab;
   const chart = $("lab-chart"), ctx = chart.getContext("2d");
   const first = Math.max(0,labIndex-17);
   const rows = data.slice(first,labIndex+1).map((bar, offset) => {
@@ -431,9 +432,9 @@ function renderLab() {
     ctx.fillStyle = color;
     ctx.fillRect(x(i)-1,y(bar.high),2,y(bar.low)-y(bar.high));
     ctx.fillRect(x(i)-8,Math.min(y(bar.open),y(bar.close)),16,Math.max(2,Math.abs(y(bar.open)-y(bar.close))));
-    if(index===labIndex){ctx.strokeStyle="#f2f6ff";ctx.strokeRect(x(i)-11,y(bar.high)-3,22,y(bar.low)-y(bar.high)+6);}
+    if(index===selected){ctx.strokeStyle="#f2f6ff";ctx.strokeRect(x(i)-11,y(bar.high)-3,22,y(bar.low)-y(bar.high)+6);}
   });
-  ["#ffd479","#bba7ff","#bba7ff"].forEach((color,k) => {
+  ["#e3b341","#ab91ff","#ab91ff"].forEach((color,k) => {
     ctx.beginPath(); let started = false;
     rows.forEach(({lines},i) => {
       if (!Number.isFinite(lines[k])) return;
@@ -463,7 +464,7 @@ function renderLab() {
   }
   const values = [["最高",current.high],["最低",current.low],["開盤",current.open],["收盤",current.close]];
   labValueList($("lab-ohlc"), values.map(([label,value])=>[label,labPrice(value)]));
-  $("lab-bar").textContent = "第 " + (labIndex-labStart+1) + "／" + (data.length-labStart) + " 根";
+  $("lab-bar").textContent = "播放 " + (labIndex-labStart+1) + "／" + (data.length-labStart) + " 根" + (overlay === "candle" ? " · 點任一根查看開高低收" : "");
   chart.setAttribute("aria-label", labMarkets[labSeries].symbol + " K 線。" + values.map(([label,value])=>label+labPrice(value)).join("，"));
   $("lab-reading").textContent = current.close >= current.open ?
     "這根收盤在實體上方，開盤在下方。影線兩端是最高與最低。" :
@@ -474,28 +475,54 @@ function renderLab() {
     "SMA 是收盤價的平均。金線是 20 期，紫線是 60 期。死亡交叉是短均線由上往下穿過長均線，單靠它無法預測下一根。") : "";
   $("lab-next").disabled = labIndex === data.length-1;
   $("lab-prev").disabled = labIndex === labStart;
-  if (activeLab) $("phone-primary").disabled = $("lab-next").disabled;
+  if(overlay === "bb") {
+    const {mean,deviation}=labStats(data,labIndex,20);
+    const upper=mean+2*deviation, lower=mean-2*deviation;
+    const showWidth=$("bb-width").getAttribute("aria-pressed")==="true";
+    const values=[["上軌",labPrice(upper)],["中軌 SMA 20",labPrice(mean)],["下軌",labPrice(lower)],["收盤",labPrice(current.close)]];
+    if(showWidth) values.push(["標準化通道寬度",((upper-lower)*100/mean).toFixed(2)+"%"]);
+    labValueList($("bb-values"),values);
+    $("bb-reading").textContent = current.close > upper ? "這根收在上軌以外。" : current.close < lower ? "這根收在下軌以外。" : "這根收在通道內。";
+  }
+  if(overlay === "ma") labValueList($("ma-values"),[["SMA 20",labPrice(labStats(data,labIndex,20).mean)],["SMA 60",labPrice(labStats(data,labIndex,60).mean)]]);
+  if (labTitles[activeLab]) $("phone-primary").disabled = $("lab-next").disabled;
 }
 function selectLabSeries(series) {
   labSeries = series;
+  inspectedCandle = null;
   labIndex = labStart;
   $("lab-symbol").value = String(series);
   $("lab-report").replaceChildren();
   linePoints = [];
   chartFocusIndex = labIndex;
-  if ($("lesson").open) { $("lesson").close(); setLabMode("candle"); }
+  if (activeLab === "quotes") setLabMode("candle");
   else renderLab();
 }
+const historyExamples = [
+  {symbol:"EUR/USD", trade:{side:"buy",quantity:100,entry:1.0825},exit:1.0867,pnl:.42,reason:"觸發停利",opened:"10:00",closed:"11:00"},
+  {symbol:"XAU/USD", trade:{side:"sell",quantity:10,entry:2650},exit:2652.1,pnl:-21,reason:"觸發停損",opened:"09:00",closed:"10:00"},
+  {symbol:"XAU/USD", trade:{side:"buy",quantity:10,entry:2645},exit:2651,pnl:60,reason:"手動平倉",opened:"07:00",closed:"08:00"}
+];
 function renderHistory() {
-  const net = sessionTrades.reduce((sum,trade)=>sum+trade.pnl,0);
-  const count = sessionTrades.length;
-  $("lab-history").replaceChildren(labRecord("已實現損益 " + money.format(net),
-    "交易筆數 " + count + " · 獲利筆數占比 " + (count ? (100*sessionTrades.filter(t=>t.pnl>0).length/count).toFixed(0)+"%" : "—")),
-    ...sessionTrades.map(({symbol,trade,exit,pnl,reason}) => labRecord(symbol+" · "+(trade.side==="buy"?"買入":"賣出")+" · "+money.format(pnl),
-      trade.quantity+" 單位 · 進場 "+trade.entry.toFixed(symbol==="XAU/USD"?2:5)+" → 出場 "+exit.toFixed(symbol==="XAU/USD"?2:5)+" · "+reason)));
-  if (!count) $("lab-history").append(labRecord("目前沒有已平倉紀錄","回到模擬，完成第一筆交易後再來查看。"),
-    labRecord("介面範例 · EUR/USD · 買入 · +US$0.02","10 單位 · 進場 1.08250 → 出場 1.08450 · 手動平倉"));
+  const records = $("history-source").value === "example" ? historyExamples : sessionTrades;
+  const net = records.reduce((sum,row) => sum+row.pnl,0);
+  const wins = records.filter(row => row.pnl > 0), losses = records.filter(row => row.pnl < 0);
+  const grossWin = wins.reduce((sum,row) => sum+row.pnl,0), grossLoss = -losses.reduce((sum,row) => sum+row.pnl,0);
+  $("history-net").textContent=money.format(net);
+  $("history-net").className=net < 0 ? "loss" : "gain";
+  labValueList($("history-stats"),[["交易筆數",records.length],["獲利筆數占比",records.length ? Math.round(wins.length*100/records.length)+"%" : "—"],["平均獲利",wins.length ? money.format(grossWin/wins.length) : "—"],["平均虧損",losses.length ? money.format(-grossLoss/losses.length) : "—"],["獲利因子",grossLoss ? (grossWin/grossLoss).toFixed(2) : "—"],["虛擬餘額",money.format(startingFunds+net)]]);
+  $("lab-history").replaceChildren(...records.map(({symbol,trade,exit,pnl,reason,opened,closed}) => {
+    const row=document.createElement("details"), title=document.createElement("summary"), data=document.createElement("dl");
+    const digits=symbol==="XAU/USD"?2:5;
+    title.textContent=symbol+" · "+(trade.side==="buy"?"買入":"賣出")+" · "+reason+" · "+money.format(pnl);
+    data.className="lab-values";
+    labValueList(data,[["數量",trade.quantity+" 單位"],["已實現損益",money.format(pnl)],["進場價",trade.entry.toFixed(digits)],["出場價",exit.toFixed(digits)],["開倉時間",opened],["平倉時間",closed]]);
+    row.append(title,data);
+    return row;
+  }));
+  if (!records.length) $("lab-history").append(labRecord("目前沒有已平倉紀錄","送出模擬單並平倉後，明細會出現在這裡。"));
 }
+$("history-source").addEventListener("change",renderHistory);
 function backtest(data, spread) {
   const trades=[];
   for(let i=60;i+6<data.length;i++){
@@ -525,34 +552,41 @@ labMarkets.forEach((item,index) => {
   $("lab-quotes").append(quoteButton);
 });
 $("lab-symbol").addEventListener("change", event=>selectLabSeries(Number(event.target.value)));
-$("lab-overlay").addEventListener("change",renderLab);
-$("lab-prev").addEventListener("click",()=>{labIndex=Math.max(labStart,labIndex-1);renderLab();});
-$("lab-next").addEventListener("click",()=>{labIndex=Math.min(labData[labSeries].length-1,labIndex+1);renderLab();});
+
+$("lab-prev").addEventListener("click",()=>{inspectedCandle=null;labIndex=Math.max(labStart,labIndex-1);renderLab();});
+$("lab-next").addEventListener("click",()=>{inspectedCandle=null;labIndex=Math.min(labData[labSeries].length-1,labIndex+1);renderLab();});
 
 let activeLab = null;
 let linePoints = [];
 let chartFocusIndex = 0;
+let inspectedCandle = null;
 const labTitles = {candle:"K 線練習", bb:"布林通道練習", ma:"均線練習", draw:"畫線練習"};
 
 function setLabMode(mode, focus = true) {
   activeLab = mode;
+  inspectedCandle = null;
   $("trade-market").hidden = Boolean(mode);
-  $("candle-lesson").hidden = !mode;
   $("lab-return").hidden = !mode;
-  $("market-heading").textContent = mode ? "市場範例" : "示範行情";
-  $("draw-clear").hidden = mode !== "draw";
-  $("draw-notice").hidden = mode !== "draw";
-  $("lab-chart").toggleAttribute("data-drawing", mode === "draw");
-  if (mode) {
-    $("lab-title").textContent = labTitles[mode];
-    chartFocusIndex = labIndex;
-    $("lab-overlay").value = mode === "bb" || mode === "ma" ? mode : "none";
-    showPhoneScreen("market");
-    renderLab();
-    if (focus) {$("lab-title").focus({preventScroll:true}); window.scrollTo(0,0);}
-  } else {
-    showPhoneScreen("market", focus);
+  const charts = Object.keys(labTitles);
+  const otherTitles = {forex:"什麼是外匯？",quotes:"行情",history:"歷史交易",backtest:"回測"};
+  for (const name of [...charts,...Object.keys(otherTitles)]) {
+    $(name+"-lesson").hidden = mode !== name;
+    const button = $("topic-"+name);
+    button.removeAttribute("aria-pressed");
+    if (mode === name) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
   }
+  $("market-heading").textContent = labTitles[mode] || otherTitles[mode] || "示範行情";
+  $("lab-chart").toggleAttribute("data-drawing", mode === "draw");
+  $("lab-controls").hidden = !labTitles[mode];
+  showPhoneScreen("market");
+  if (labTitles[mode]) {
+    $(mode+"-lesson").querySelector(".chapter-dock").append($("lab-controls"));
+    chartFocusIndex = labIndex;
+    renderLab();
+  }
+  if (mode === "history") renderHistory();
+  if (focus) { $("market-heading").focus({preventScroll:true}); window.scrollTo(0,0); }
 }
 function addLinePoint(index) {
   if (linePoints.length === 2) linePoints = [];
@@ -561,12 +595,13 @@ function addLinePoint(index) {
   renderLab();
 }
 $("lab-chart").addEventListener("click", event => {
-  if (activeLab !== "draw") return;
+  if (activeLab !== "draw" && activeLab !== "candle") return;
   const rect = event.currentTarget.getBoundingClientRect();
   const ratio = (event.clientX-rect.left)/rect.width;
   const first = labIndex-17;
   const slot = Math.max(0,Math.min(17,Math.round((ratio*740-24)*17/692)));
-  addLinePoint(first+slot);
+  if(activeLab === "draw") addLinePoint(first+slot);
+  else { inspectedCandle=first+slot; renderLab(); }
 });
 $("lab-chart").addEventListener("keydown", event => {
   if (activeLab !== "draw" || !["ArrowLeft","ArrowRight","Enter"," "].includes(event.key)) return;
@@ -586,6 +621,18 @@ for (const mode of Object.keys(labTitles)) {
   });
 }
 
+$("bb-width").addEventListener("click", () => {
+  const button=$("bb-width"), show=button.getAttribute("aria-pressed")!=="true";
+  button.setAttribute("aria-pressed",String(show));
+  button.textContent=show?"隱藏通道寬度":"顯示通道寬度";
+  renderLab();
+});
+$("ma-cross").addEventListener("click",()=>{
+  const data=labData[labSeries];
+  const match=data.findIndex((_,index)=>index>=labStart && labCross(data,index));
+  if(match<0){ $("lab-indicator").textContent="這組示範行情在可播放區間沒有死亡交叉。可切換其他商品。"; return; }
+  labIndex=match;renderLab();
+});
 phoneMedia.addEventListener("change", configureScreen);
 configureScreen();
 reset();
