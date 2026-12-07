@@ -134,7 +134,7 @@ body.sheetOn .sheet{transform:none;visibility:visible}
 .art .bd li::marker{color:var(--cy);font-weight:800}
 .tip{margin:22px 0;padding:16px 18px;border:1px solid var(--line2);border-left:3px solid var(--cy);border-radius:10px;background:#0f2440}
 .tip b{display:flex;align-items:center;gap:8px;color:var(--cy);font-size:15px;margin-bottom:4px}
-.tip p{margin:0;color:#dbe2f2}
+.tip p,.art .bd .tip p{margin:0;color:#dbe2f2}
 .vid{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin:18px 0}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .practice{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0;padding:16px 18px;border-radius:12px;border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,var(--cy),var(--vi)) border-box}
@@ -151,6 +151,7 @@ body.sheetOn .sheet{transform:none;visibility:visible}
 .rc>div{display:flex;flex-direction:column;gap:6px;flex:1}
 .rc b{font-size:14px;line-height:1.45;padding:0 4px}
 .rc small{font-size:12px;color:var(--mut);padding:0 4px;margin-top:auto}
+body.isNote footer.ft span{display:none}
 .nf{padding:80px 0;text-align:center;color:var(--mut)}
 [hidden]{display:none!important}
 @media (max-width:820px),(max-height:480px){
@@ -444,7 +445,29 @@ $('#shGo').onclick=()=>{MULTI.forEach(k=>st[k]=tmp[k]);st.page=1;closeSheet();to
 /* ================= 內文頁（#/note/:id） ================= */
 function renderNote(id){const v=$('#vNote'),n=notes.find(x=>x.id===id);
   if(!n){v.innerHTML=`<div class="nf">${esc(t('找不到這篇筆記。'))}<br><br><a class="btnP" href="${location.pathname}">${esc(t('回學院首頁'))}</a></div>`;return}
-  v.innerHTML=`<article class="art"><h1>${esc(loc(n,'title'))}</h1></article>`;
+  const list=location.pathname+location.search;
+  const info=[n.pair==='XAU/USD'?pairLabel(n.pair):n.pair,t(n.topic),t(n.level),t(n.type),fDate(n.date),t('閱讀約 {n} 分鐘',{n:n.readMin||1})];
+  const body=loc(n,'body')||[];
+  // body：字串＝段落（第一段當導言；「練習方式：」開頭的段落用提示框）；物件 {h}、{ol:[…]}、{tip,title} 給之後的長文用
+  const blk=(x,i)=>{
+    if(typeof x==='string'){const m=x.match(/^(練習方式|How to practice|練習方法|연습 방법)[：:]\s*([\s\S]*)$/);
+      if(m)return `<div class="tip"><b>${SVG(IC.doc)}${esc(t('練習方式'))}</b><p>${esc(m[2])}</p></div>`;
+      return i===0?`<p class="lead">${esc(x)}</p>`:`<p>${esc(x)}</p>`}
+    if(x&&x.h)return `<h2>${esc(x.h)}</h2>`;
+    if(x&&x.ol)return `<ol>${x.ol.map(y=>`<li>${esc(y)}</li>`).join('')}</ol>`;
+    if(x&&x.tip)return `<div class="tip"><b>${SVG(IC.doc)}${esc(x.title||t('練習方式'))}</b><p>${esc(x.tip)}</p></div>`;
+    return ''};
+  const back=location.href.split('#')[0]+'#/note/'+encodeURIComponent(n.id);
+  const practice=n.lesson?`<div class="practice"><div><b>${esc(t('這篇有互動練習'))}</b><small>${esc(t('在 FX App 教學模式用虛擬資金操作一次，不影響你的帳戶。'))}</small></div>
+<a class="btnP" href="${esc(APP+'?lesson='+encodeURIComponent(n.lesson)+'&back='+encodeURIComponent(back))}">${SVG(IC.play)}${esc(t('開始練習'))}</a></div>`:'';
+  const score=x=>(x.topic===n.topic?3:0)+(x.pair===n.pair?2:0)+(x.level===n.level?1:0);
+  const rel=notes.filter(x=>x.id!==n.id).map((x,i)=>[x,score(x),i]).sort((a,b)=>b[1]-a[1]||byDate(a[0],b[0])||a[2]-b[2]).slice(0,3).map(a=>a[0]);
+  v.innerHTML=`<nav class="crumb" aria-label="${esc(t('麵包屑'))}"><a href="${esc(list)}">${esc(t('HAIYI 學院'))}</a><i>›</i><a href="${esc(location.pathname+qs({pair:[],topic:[n.topic],level:[],type:'',sort:'new',q:'',page:1}))}">${esc(t(n.topic))}</a><i>›</i><span aria-current="page">${esc(loc(n,'title'))}</span></nav>
+<article class="art"><h1>${esc(loc(n,'title'))}</h1><div class="info">${info.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+${n.video?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(n.video)}" title="${esc(t('教學影片'))}" allowfullscreen loading="lazy"></iframe></div>`:''}
+<div class="bd">${body.map(blk).join('')}</div>${practice}
+<p class="disc">${esc(t('本站內容為教學與復盤用途，範例行情為教學合成資料或過去行情，不構成任何投資建議，也不預測未來價格。'))}</p>
+${rel.length?`<section class="rel"><h2>${esc(t('相關筆記'))}</h2><div class="relG">${rel.map(x=>`<a class="rc" href="${esc(noteHref(x))}">${thumb(x)}<div><b>${esc(loc(x,'title'))}</b><small>${esc(t(x.topic))} ・ ${esc(t('閱讀約 {n} 分鐘',{n:x.readMin||1}))}</small></div></a>`).join('')}</div></section>`:''}</article>`;
   document.title=loc(n,'title')+'｜'+t('HAIYI 學院');
 }
 
@@ -452,7 +475,7 @@ function renderNote(id){const v=$('#vNote'),n=notes.find(x=>x.id===id);
 let lastKey='';
 function route(){if(location.href===lastKey)return;lastKey=location.href;
   const m=location.hash.match(/^#\/note\/([^/?#]+)/);
-  $('#vList').hidden=!!m;$('#vNote').hidden=!m;
+  $('#vList').hidden=!!m;$('#vNote').hidden=!m;document.body.classList.toggle('isNote',!!m);
   if(m){renderNote(decodeURIComponent(m[1]));scrollTo({top:0})}else{fromURL();renderList()}}
 addEventListener('popstate',route);addEventListener('hashchange',route);
 
