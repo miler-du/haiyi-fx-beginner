@@ -4,143 +4,469 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HAIYI 學院｜外匯與黃金練習筆記</title>
-<meta name="description" content="用篩選找到你要的外匯、黃金教學筆記與影片，看完直接在模擬器練同一題。僅供教育用途。">
+<meta name="description" content="依商品、主題、程度篩選外匯與黃金教學筆記、影片與復盤。僅供教育用途。">
+<!-- 「開始練習」連到 FX App 教學模式（index.html?lesson=<id>）。App 換網址時只改這一行 -->
+<meta name="haiyi-app" content="https://miler-du.github.io/FX/index.html">
 <style>
-:root{color-scheme:dark;--bg:#0a1024;--surface:#101b36;--surface2:#0d1630;--edge:#2a3b60;--text:#f2f6ff;--muted:#b9c6df;--cyan:#63e9f2;--violet:#c4b2ff;--grad:linear-gradient(90deg,#00C7E6,#A23BFF)}
+:root{color-scheme:dark;--bg:#0a1328;--panel:#0f1a36;--panel2:#13204a;--line:#22325a;--line2:#2c3f6e;--tx:#eef2fb;--mut:#9aa8c8;--dim:#6f7fa6;--cy:#22d3ee;--vi:#8b5cf6;--cyS:rgba(34,211,238,.12);--viS:rgba(139,92,246,.16)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 90% 0%,#172a4c 0%,transparent 45%),var(--bg);color:var(--text);font:16px/1.65 system-ui,"Noto Sans TC",sans-serif}
-a{color:var(--cyan);text-underline-offset:.2em}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;font-size:.9rem}
-nav .brand{font-weight:900;letter-spacing:.12em;color:var(--cyan)}
-nav .links{display:flex;gap:16px;flex-wrap:wrap}
-nav .links a{text-decoration:none;color:var(--muted)}
-header.hero{padding:22px 0 8px}
-.eyebrow{color:var(--cyan);font-weight:750;font-size:.85rem;letter-spacing:.12em}
-h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.25;margin:.2em 0 .3em}
-.lead{color:var(--muted);max-width:720px;margin:0}
-.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:22px 0 40px;align-items:start}
-.filters{position:sticky;top:12px;display:flex;flex-direction:column;gap:18px;padding:18px;border:1px solid var(--edge);border-radius:18px;background:var(--surface2)}
-.search{width:100%;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:var(--bg);color:var(--text);font-size:15px}
-.group h3{margin:0 0 8px;font-size:.85rem;color:var(--muted);font-weight:750;letter-spacing:.06em}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.ic{width:18px;height:18px;flex:none}
+.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+/* 導覽列 */
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(10,19,40,.92);backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:66px;position:relative}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px;letter-spacing:.04em}
+.brand .lg{width:34px;height:34px;border-radius:8px;border:1px solid #1d5a73;background:#0b2340;display:grid;place-items:center;color:var(--cy)}
+.brand .lg svg{width:22px;height:22px}
+.brand small{font-size:18px;font-weight:800;letter-spacing:0}
+.nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:15px;color:#cdd6ea}
+.nav a:hover{color:var(--cy)}
+.nav .ext::after{content:" ↗";color:var(--mut)}
+.lang{position:relative}
+.lang>button{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;font-size:14px}
+.lang>button::after{content:"";width:6px;height:6px;border:solid var(--mut);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px)}
+.lang ul{position:absolute;right:0;top:42px;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line2);border-radius:10px;min-width:140px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:5}
+.lang.open ul{display:block}
+.lang li button{width:100%;text-align:left;padding:8px 10px;border-radius:6px;font-size:14px}
+.lang li button:hover,.lang li button[aria-current="true"]{background:var(--cyS);color:var(--cy)}
+.menuBtn{display:none;width:40px;height:40px;place-items:center;border-radius:8px}
+.menuBtn svg{width:22px;height:22px}
+/* 列表頁 */
+h1.pt{font-size:34px;line-height:1.3;margin:30px 0 22px;letter-spacing:.02em}
+.sRow{display:flex;align-items:center;gap:20px}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border:1px solid var(--line2);border-radius:10px;background:var(--panel)}
+.search svg{color:var(--cy)}
+.search input{flex:1;min-width:0;height:100%;background:none;border:0;color:var(--tx);font:inherit;font-size:15px;outline:none}
+.search input::placeholder{color:var(--dim)}
+.search:focus-within{border-color:var(--cy)}
+.clear{font-size:14px;color:#cdd6ea;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
+.clear:disabled{opacity:.45;cursor:default}
+.fPanel{margin-top:12px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);padding:0 16px}
+.fRow{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start;padding:10px 0}
+.fRow+.fRow{border-top:1px solid var(--line)}
+.fRow>b{font-size:14px;line-height:32px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:transparent;color:var(--text);font-size:14px;cursor:pointer}
-.chip[aria-pressed="true"]{border-color:transparent;background:var(--grad);color:#fff;font-weight:750}
-.chip .n{opacity:.7;font-size:12px;margin-left:4px}
-.reset{background:none;border:0;color:var(--cyan);text-align:left;padding:0;cursor:pointer;font-size:14px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.bar .count{color:var(--muted);font-size:14px}
-.bar select{min-height:38px;border-radius:10px;border:1px solid var(--edge);background:var(--surface2);color:var(--text);padding:0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:18px;background:var(--surface);overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0}
-.card:hover{border-color:rgba(99,233,242,.6)}
-.thumb{position:relative;height:120px;background:linear-gradient(135deg,rgba(0,199,230,.22),rgba(162,59,255,.22)),var(--surface2);display:flex;align-items:flex-end;padding:12px 14px}
-.thumb .sym{font-weight:900;font-size:1.5rem;letter-spacing:.04em}
-.thumb .type{position:absolute;top:10px;right:10px;padding:2px 10px;border-radius:999px;background:rgba(7,11,24,.75);font-size:12px;font-weight:750;color:var(--cyan)}
-.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h2{font-size:1.05rem;line-height:1.4;margin:0}
-.card p{margin:0;color:var(--muted);font-size:14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tag{font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid var(--edge);color:var(--muted)}
-.empty{padding:40px 20px;text-align:center;border:1px dashed var(--edge);border-radius:18px;color:var(--muted)}
-dialog{width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid var(--edge);border-radius:20px;background:var(--surface2);color:var(--text);padding:0}
-dialog::backdrop{background:rgba(3,6,15,.75)}
-.dlg{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px}
-.dlg .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.dlg h2{margin:0;font-size:1.35rem;line-height:1.35}
-.close{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:transparent;color:var(--text);font-size:20px;cursor:pointer}
-.meta{color:var(--muted);font-size:13px}
-.video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.dlg ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
-.actions{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none}
-.btn.primary{background:var(--grad);color:#fff}
-.btn.ghost{border:1px solid var(--edge);color:var(--text)}
-.note{font-size:12px;color:var(--muted);border-top:1px solid var(--edge);padding-top:10px}
-footer{border-top:1px solid var(--edge);padding:22px 0 40px;color:var(--muted);font-size:13px}
-.filter-toggle{display:none}
-@media (max-width:820px){
-  .layout{grid-template-columns:1fr}
-  .filters{position:static;display:none}
-  .filters.open{display:flex}
-  .filter-toggle{display:inline-flex;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:var(--surface2);color:var(--text);font-weight:750;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--line2);border-radius:6px;font-size:14px;color:#d5ddef;background:transparent;white-space:nowrap}
+.chip .n{font-size:11px;color:var(--dim)}
+.chip:hover{border-color:#3b5490}
+.chip[aria-pressed="true"]{border-color:var(--cy);background:var(--cyS);color:var(--cy);font-weight:700}
+.chip[aria-pressed="true"] .n{color:var(--cy)}
+.chip.zero{color:var(--dim)}
+.mBar{display:none}
+.tabs{display:flex;gap:4px;margin-top:20px;border-bottom:1px solid var(--line)}
+.tab{position:relative;padding:12px 16px 13px;font-size:15px;color:#cdd6ea}
+.tab .n{font-size:11px;margin-left:5px;color:var(--dim)}
+.tab[aria-selected="true"]{color:var(--cy);font-weight:700}
+.tab[aria-selected="true"] .n{color:var(--cy)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--cy)}
+.tab:disabled{color:#4f5f86;cursor:not-allowed}
+.tab:disabled .n{color:#4f5f86}
+.rBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 14px}
+.rBar .cnt{font-size:14px;color:#cdd6ea}
+.rBar .cnt b{font-size:20px;color:var(--tx);margin:0 4px}
+.sorts{display:flex;gap:18px;font-size:14px}
+.sorts button{color:#cdd6ea;padding:2px 0}
+.sorts button[aria-pressed="true"]{color:var(--cy);font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{display:grid;grid-template-columns:160px 1fr auto;gap:20px;align-items:center;padding:10px 24px 10px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);transition:border-color .15s,background .15s}
+.card:hover{border-color:rgba(34,211,238,.55);background:#112045}
+.th{position:relative;aspect-ratio:5/4;border-radius:6px;overflow:hidden;border:1px solid var(--line2)}
+.th svg.tpl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.th .ty{position:absolute;left:6px;top:6px;display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:5px;border:1px solid #3b4f7f;background:rgba(7,12,28,.82);font-size:11px;font-weight:700;color:#e5ebf7}
+.th .ty svg{width:12px;height:12px}
+.th .pr{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-weight:900;font-size:15px;letter-spacing:.04em;color:#f3f6ff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.card .tx{min-width:0;display:flex;flex-direction:column;gap:4px}
+.card h2{margin:0;font-size:19px;line-height:1.4;font-weight:800}
+.card .sm{margin:0;color:#c3cde3;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .tg{font-size:13px;color:#c3cde3}
+.card .mt{display:flex;gap:14px;font-size:13px;color:var(--mut)}
+.card .mt span{display:inline-flex;align-items:center;gap:5px}
+.card .mt svg{width:13px;height:13px}
+.lv{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:6px;font-weight:800;font-size:16px;border:1px solid #1f6a7c;background:rgba(34,211,238,.08);color:#b9f3fb;white-space:nowrap}
+.lv::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.lv.adv{border-color:#5b3fa8;background:var(--viS);color:#d6c8ff}
+.empty{padding:48px 20px;text-align:center;border:1px dashed var(--line2);border-radius:10px;color:var(--mut)}
+.empty button{color:var(--cy);text-decoration:underline;text-underline-offset:4px;margin-top:8px}
+.pager{display:flex;justify-content:center;gap:8px;margin:22px 0 6px}
+.pager button{min-width:36px;height:36px;padding:0 10px;border:1px solid var(--line2);border-radius:6px;font-size:14px;color:#cdd6ea}
+.pager button[aria-current="page"]{border-color:var(--cy);background:var(--cyS);color:var(--tx);font-weight:700}
+.pager button:disabled{opacity:.4;cursor:default}
+footer.ft{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:#b5c0d8}
+footer.ft .wrap{display:flex;gap:26px;align-items:baseline}
+footer.ft a{font-weight:800;font-size:14px;color:var(--tx);white-space:nowrap}
+footer.ft a::after{content:" ↗";color:var(--mut)}
+/* 手機篩選面板 */
+.sheetBg{position:fixed;inset:0;background:rgba(3,7,18,.66);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:88vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-bottom:0;border-radius:16px 16px 0 0;transform:translateY(102%);transition:transform .25s ease;padding-bottom:env(safe-area-inset-bottom);visibility:hidden}
+body.sheetOn .sheetBg{opacity:1;pointer-events:auto}
+body.sheetOn .sheet{transform:none;visibility:visible}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:#4a5b86;margin:8px auto 0}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 12px;border-bottom:1px solid var(--line)}
+.sheet header b{font-size:22px}
+.sheet header button{width:40px;height:40px;display:grid;place-items:center}
+.sheet .sb{overflow:auto;padding:4px 16px}
+.sheet .fRow{grid-template-columns:1fr;gap:8px;padding:14px 0}
+.sheet .fRow>b{line-height:1.4}
+.sheet .chip{height:44px;padding:0 10px}
+.sheet footer{display:grid;grid-template-columns:1fr 1.8fr;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+.sheet footer button{height:46px;border-radius:8px;font-weight:800;font-size:16px}
+.sheet .sClr{border:1px solid var(--line2)}
+.sheet .sGo{background:var(--cy);color:#04121a}
+/* 內文頁 */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:#cdd6ea;margin:24px 0 0}
+.crumb a:hover{color:var(--cy)}
+.crumb i{font-style:normal;color:var(--dim)}
+.art{max-width:680px;margin:28px auto 0}
+.art h1{font-size:36px;line-height:1.3;margin:0 0 12px}
+.info{display:flex;flex-wrap:wrap;gap:6px 0;font-size:14px;color:#cdd6ea;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.info span{padding:0 10px;border-left:1px solid var(--line2)}
+.info span:first-child{padding-left:0;border-left:0;color:var(--cy);font-weight:800}
+.art .lead{font-size:16px;line-height:1.85;color:#dbe2f2;margin:20px 0 6px}
+.art .bd p{font-size:16px;line-height:1.85;color:#dbe2f2;margin:14px 0}
+.art .bd h2{font-size:21px;margin:28px 0 10px}
+.art .bd ol{margin:12px 0;padding-left:1.6em}
+.art .bd li{font-size:16px;line-height:1.85;color:#dbe2f2;margin:4px 0}
+.art .bd li::marker{color:var(--cy);font-weight:800}
+.tip{margin:22px 0;padding:16px 18px;border:1px solid var(--line2);border-left:3px solid var(--cy);border-radius:10px;background:#0f2440}
+.tip b{display:flex;align-items:center;gap:8px;color:var(--cy);font-size:15px;margin-bottom:4px}
+.tip p{margin:0;color:#dbe2f2}
+.vid{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin:18px 0}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.practice{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0;padding:16px 18px;border-radius:12px;border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,var(--cy),var(--vi)) border-box}
+.practice b{display:block;font-size:16px}
+.practice small{color:var(--mut);font-size:13px}
+.btnP{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;background:var(--cy);color:#04121a;font-weight:800;white-space:nowrap}
+.btnP svg{width:16px;height:16px}
+.disc{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:26px}
+.rel h2{font-size:22px;margin:30px 0 14px}
+.relG{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rc{display:flex;flex-direction:column;gap:8px;padding:6px 6px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--panel)}
+.rc:hover{border-color:rgba(34,211,238,.55)}
+.rc .th{aspect-ratio:2/1}
+.rc>div{display:flex;flex-direction:column;gap:6px;flex:1}
+.rc b{font-size:14px;line-height:1.45;padding:0 4px}
+.rc small{font-size:12px;color:var(--mut);padding:0 4px;margin-top:auto}
+.nf{padding:80px 0;text-align:center;color:var(--mut)}
+[hidden]{display:none!important}
+@media (max-width:820px),(max-height:480px){
+  .wrap{width:calc(100% - 32px)}
+  .top .wrap{height:56px;gap:8px}
+  .brand{font-size:18px;gap:10px}.brand small{font-size:16px}
+  .nav{gap:4px}
+  .nav a{display:none}
+  .lang>button{border:0;padding:0 6px}
+  .menuBtn{display:grid}
+  .nav.open{position:absolute;top:56px;left:-16px;right:-16px;flex-direction:column;align-items:stretch;gap:0;padding:4px 16px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .nav.open a{display:block;padding:13px 0;border-bottom:1px solid var(--line)}
+  .nav.open .lang{display:none}
+  h1.pt{font-size:28px;margin:22px 0 16px}
+  .sRow{gap:12px}
+  .fPanel{display:none}
+  .mBar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .mBar button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);font-size:15px;font-weight:800}
+  .mBar .fb svg{color:var(--cy)}
+  .mBar .fb .badge{min-width:18px;height:18px;padding:0 5px;border-radius:4px;background:#1c3155;color:var(--cy);font-size:12px;display:grid;place-items:center}
+  .mBar .on{border-color:var(--cy);background:var(--cyS);color:var(--tx)}
+  .mBar .on::after{content:"×";font-weight:400;font-size:18px;color:#cdd6ea;margin-left:2px}
+  .tabs{gap:0;overflow-x:auto;scrollbar-width:none}
+  .tab{padding:12px 12px;white-space:nowrap}
+  .rBar .cnt b{font-size:18px}
+  .sorts{gap:12px;font-size:13px}
+  .card{grid-template-columns:88px 1fr;gap:10px;padding:8px;align-items:start}
+  .card .thc{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .card .th{width:88px}
+  .th .ty{font-size:10px;left:4px;top:4px;padding:1px 4px}
+  .th .ty svg{width:10px;height:10px}
+  .th .pr{font-size:11px}
+  .card h2{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .sm{font-size:12.5px}
+  .card .tg{font-size:12.5px}
+  .card .mt{font-size:12px;gap:8px}
+  .card .lvR{display:none}
+  .lv{height:20px;padding:0 6px;font-size:11px;gap:4px}
+  .lv::before{width:4px;height:4px}
+  .pager button{min-width:44px;height:44px;padding:0 14px}
+  footer.ft .wrap{flex-direction:column;gap:8px}
+  .art{margin-top:18px}
+  .art h1{font-size:26px}
+  .crumb{font-size:13px;margin-top:16px}
+  .practice{flex-direction:column;align-items:stretch}
+  .btnP{justify-content:center}
+  .relG{grid-template-columns:1fr}
+  .rc{flex-direction:row;align-items:center;padding:6px}
+  .rc .th{width:96px;flex:none;aspect-ratio:5/4}
+  .rc>div{min-width:0}
 }
+@media (min-width:821px) and (min-height:481px){.card .lvM{display:none}.card .thc{display:contents}.sheet,.sheetBg{display:none}}
+@media (max-height:480px){.sheet{max-height:94vh}.sheet .fRow{padding:8px 0}.sheet .chip{height:38px}.sheet .grab{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav aria-label="網站導覽"><div class="brand">HAIYI 學院</div><div class="links"><a href="https://miler-du.github.io/haiyi-preview-7k3q/">關於 HAIYI FX</a><a href="./index.html">免費新手版</a><a href="https://www.instagram.com/ethen_vale/" rel="noopener noreferrer">Instagram</a></div></nav>
-<header class="hero">
-<div class="eyebrow">外匯・黃金・練習筆記</div>
-<h1>想學哪一題，就篩出哪一題。</h1>
-<p class="lead">依商品、主題、程度挑選教學筆記與影片。每一篇看完，都能直接在模擬器用同一個情境練一次。</p>
-</header>
-<div class="layout">
-<aside class="filters" id="filters" aria-label="篩選條件">
-<input class="search" id="q" type="search" placeholder="搜尋：布林、停損、黃金…" aria-label="搜尋筆記">
-<div class="group"><h3>商品</h3><div class="chips" data-key="sym"></div></div>
-<div class="group"><h3>主題</h3><div class="chips" data-key="topic"></div></div>
-<div class="group"><h3>程度</h3><div class="chips" data-key="level"></div></div>
-<div class="group"><h3>形式</h3><div class="chips" data-key="type"></div></div>
-<button class="reset" id="reset" type="button">清除全部條件</button>
-</aside>
-<main>
-<div class="bar"><button class="filter-toggle" id="ft" type="button" aria-controls="filters" aria-expanded="false">篩選條件</button><span class="count" id="count" role="status"></span>
-<select id="sort" aria-label="排序"><option value="new">最新上傳</option><option value="old">最早上傳</option></select></div>
-<div class="grid" id="grid"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./learn.html"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16M19 4v16M5 12h14"/><path d="M5 7h4l2 2h4M15 17h4M5 17h4l2-2h2"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="13" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></span>HAIYI <small data-t>學院</small></a>
+  <nav class="nav" id="nav">
+    <a href="https://miler-du.github.io/haiyi-preview-7k3q/" data-t>關於 HAIYI FX</a>
+    <a href="./index.html" data-t>免費新手版</a>
+    <a class="ext" href="https://www.instagram.com/ethen_vale/" rel="noopener noreferrer">Instagram</a>
+    <div class="lang" id="lang"><button type="button" aria-haspopup="true" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg><span id="langTag"></span></button><ul role="menu"></ul></div>
+  </nav>
+  <button class="menuBtn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="選單" data-ta><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<main id="vList" class="wrap">
+  <h1 class="pt" data-t>教學筆記</h1>
+  <div class="sRow">
+    <label class="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="q" type="search" placeholder="搜尋：布林、停損、黃金…" aria-label="搜尋筆記" data-ta></label>
+    <button class="clear" id="clr" type="button" data-t>清除條件</button>
+  </div>
+  <section class="fPanel" id="fPanel" aria-label="篩選條件" data-ta></section>
+  <div class="mBar" id="mBar"></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="rBar"><span class="cnt" id="cnt" role="status"></span><div class="sorts" id="sorts" role="group" aria-label="排序" data-ta></div></div>
+  <div class="list" id="list"></div>
+  <nav class="pager" id="pager" aria-label="分頁" data-ta></nav>
 </main>
-</div>
-</div>
-<dialog id="dlg" aria-labelledby="dlgT"><div class="dlg">
-<div class="top"><h2 id="dlgT"></h2><button class="close" id="dlgX" type="button" aria-label="關閉">×</button></div>
-<div class="meta" id="dlgM"></div>
-<div id="dlgV"></div>
-<ol id="dlgB"></ol>
-<div class="actions"><a class="btn primary" id="dlgP" href="./index.html">在模擬器練這一題</a><a class="btn ghost" href="https://miler-du.github.io/haiyi-preview-7k3q/">支持 HAIYI FX</a></div>
-<p class="note">本筆記為教學與復盤用途，範例行情為教學合成資料或過去行情，不構成任何投資建議，也不預測未來價格。</p>
-</div></dialog>
-<footer><div class="wrap">HAIYI FX 提供示範行情與虛擬資金練習，僅供教育用途。無真實交易、代操、個別投資建議或報酬保證。<span id="upd"></span></div></footer>
+
+<main id="vNote" class="wrap" hidden></main>
+
+<div class="sheetBg" id="sheetBg"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="grab"></div>
+  <header><b id="shT" data-t>篩選</b><button type="button" id="shX" aria-label="關閉" data-ta><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="sb" id="shB"></div>
+  <footer><button class="sClr" id="shC" type="button" data-t>清除</button><button class="sGo" id="shGo" type="button"></button></footer>
+</section>
+
+<footer class="ft"><div class="wrap"><a href="https://miler-du.github.io/haiyi-preview-7k3q/" rel="noopener" data-t>支持 HAIYI</a><span data-t>本站內容為教學與復盤用途，範例行情為教學合成資料或過去行情，不構成任何投資建議，也不預測未來價格。</span></div></footer>
+
 <script>
 (function(){
-const SYM={EURUSD:"EUR/USD",USDJPY:"USD/JPY",XAUUSD:"黃金 XAU/USD"};
-const KEYS=["sym","topic","level","type"];
-const TYPES=["筆記","影片","復盤"];
-let notes=[], state={q:"",sort:"new",sym:[],topic:[],level:[],type:[]};
-const $=id=>document.getElementById(id);
-const label=(k,v)=>k==="sym"?(SYM[v]||v):v;
-function readHash(){const h=new URLSearchParams(location.hash.slice(1));KEYS.forEach(k=>state[k]=(h.get(k)||"").split(",").filter(Boolean));state.q=h.get("q")||"";$("q").value=state.q;const n=h.get("note");return n;}
-function writeHash(note){const h=new URLSearchParams();KEYS.forEach(k=>{if(state[k].length)h.set(k,state[k].join(","))});if(state.q)h.set("q",state.q);if(note)h.set("note",note);const s=h.toString();history.replaceState(null,"",s?"#"+s:location.pathname+location.search);}
-function match(n,skip){if(state.q){const t=(n.title+n.summary+n.topic+(SYM[n.sym]||n.sym)+n.body.join("")).toLowerCase();if(!t.includes(state.q.toLowerCase()))return false}
- return KEYS.every(k=>k===skip||!state[k].length||state[k].includes(n[k]));}
-function chips(){document.querySelectorAll(".chips").forEach(box=>{const k=box.dataset.key;
- let vals=[...new Set(notes.map(n=>n[k]))];if(k==="type")vals=[...new Set([...TYPES,...vals])];
- box.innerHTML="";vals.forEach(v=>{const c=notes.filter(n=>n[k]===v&&match(n,k)).length;const b=document.createElement("button");b.type="button";b.className="chip";
-  b.setAttribute("aria-pressed",state[k].includes(v));b.innerHTML="";b.append(label(k,v));const s=document.createElement("span");s.className="n";s.textContent=c;b.append(s);
-  b.onclick=()=>{state[k]=state[k].includes(v)?state[k].filter(x=>x!==v):[...state[k],v];render()};box.append(b)})});}
-function render(){chips();const list=notes.filter(n=>match(n)).sort((a,b)=>state.sort==="new"?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
- $("count").textContent="共 "+list.length+" 篇";const g=$("grid");g.innerHTML="";
- if(!list.length){g.innerHTML='<div class="empty">這個條件目前還沒有內容。<br>影片與新筆記陸續上傳中，可以先到 <a href="https://www.instagram.com/ethen_vale/" rel="noopener noreferrer">Instagram</a> 追蹤更新。</div>';}
- list.forEach(n=>{const c=document.createElement("button");c.type="button";c.className="card";
-  c.innerHTML='<div class="thumb"><span class="sym"></span><span class="type"></span></div><div class="body"><h2></h2><p></p><div class="tags"></div></div>';
-  c.querySelector(".sym").textContent=SYM[n.sym]||n.sym;c.querySelector(".type").textContent=n.type+(n.video?" ▶":"");
-  c.querySelector("h2").textContent=n.title;c.querySelector("p").textContent=n.summary;
-  const t=c.querySelector(".tags");[n.topic,n.level,n.date].forEach(x=>{const s=document.createElement("span");s.className="tag";s.textContent=x;t.append(s)});
-  c.onclick=()=>openNote(n);g.append(c)});
- writeHash();}
-function openNote(n){$("dlgT").textContent=n.title;$("dlgM").textContent=[SYM[n.sym]||n.sym,n.topic,n.level,n.type,n.date].join("｜");
- $("dlgV").innerHTML=n.video?'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(n.video)+'" title="教學影片" allowfullscreen loading="lazy"></iframe></div>':"";
- const b=$("dlgB");b.innerHTML="";n.body.forEach(x=>{const li=document.createElement("li");li.textContent=x;b.append(li)});
- $("dlgP").href="./index.html"+(n.practice?"#"+n.practice:"");writeHash(n.id);$("dlg").showModal();}
-$("dlgX").onclick=()=>$("dlg").close();$("dlg").addEventListener("close",()=>writeHash());
-$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
-$("q").addEventListener("input",e=>{state.q=e.target.value.trim();render()});
-$("sort").onchange=e=>{state.sort=e.target.value;render()};
-$("reset").onclick=()=>{KEYS.forEach(k=>state[k]=[]);state.q="";$("q").value="";render()};
-$("ft").onclick=()=>{const f=$("filters");const o=f.classList.toggle("open");$("ft").setAttribute("aria-expanded",o)};
-fetch("./notes.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{notes=d.notes||[];$("upd").textContent="　最後更新："+d.updated;const id=readHash();render();
- const n=notes.find(x=>x.id===id);if(n)openNote(n);}).catch(()=>{$("grid").innerHTML='<div class="empty">筆記載入失敗，請重新整理。</div>'});
+'use strict';
+/* ================= 語言（繁中／English／日本語／한국어）：與 FX App 同結構，key 為繁中，值為 [en, ja, ko] ================= */
+const I18N={
+'學院':['Academy','アカデミー','아카데미'],
+'關於 HAIYI FX':['About HAIYI FX','HAIYI FX について','HAIYI FX 소개'],
+'免費新手版':['Free beginner app','無料の初心者版','무료 초보자 버전'],
+'選單':['Menu','メニュー','메뉴'],
+'教學筆記':['Lessons & notes','学習ノート','학습 노트'],
+'搜尋：布林、停損、黃金…':['Search: Bollinger, stop loss, gold…','検索：ボリンジャー、損切り、金…','검색: 볼린저, 손절, 금…'],
+'搜尋筆記':['Search notes','ノートを検索','노트 검색'],
+'清除條件':['Clear filters','条件をクリア','조건 지우기'],
+'篩選條件':['Filters','絞り込み条件','필터 조건'],
+'篩選':['Filter','絞り込み','필터'],
+'清除':['Clear','クリア','지우기'],
+'關閉':['Close','閉じる','닫기'],
+'不限':['Any','すべて','전체'],
+'商品':['Instrument','銘柄','종목'],
+'主題':['Topic','テーマ','주제'],
+'程度':['Level','レベル','난이도'],
+'全部':['All','すべて','전체'],
+'筆記':['Notes','ノート','노트'],
+'影片':['Videos','動画','영상'],
+'復盤':['Reviews','振り返り','복기'],
+'排序':['Sort','並び替え','정렬'],
+'最新上傳':['Newest','新着順','최신순'],
+'最熱門':['Popular','人気順','인기순'],
+'閱讀時間':['Reading time','読了時間','읽는 시간'],
+'共 {n} 篇':['{n} articles','全 {n} 件','총 {n}편'],
+'顯示 {n} 篇結果':['Show {n} results','{n} 件を表示','{n}개 결과 보기'],
+'閱讀約 {n} 分鐘':['{n} min read','約 {n} 分で読めます','약 {n}분 분량'],
+'上一頁':['Previous','前へ','이전'],
+'下一頁':['Next','次へ','다음'],
+'分頁':['Pagination','ページ送り','페이지'],
+'這個條件目前還沒有內容。':['Nothing matches these filters yet.','この条件に合う記事はまだありません。','이 조건에 맞는 글이 아직 없습니다.'],
+'清除條件再看看':['Clear filters and try again','条件をクリアして再表示','조건을 지우고 다시 보기'],
+'筆記載入失敗，請重新整理。':['Could not load notes. Please refresh.','ノートを読み込めませんでした。再読み込みしてください。','노트를 불러오지 못했습니다. 새로고침해 주세요.'],
+'支持 HAIYI':['Support HAIYI','HAIYI を応援','HAIYI 후원하기'],
+'本站內容為教學與復盤用途，範例行情為教學合成資料或過去行情，不構成任何投資建議，也不預測未來價格。':['All content is for education and review only. Sample prices are synthetic or historical, are not investment advice, and do not predict future prices.','本サイトの内容は学習・振り返り用です。例示の値動きは教材用の合成データまたは過去の相場で、投資助言ではなく、将来の価格を予測するものでもありません。','이 사이트의 내용은 교육 및 복기용입니다. 예시 시세는 교육용 합성 데이터 또는 과거 시세이며 투자 조언이 아니고 미래 가격을 예측하지 않습니다.'],
+'HAIYI 學院':['HAIYI Academy','HAIYI アカデミー','HAIYI 아카데미'],
+'相關筆記':['Related notes','関連ノート','관련 노트'],
+'練習方式':['How to practice','練習方法','연습 방법'],
+'這篇有互動練習':['This note has a hands-on lesson','この記事には実践レッスンがあります','이 글에는 실습 레슨이 있습니다'],
+'在 FX App 教學模式用虛擬資金操作一次，不影響你的帳戶。':['Try it in the FX App lesson mode with virtual funds. Your own account is not touched.','FX App のレッスンモードで仮想資金を使って操作します。あなたの口座には影響しません。','FX App 레슨 모드에서 가상 자금으로 직접 해 보세요. 내 계좌에는 영향이 없습니다.'],
+'開始練習':['Start practice','練習を始める','연습 시작'],
+'找不到這篇筆記。':['This note could not be found.','このノートは見つかりません。','이 노트를 찾을 수 없습니다.'],
+'回學院首頁':['Back to Academy','アカデミーへ戻る','아카데미로 돌아가기'],
+'教學影片':['Lesson video','解説動画','강의 영상'],
+'麵包屑':['Breadcrumb','パンくずリスト','이동 경로'],
+/* 資料值：商品、主題、程度 */
+'黃金 XAU/USD':['Gold XAU/USD','金 XAU/USD','금 XAU/USD'],
+'外匯入門':['FX basics','FX 入門','외환 입문'],
+'K 線':['Candlesticks','ローソク足','캔들'],
+'布林通道':['Bollinger Bands','ボリンジャーバンド','볼린저 밴드'],
+'均線':['Moving averages','移動平均線','이동평균선'],
+'成本與保證金':['Costs & margin','コストと証拠金','비용과 증거금'],
+'停損與停利':['Stop loss & take profit','損切りと利確','손절과 익절'],
+'回測':['Backtesting','バックテスト','백테스트'],
+'新手':['Beginner','初級','초급'],
+'進階':['Advanced','中級','중급']
+};
+const LANGS=[['zh-TW','繁體中文','繁中'],['en','English','EN'],['ja','日本語','日本語'],['ko','한국어','한국어']];
+const LI={en:0,ja:1,ko:2};
+const LKEY='haiyi_learn_lang';
+function LG(){let v='';try{v=localStorage.getItem(LKEY)||''}catch(_){}if(LI[v]!=null||v==='zh-TW')return v;const n=(navigator.language||'').toLowerCase();return n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':n.startsWith('en')?'en':'zh-TW'}
+const L=LG();
+function t(k,vars){let s=k;if(L!=='zh-TW'&&I18N[k])s=I18N[k][LI[L]];if(vars)for(const x in vars)s=s.replace('{'+x+'}',vars[x]);return s}
+// 文章可選填 i18n:{en:{title,summary,body}}，沒填的語言顯示繁中
+const loc=(n,f)=>(L!=='zh-TW'&&n.i18n&&n.i18n[L]&&n.i18n[L][f])||n[f];
+
+/* ================= 工具 ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const APP=(document.querySelector('meta[name="haiyi-app"]')||{}).content||'./index.html';
+const PAIRS=['EUR/USD','XAU/USD','USD/JPY'];
+const pairLabel=p=>p==='XAU/USD'?t('黃金 XAU/USD'):p;
+const TYPES=['筆記','影片','復盤'];
+const LEVELS=['新手','進階'];
+const SORTS=[['new','最新上傳'],['hot','最熱門'],['read','閱讀時間']];
+const PER=6;
+const fDate=d=>String(d||'').replace(/-/g,'.');
+const SVG=(p,cls)=>`<svg class="${cls||'ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={
+ note:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+ video:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/>',
+ review:'<path d="M4 19h16M5 15l4-4 3 3 6-7"/><circle cx="18" cy="7" r="1.3" fill="currentColor" stroke="none"/>',
+ cal:'<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ tune:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+ doc:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9h7M8.5 13h5"/><circle cx="16" cy="16.5" r="1.2" fill="currentColor" stroke="none"/>',
+ play:'<path d="M8 5.5v13l10-6.5z"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>'
+};
+const typeIc=ty=>ty==='影片'?IC.video:ty==='復盤'?IC.review:IC.note;
+
+function i18nStatic(){
+  document.documentElement.lang=L==='zh-TW'?'zh-Hant':L;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.textContent.trim())});
+  document.querySelectorAll('[data-ta]').forEach(e=>{['placeholder','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v)e.setAttribute(a,t(v))})});
+  $('#langTag').textContent=LANGS.find(x=>x[0]===L)[2];
+  $('#lang ul').innerHTML=LANGS.map(x=>`<li><button type="button" role="menuitem" data-lg="${x[0]}" aria-current="${x[0]===L}">${x[1]}</button></li>`).join('');
+}
+
+/* 縮圖模板（Circuit Line）：依商品套用配色與中央符號 */
+const TPL={
+ 'EUR/USD':{a:'#1b3a6b',b:'#3a2a78',ln:'#22d3ee',gl:'<path d="M88 46h24l8 14-8 14H88l-8-14z"/><path d="M90 56h18M90 64h18"/>'},
+ 'XAU/USD':{a:'#2a2650',b:'#4a2f55',ln:'#f2c86b',gl:'<path d="M90 74h20M86 74l8-26h12l8 26"/><path d="M92 60h16M89 67h22"/>'},
+ 'USD/JPY':{a:'#1c2f63',b:'#45307e',ln:'#c4b2ff',gl:'<path d="M88 44l12 14 12-14M100 58v18M90 62h20M90 69h20"/>'}
+};
+let gid=0;
+function thumb(n){const k=TPL[n.pair]||TPL['EUR/USD'],id='g'+(++gid);
+  return `<div class="th"><svg class="tpl" viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${k.a}"/><stop offset="1" stop-color="${k.b}"/></linearGradient>
+<pattern id="${id}p" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern></defs>
+<rect width="200" height="160" fill="url(#${id})"/><rect width="200" height="160" fill="url(#${id}p)"/>
+<g fill="none" stroke="${k.ln}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 60h36l10 10h14M20 76h28l8-8M180 60h-36l-10 10h-14M180 76h-28l-8-8" stroke-opacity=".7"/>${k.gl}
+<path d="M0 22h30l10-10h40M200 22h-30l-10-10h-40M0 138h40l10-10M200 138h-40l-10-10" stroke-opacity=".28"/></g>
+<g fill="${k.ln}"><circle cx="20" cy="60" r="2.4"/><circle cx="20" cy="76" r="2.4"/><circle cx="180" cy="60" r="2.4"/><circle cx="180" cy="76" r="2.4"/></g></svg>
+<span class="ty">${SVG(typeIc(n.type))}${esc(t(n.type))}</span><span class="pr">${esc(n.pair)}</span></div>`}
+
+/* ================= 狀態 ⇄ 網址（?pair=&topic=&level=&type=&sort=&q=&page=） ================= */
+let notes=[];const st={pair:[],topic:[],level:[],type:'',sort:'new',q:'',page:1};
+const MULTI=['pair','topic','level'];
+function fromURL(){const u=new URLSearchParams(location.search);
+  MULTI.forEach(k=>st[k]=(u.get(k)||'').split(',').filter(Boolean));
+  st.type=TYPES.includes(u.get('type'))?u.get('type'):'';st.sort=SORTS.some(s=>s[0]===u.get('sort'))?u.get('sort'):'new';
+  st.q=u.get('q')||'';st.page=Math.max(1,parseInt(u.get('page'),10)||1);$('#q').value=st.q}
+function qs(s){const u=new URLSearchParams();MULTI.forEach(k=>{if(s[k].length)u.set(k,s[k].join(','))});
+  if(s.type)u.set('type',s.type);if(s.sort&&s.sort!=='new')u.set('sort',s.sort);if(s.q)u.set('q',s.q);if(s.page>1)u.set('page',s.page);const x=u.toString();return x?'?'+x:''}
+function toURL(push){const url=location.pathname+qs(st);if(url===location.pathname+location.search&&!location.hash)return;
+  history[push?'pushState':'replaceState'](null,'',url);lastKey=location.href}
+/* 篩選：skip 用來算「這一列換成某值」時的數量 */
+function hit(n,s,skip){
+  if(s.q){const h=[n.title,n.summary,n.topic,t(n.topic),n.pair,n.level,n.type,(n.body||[]).join(' '),loc(n,'title'),loc(n,'summary')].join(' ').toLowerCase();if(!h.includes(s.q.toLowerCase()))return false}
+  for(const k of MULTI)if(k!==skip&&s[k].length&&!s[k].includes(n[k]))return false;
+  if(skip!=='type'&&s.type&&n.type!==s.type)return false;return true}
+const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+const opts=k=>k==='pair'?uniq(PAIRS.concat(notes.map(n=>n.pair))):k==='topic'?uniq(notes.map(n=>n.topic)):uniq(LEVELS.concat(notes.map(n=>n.level)));
+const lab=(k,v)=>k==='pair'?pairLabel(v):t(v);
+const ROWS=[['pair','商品'],['topic','主題'],['level','程度']];
+function chipRows(s){return ROWS.map(([k,name])=>{
+    const ch=[`<button type="button" class="chip" data-k="${k}" data-v="" aria-pressed="${!s[k].length}">${esc(t('不限'))}</button>`].concat(opts(k).map(v=>{const c=notes.filter(n=>n[k]===v&&hit(n,s,k)).length,on=s[k].includes(v);
+      return `<button type="button" class="chip${c||on?'':' zero'}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(lab(k,v))}<span class="n">${c}</span></button>`}));
+    return `<div class="fRow" role="group" aria-label="${esc(t(name))}"><b>${esc(t(name))}</b><div class="chips">${ch.join('')}</div></div>`}).join('')}
+function pick(s,k,v){s[k]=!v?[]:s[k].includes(v)?s[k].filter(x=>x!==v):s[k].concat(v);s.page=1}
+function bindChips(root,s,after){root.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{pick(s,b.dataset.k,b.dataset.v);after()})}
+const nFilters=s=>MULTI.reduce((a,k)=>a+s[k].length,0);
+const byDate=(a,b)=>String(b.date).localeCompare(String(a.date));
+function sorted(list){const by={new:(a,b)=>byDate(a,b),hot:(a,b)=>(b.hot||0)-(a.hot||0)||byDate(a,b),read:(a,b)=>(a.readMin||0)-(b.readMin||0)||byDate(a,b)}[st.sort];
+  return list.map((n,i)=>[n,i]).sort((x,y)=>by(x[0],y[0])||x[1]-y[1]).map(x=>x[0])}
+const noteHref=n=>location.pathname+location.search+'#/note/'+encodeURIComponent(n.id);
+
+function card(n){const lv=`<span class="lv${n.level!=='新手'?' adv':''}">${esc(t(n.level))}</span>`;
+  return `<a class="card" href="${noteHref(n)}"><div class="thc">${thumb(n)}<span class="lvM">${lv}</span></div>
+<div class="tx"><h2>${esc(loc(n,'title'))}</h2><p class="sm">${esc(loc(n,'summary'))}</p><div class="tg">${esc(t(n.topic))} ・ ${esc(t(n.level))}</div>
+<div class="mt"><span>${SVG(IC.cal)}${fDate(n.date)}</span><span>${SVG(IC.clock)}${esc(t('閱讀約 {n} 分鐘',{n:n.readMin||1}))}</span></div></div><span class="lvR">${lv}</span></a>`}
+
+function renderList(){
+  $('#fPanel').innerHTML=chipRows(st);bindChips($('#fPanel'),st,()=>{toURL(true);renderList()});
+  const nf=nFilters(st);
+  $('#mBar').innerHTML=`<button type="button" class="fb" id="fb" aria-haspopup="dialog">${SVG(IC.tune)}${esc(t('篩選'))}${nf?`<span class="badge">${nf}</span>`:''}</button>`+
+    MULTI.flatMap(k=>st[k].map(v=>`<button type="button" class="on" data-k="${k}" data-v="${esc(v)}">${esc(lab(k,v))}</button>`)).join('');
+  $('#fb').onclick=openSheet;
+  $('#mBar').querySelectorAll('.on').forEach(b=>b.onclick=()=>{st[b.dataset.k]=st[b.dataset.k].filter(x=>x!==b.dataset.v);st.page=1;toURL(true);renderList()});
+  const tabs=[['','全部']].concat(TYPES.map(x=>[x,x]));
+  $('#tabs').innerHTML=tabs.map(([v,name])=>{const c=notes.filter(n=>(!v||n.type===v)&&hit(n,st,'type')).length,on=st.type===v;
+    return `<button type="button" class="tab" role="tab" data-ty="${v}" aria-selected="${on}" ${!c&&!on?'disabled':''}>${esc(t(name))}<span class="n">${c}</span></button>`}).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{st.type=b.dataset.ty;st.page=1;toURL(true);renderList()});
+  const list=sorted(notes.filter(n=>hit(n,st))),pages=Math.max(1,Math.ceil(list.length/PER));if(st.page>pages)st.page=pages;
+  const parts=t('共 {n} 篇').split('{n}');$('#cnt').innerHTML=esc(parts[0])+'<b>'+list.length+'</b>'+esc(parts[1]||'');
+  $('#sorts').innerHTML=SORTS.map(([v,name])=>`<button type="button" data-s="${v}" aria-pressed="${st.sort===v}">${esc(t(name))}</button>`).join('');
+  $('#sorts').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.sort=b.dataset.s;st.page=1;toURL(true);renderList()});
+  $('#list').innerHTML=list.length?list.slice((st.page-1)*PER,st.page*PER).map(card).join(''):
+    `<div class="empty">${esc(t('這個條件目前還沒有內容。'))}<br><button type="button" id="emClr">${esc(t('清除條件再看看'))}</button></div>`;
+  const ec=$('#emClr');if(ec)ec.onclick=clearAll;
+  const pg=$('#pager');if(pages<2)pg.innerHTML='';else{
+    let h=`<button type="button" data-p="${st.page-1}" ${st.page<2?'disabled':''}>‹ ${esc(t('上一頁'))}</button>`;
+    for(let i=1;i<=pages;i++)h+=`<button type="button" data-p="${i}" ${i===st.page?'aria-current="page"':''}>${i}</button>`;
+    pg.innerHTML=h+`<button type="button" data-p="${st.page+1}" ${st.page>=pages?'disabled':''}>${esc(t('下一頁'))} ›</button>`;
+    pg.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.page=+b.dataset.p;toURL(true);renderList();scrollTo({top:0})})}
+  $('#clr').disabled=!nf&&!st.q&&!st.type;
+  document.title=t('HAIYI 學院')+'｜'+t('教學筆記');
+}
+function clearAll(){MULTI.forEach(k=>st[k]=[]);st.type='';st.q='';st.page=1;$('#q').value='';toURL(true);renderList()}
+
+/* 手機底部篩選面板：先暫選，按「顯示 N 篇結果」才套用 */
+let tmp=null,lastFocus=null;
+function sheetRender(){$('#shB').innerHTML=chipRows(tmp);bindChips($('#shB'),tmp,sheetRender);
+  $('#shGo').textContent=t('顯示 {n} 篇結果',{n:notes.filter(n=>hit(n,tmp)).length})}
+function openSheet(){lastFocus=document.activeElement;tmp=JSON.parse(JSON.stringify(st));sheetRender();document.body.classList.add('sheetOn');setTimeout(()=>$('#shX').focus(),60)}
+function closeSheet(){document.body.classList.remove('sheetOn');tmp=null;if(lastFocus&&lastFocus.isConnected)lastFocus.focus()}
+$('#shX').onclick=closeSheet;$('#sheetBg').onclick=closeSheet;
+$('#shC').onclick=()=>{MULTI.forEach(k=>tmp[k]=[]);sheetRender()};
+$('#shGo').onclick=()=>{MULTI.forEach(k=>st[k]=tmp[k]);st.page=1;closeSheet();toURL(true);renderList();const f=$('#fb');if(f)f.focus()};
+
+/* ================= 內文頁（#/note/:id） ================= */
+function renderNote(id){const v=$('#vNote'),n=notes.find(x=>x.id===id);
+  if(!n){v.innerHTML=`<div class="nf">${esc(t('找不到這篇筆記。'))}<br><br><a class="btnP" href="${location.pathname}">${esc(t('回學院首頁'))}</a></div>`;return}
+  v.innerHTML=`<article class="art"><h1>${esc(loc(n,'title'))}</h1></article>`;
+  document.title=loc(n,'title')+'｜'+t('HAIYI 學院');
+}
+
+/* ================= 路由：列表條件在 ?query，內文在 #/note/:id ================= */
+let lastKey='';
+function route(){if(location.href===lastKey)return;lastKey=location.href;
+  const m=location.hash.match(/^#\/note\/([^/?#]+)/);
+  $('#vList').hidden=!!m;$('#vNote').hidden=!m;
+  if(m){renderNote(decodeURIComponent(m[1]));scrollTo({top:0})}else{fromURL();renderList()}}
+addEventListener('popstate',route);addEventListener('hashchange',route);
+
+let qT=0;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{const push=!st.q;st.q=e.target.value.trim();st.page=1;toURL(push);renderList()},250)});
+$('#clr').onclick=clearAll;
+$('#menuBtn').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
+$('#lang>button').onclick=e=>{e.stopPropagation();const o=$('#lang').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!e.target.closest('#lang'))$('#lang').classList.remove('open');
+  const b=e.target.closest('[data-lg]');if(b){try{localStorage.setItem(LKEY,b.dataset.lg)}catch(_){}location.reload()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('sheetOn'))closeSheet();$('#lang').classList.remove('open');$('#nav').classList.remove('open')});
+
+i18nStatic();
+fetch('./notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{notes=Array.isArray(d)?d:(d.notes||[]);route()})
+  .catch(()=>{$('#list').innerHTML=`<div class="empty">${esc(t('筆記載入失敗，請重新整理。'))}</div>`});
 })();
 </script>
 </body>
