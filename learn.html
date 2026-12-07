@@ -459,7 +459,7 @@ function renderNote(id){const v=$('#vNote'),n=notes.find(x=>x.id===id);
     return ''};
   const back=location.href.split('#')[0]+'#/note/'+encodeURIComponent(n.id);
   const practice=n.lesson?`<div class="practice"><div><b>${esc(t('這篇有互動練習'))}</b><small>${esc(t('在 FX App 教學模式用虛擬資金操作一次，不影響你的帳戶。'))}</small></div>
-<a class="btnP" href="${esc(APP+'?lesson='+encodeURIComponent(n.lesson)+'&back='+encodeURIComponent(back))}">${SVG(IC.play)}${esc(t('開始練習'))}</a></div>`:'';
+<a class="btnP" href="${esc(APP+'?lesson='+encodeURIComponent(n.lesson)+'&lang='+L+'&back='+encodeURIComponent(back))}">${SVG(IC.play)}${esc(t('開始練習'))}</a></div>`:'';
   const score=x=>(x.topic===n.topic?3:0)+(x.pair===n.pair?2:0)+(x.level===n.level?1:0);
   const rel=notes.filter(x=>x.id!==n.id).map((x,i)=>[x,score(x),i]).sort((a,b)=>b[1]-a[1]||byDate(a[0],b[0])||a[2]-b[2]).slice(0,3).map(a=>a[0]);
   v.innerHTML=`<nav class="crumb" aria-label="${esc(t('麵包屑'))}"><a href="${esc(list)}">${esc(t('HAIYI 學院'))}</a><i>›</i><a href="${esc(location.pathname+qs({pair:[],topic:[n.topic],level:[],type:'',sort:'new',q:'',page:1}))}">${esc(t(n.topic))}</a><i>›</i><span aria-current="page">${esc(loc(n,'title'))}</span></nav>
