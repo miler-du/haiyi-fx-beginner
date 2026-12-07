@@ -636,6 +636,14 @@ $("ma-cross").addEventListener("click",()=>{
 phoneMedia.addEventListener("change", configureScreen);
 configureScreen();
 reset();
+// 深層連結：#lab=bb&sym=XAUUSD 直接開啟對應練習（供教學頁「在模擬器練這一題」使用）
+(function(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  const sym=(h.get("sym")||"").toUpperCase().replace("/","");
+  if(sym){const i=labMarkets.findIndex(m=>m.symbol.replace("/","")===sym); if(i>=0) selectLabSeries(i);}
+  const lab=h.get("lab");
+  if(lab && document.getElementById(lab+"-lesson")) setLabMode(lab);
+})();
 </script>
 </body>
 </html>
