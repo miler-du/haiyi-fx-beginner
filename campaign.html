@@ -9,10 +9,20 @@
 <style>
 :root{color-scheme:dark;--bg:#0a1024;--surface:#101b36;--edge:#2a3b60;--text:#f2f6ff;--muted:#b9c6df;--cyan:#63e9f2;--violet:#c4b2ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 90% 15%,#172a4c 0%,transparent 43%),var(--bg);color:var(--text);font:16px/1.65 system-ui,"Noto Sans TC",sans-serif}a{color:var(--cyan);text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--violet);outline-offset:4px}main,nav,footer{width:min(1120px,calc(100% - 40px));margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 0;border-bottom:1px solid var(--edge)}nav a{text-decoration:none}nav div+div{display:flex;gap:18px;flex-wrap:wrap;justify-content:end}.brand{font-weight:850;letter-spacing:.12em;color:var(--cyan);white-space:nowrap}.hero{display:grid;grid-template-columns:1fr 1.02fr;gap:38px;align-items:center;padding:64px 0 40px}h1{font-size:clamp(2rem,4.4vw,3.7rem);line-height:1.15;margin:.25em 0 .38em;letter-spacing:-.035em}h1 em{font-style:normal;color:var(--cyan)}h2{font-size:clamp(1.4rem,3.5vw,2rem);line-height:1.28;margin:0 0 .4em}h3{font-size:1.1rem;line-height:1.4;margin:.25em 0 .48em}p{color:var(--muted);margin:.35em 0 .75em}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.button{display:inline-block;border:1px solid var(--edge);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:750}.primary{background:var(--cyan);color:#081831;border-color:var(--cyan)}.secondary{color:var(--text)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:17px}.card,figure,.support{border:1px solid var(--edge);background:var(--surface);border-radius:19px}.card{padding:19px}.card .status{color:var(--cyan);font-size:.9rem;font-weight:750}.card:nth-child(2) .status,.card:nth-child(3) .status{color:var(--violet)}figure{margin:0;overflow:hidden}figure img{width:100%;height:auto;display:block}figcaption,footer{color:var(--muted);font-size:.88rem}figcaption{padding:9px 14px}section{padding:33px 0}.support{padding:clamp(18px,4vw,34px);margin:20px 0}footer{border-top:1px solid var(--edge);padding:20px 0 38px}@media(max-width:720px){.hero,.cards{grid-template-columns:1fr}.hero{gap:18px;padding:34px 0 20px}nav{font-size:.88rem}nav div+div{gap:10px}section{padding:22px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.progress ol{list-style:none;margin:17px 0 0;padding:0;border-left:2px solid var(--edge)}
+.progress li{position:relative;padding:0 0 16px 22px}
+.progress li::before{content:"";position:absolute;left:-7px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px var(--bg)}
+.progress li.next::before{background:var(--bg);border:2px solid var(--violet)}
+.progress time,.progress .tag{display:inline-block;font-size:.85rem;font-weight:750;color:var(--cyan);margin-right:8px}
+.progress li.next .tag{color:var(--violet)}
+.progress b{display:block;margin:2px 0}
+.progress p{margin:0;color:var(--muted)}
+.progress .updated{margin-top:4px;font-size:.85rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<nav aria-label="頁面導覽"><div class="brand">HAIYI FX</div><div><a href="#what">體驗與版本</a><a href="#support">如何支持</a></div></nav>
+<nav aria-label="頁面導覽"><div class="brand">HAIYI FX</div><div><a href="#what">體驗與版本</a><a href="#progress">開發進度</a><a href="#support">如何支持</a></div></nav>
 <main>
 <header class="hero">
 <div><p>海奕智研科技・群眾募資計畫</p><h1>在用真錢之前，<br><em>先練習風險。</em></h1>
@@ -27,7 +37,14 @@
 <article class="card"><span class="status">規劃中的支持者回饋</span><h3>開發近況與版本通知</h3><p>支持者可先收到開發紀錄、版本更新與測試招募消息。測試須依各次開放條件及名額安排。</p></article>
 <article class="card"><span class="status">開發規劃</span><h3>訂閱者的後續版本</h3><p>預計讓正式訂閱者接續使用已驗收的新版功能與情境練習。帳號、開放時間、適用方案與版本範圍將在上線前公告。</p></article>
 </div></section>
-<section class="support" id="support"><h2>支持一套能反覆練習的中文風險教材</h2><p>首期規劃整理實例、操作指引與可下載的復盤表。長期希望把匯率、黃金與全球事件做成更多情境，讓學習者和教育團隊能比較不同的決策。</p><p>正式募資入口與回饋內容將於審核通過後公告。目前可先試玩，也可以在品牌的 Instagram 追蹤開發進度。</p><div class="actions"><a class="button primary" href="./index.html">立即練習</a><a class="button secondary" href="https://www.instagram.com/ethen_vale/" rel="noopener noreferrer">追蹤開發進度</a></div></section>
+<section class="progress" id="progress"><h2>開發進度</h2><p class="updated">每次更新都會記錄在這裡。最後更新：2026 年 12 月 8 日</p>
+<ol>
+<li><time datetime="2026-11">2026 年 11 月</time><b>完整版模擬器公開測試</b><p>採用真實 K 線的外匯／黃金模擬交易，支援手機直向、橫向與電腦版，加入價格警報與段位挑戰。</p></li>
+<li><time datetime="2026-11-30">2026 年 11 月 30 日</time><b>新手版與募資預覽頁上線</b><p>推出免註冊的新手模式，每一課都有自己的練習畫面；完整版也加入官方財經新聞快訊，定時自動更新。</p></li>
+<li><time datetime="2026-12">2026 年 12 月</time><b>嘖嘖提案審核通過</b><p>提案通過台灣群眾募資平台「嘖嘖」審核，正在製作正式專案頁與回饋方案。</p></li>
+<li class="next"><span class="tag">下一步</span><b>嘖嘖正式上線</b><p>上線日期確定後會在這裡與 Instagram 公告。在那之前，歡迎先試玩並告訴我們哪裡可以更好。</p></li>
+</ol></section>
+<section class="support" id="support"><h2>支持一套能反覆練習的中文風險教材</h2><p>首期規劃整理實例、操作指引與可下載的復盤表。長期希望把匯率、黃金與全球事件做成更多情境，讓學習者和教育團隊能比較不同的決策。</p><p>提案已通過嘖嘖審核，正式募資入口與回饋內容將於上線時公告。目前可先試玩，也可以在品牌的 Instagram 追蹤開發進度。</p><div class="actions"><a class="button primary" href="./index.html">立即練習</a><a class="button secondary" href="https://www.instagram.com/ethen_vale/" rel="noopener noreferrer">追蹤開發進度</a></div></section>
 </main>
 <footer>HAIYI FX 提供示範行情與虛擬資金練習，僅供教育用途。無真實交易、代操、個別投資建議或報酬保證。</footer>
 </body>
