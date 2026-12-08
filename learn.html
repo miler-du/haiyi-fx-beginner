@@ -6,7 +6,8 @@
 <title>HAIYI 學院｜外匯與黃金練習筆記</title>
 <meta name="description" content="依商品、主題、程度篩選外匯與黃金教學筆記、影片與復盤。僅供教育用途。">
 <!-- 「開始練習」連到 FX App 教學模式（index.html?lesson=<id>）。App 換網址時只改這一行 -->
-<meta name="haiyi-app" content="https://miler-du.github.io/FX/index.html">
+<!-- 教學模式上線後再填入網址並把 data-ready 改成 1；在那之前「開始練習」不顯示 -->
+<meta name="haiyi-app" content="https://miler-du.github.io/FX/index.html" data-ready="0">
 <style>
 :root{color-scheme:dark;--bg:#0a1328;--panel:#0f1a36;--panel2:#13204a;--line:#22325a;--line2:#2c3f6e;--tx:#eef2fb;--mut:#9aa8c8;--dim:#6f7fa6;--cy:#22d3ee;--vi:#8b5cf6;--cyS:rgba(34,211,238,.12);--viS:rgba(139,92,246,.16)}
 *{box-sizing:border-box}
@@ -211,7 +212,6 @@ body.isNote footer.ft span{display:none}
 <header class="top"><div class="wrap">
   <a class="brand" href="./learn.html"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16M19 4v16M5 12h14"/><path d="M5 7h4l2 2h4M15 17h4M5 17h4l2-2h2"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="13" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></span>HAIYI <small data-t>學院</small></a>
   <nav class="nav" id="nav">
-    <a href="https://miler-du.github.io/haiyi-preview-7k3q/" data-t>關於 HAIYI FX</a>
     <a href="./index.html" data-t>免費新手版</a>
     <a class="ext" href="https://www.instagram.com/ethen_vale/" rel="noopener noreferrer">Instagram</a>
     <div class="lang" id="lang"><button type="button" aria-haspopup="true" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg><span id="langTag"></span></button><ul role="menu"></ul></div>
@@ -243,7 +243,7 @@ body.isNote footer.ft span{display:none}
   <footer><button class="sClr" id="shC" type="button" data-t>清除</button><button class="sGo" id="shGo" type="button"></button></footer>
 </section>
 
-<footer class="ft"><div class="wrap"><a href="https://miler-du.github.io/haiyi-preview-7k3q/" rel="noopener" data-t>支持 HAIYI</a><span data-t>本站內容為教學與復盤用途，範例行情為教學合成資料或過去行情，不構成任何投資建議，也不預測未來價格。</span></div></footer>
+<footer class="ft"><div class="wrap"><!-- 支持 HAIYI：嘖嘖早鳥或候補名單上線後再放連結（只在頁尾出現一次），不可連招商頁 --><span data-t>本站內容為教學與復盤用途，範例行情為教學合成資料或過去行情，不構成任何投資建議，也不預測未來價格。</span></div></footer>
 
 <script>
 (function(){
@@ -319,7 +319,7 @@ const loc=(n,f)=>(L!=='zh-TW'&&n.i18n&&n.i18n[L]&&n.i18n[L][f])||n[f];
 /* ================= 工具 ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP=(document.querySelector('meta[name="haiyi-app"]')||{}).content||'./index.html';
+const APPM=document.querySelector('meta[name="haiyi-app"]'),APP=(APPM||{}).content||'./index.html',APP_READY=!!APPM&&APPM.dataset.ready==='1';
 const PAIRS=['EUR/USD','XAU/USD','USD/JPY'];
 const pairLabel=p=>p==='XAU/USD'?t('黃金 XAU/USD'):p;
 const TYPES=['筆記','影片','復盤'];
@@ -458,7 +458,7 @@ function renderNote(id){const v=$('#vNote'),n=notes.find(x=>x.id===id);
     if(x&&x.tip)return `<div class="tip"><b>${SVG(IC.doc)}${esc(x.title||t('練習方式'))}</b><p>${esc(x.tip)}</p></div>`;
     return ''};
   const back=location.href.split('#')[0]+'#/note/'+encodeURIComponent(n.id);
-  const practice=n.lesson?`<div class="practice"><div><b>${esc(t('這篇有互動練習'))}</b><small>${esc(t('在 FX App 教學模式用虛擬資金操作一次，不影響你的帳戶。'))}</small></div>
+  const practice=n.lesson&&APP_READY?`<div class="practice"><div><b>${esc(t('這篇有互動練習'))}</b><small>${esc(t('在 FX App 教學模式用虛擬資金操作一次，不影響你的帳戶。'))}</small></div>
 <a class="btnP" href="${esc(APP+'?lesson='+encodeURIComponent(n.lesson)+'&lang='+L+'&back='+encodeURIComponent(back))}">${SVG(IC.play)}${esc(t('開始練習'))}</a></div>`:'';
   const score=x=>(x.topic===n.topic?3:0)+(x.pair===n.pair?2:0)+(x.level===n.level?1:0);
   const rel=notes.filter(x=>x.id!==n.id).map((x,i)=>[x,score(x),i]).sort((a,b)=>b[1]-a[1]||byDate(a[0],b[0])||a[2]-b[2]).slice(0,3).map(a=>a[0]);
