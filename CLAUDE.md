@@ -40,8 +40,8 @@
 |---|---|---|---|
 | 0 | P0 交易引擎與資安修正 | FX | 合併版在 `claude/p0-merged`，待使用者確認合併 |
 | 1 | 學院列表＋內文頁改版 | haiyi-fx-beginner | `claude/academy-v2` 待確認；v2 新增項目（新手 3 步驟、預計耗時篩選、候補名單卡等）未做 |
-| 2 | 新手教學模式（真的能練） | haiyi-fx-beginner | 進行中：要做在新手版；主 App 已有一版 `?lesson=`（`claude/brave-bardeen-ibcbee`）可搬過來 |
-| 3 | 下單介面改版（新手看得懂、台灣槓桿） | haiyi-fx-beginner | 進行中，與 2 一起做 |
+| 2 | 新手教學模式（真的能練） | haiyi-fx-beginner | 完成 3 題，在 `claude/beginner-v2` 待確認 |
+| 3 | 下單介面改版（新手看得懂、台灣槓桿） | haiyi-fx-beginner | 完成，在 `claude/beginner-v2` 待確認 |
 | 4 | 新手課程 8 堂（預留影片） | haiyi-fx-beginner | 未開始 |
 | 5A | Supabase 候補名單 | FX＋beginner | 未開始（專案已建好，沒有資料表） |
 | 5B | Supabase 完整後端 | FX＋beginner | 未開始，前置條件是 P0 合併 |
@@ -55,6 +55,7 @@
 | p0-trading-security | 另一個對話做的 P0 | 已併入 p0-merged，可刪 |
 | claude/p0-fixes | 這個對話做的 P0 | 已併入 p0-merged，可刪 |
 | claude/brave-bardeen-ibcbee | 主 App 教學模式 `?lesson=`（3 題） | 待決定：搬到新手版後可能不合併 |
+| claude/project-memory | 這份 CLAUDE.md | 待確認合併 |
 | claude/fervent-fermat-imjz6d | 種子測試期間關閉戰區（聊天室＋公告欄） | 待確認 |
 | haiyi-circuit-icons、landscape-chart-focus | 較早的圖示與橫向圖表 | 舊 |
 
@@ -64,6 +65,8 @@
 | main | 線上版 | 線上 |
 | claude/academy-v2 | 學院改版（篩選面板、單欄卡片、#/note/:id、移除招商頁與支持按鈕） | **待確認合併（建議用這版）** |
 | claude/academy-redesign | 另一個對話做的學院改版 | 與 academy-v2 擇一 |
+| claude/beginner-v2 | 以 academy-v2 為基礎：新手練習首頁＋教學模式 `#lab=`（3 題 scenarios.json）＋新下單介面；舊工具頁移到 lab.html | **待確認合併（含 academy-v2）** |
+| claude/project-memory | 這份 CLAUDE.md | 待確認合併 |
 
 ## 程式重點（主 App index.html）
 - 單一 HTML 檔、原生 JS。狀態 `S` 存在 localStorage `fxp1`（教學模式用 `lesson_fxp1`）。
