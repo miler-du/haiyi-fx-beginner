@@ -2,649 +2,835 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a1024">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
 <title>HAIYI FX｜新手練習</title>
+<meta name="description" content="用虛擬資金，一步一步學會點差、保證金和停損。">
 <style>
-:root{color-scheme:dark;--bg:#0a1024;--panel:#111c36;--edge:#2a3a5c;--text:#f2f6ff;--muted:#b5c4de;--cyan:#63e9f2;--violet:#bba7ff;--loss:#ffaaa9}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#19284c,var(--bg) 56%);color:var(--text);font:16px/1.6 system-ui,"Noto Sans TC",sans-serif}
-main{max-width:1060px;margin:auto;padding:30px 22px 50px}header{margin:26px 0 24px}h1{font-size:clamp(1.85rem,5vw,3.35rem);line-height:1.15;max-width:18em;margin:.2em 0 .38em}h2{font-size:1.24rem;margin:0 0 .35rem}p{margin:.45em 0;color:var(--muted)}a{color:var(--cyan)}.brand{color:var(--cyan);font-weight:800;letter-spacing:.12em}
-.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}.panel,details{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:20px;min-width:0}.chart{position:relative;margin:18px 0 14px;height:180px;border-radius:10px;background:repeating-linear-gradient(0deg,transparent 0 35px,#26395b 36px 37px),#0a142a}.chart canvas{width:100%;height:100%;display:block}
-label,legend{font-weight:650}select,input,button{font:inherit;color:inherit}select,input{width:100%;background:#101832;border:1px solid #4b5c83;border-radius:9px;padding:8px 10px}fieldset{border:0;padding:0;margin:12px 0}.side{display:flex;gap:18px}.side input{width:auto}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--cyan);color:#07172b;font-weight:750}button.secondary{background:#29385d;color:var(--text)}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid var(--violet);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.metrics div{padding:8px 10px;background:#0d162c;border-radius:9px}.metrics dt{font-size:.83rem;color:var(--muted)}.metrics dd{margin:0;font-variant-numeric:tabular-nums}.loss{color:var(--loss)}.gain{color:var(--cyan)}#message{min-height:1.6em}details{margin-top:16px}summary{cursor:pointer;font-weight:700}footer{margin-top:16px;font-size:.86rem;color:var(--muted)}[hidden]{display:none!important}@media(max-width:690px){.layout{grid-template-columns:minmax(0,1fr)}main{padding:18px 14px 34px}.chart{height:150px}}
-.start-practice,.chart-hint{display:none}
-@media(max-width:690px){
-  main{padding:12px 12px 28px}
-  header{margin:4px 0 14px}
-  h1{font-size:clamp(1.4rem,6vw,1.85rem)}
-  header p{font-size:.9rem;line-height:1.45}
-  header a{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem}
-  header .start-practice{display:inline-flex;margin-right:12px;padding:0 12px;border-radius:9px;background:var(--cyan);color:#07172b;font-weight:750;text-decoration:none}
-  .layout{gap:10px}
-  .panel,details{padding:12px;border-radius:14px}
-  .market-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .market-settings p{margin:0;color:inherit;min-width:0}
-  .market-settings label{font-size:.85rem}
-  select,input,button{min-height:44px}
-  select,input{font-size:16px}
-  select{padding-inline:6px}
-  .side label{display:flex;align-items:center;gap:6px;min-height:44px}
-  .side input{min-height:0}
-  #scenario-note,.chart-hint{font-size:.82rem;line-height:1.35}
-  .chart{height:88px;margin:8px 0}
-  .chart-hint:not([hidden]){display:block}
-  .metrics{gap:6px;margin:8px 0}
-  .metrics div{padding:5px 8px}
-  .metrics dd{font-size:.92rem}
-  .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .controls label{min-width:0;font-size:.8rem}
-  .controls input{padding-inline:6px}
-  .actions{gap:8px}
-  #order-heading{scroll-margin-top:12px}
-  #restart{font-size:.85rem}
+:root{
+  --bg:#070b18;--panel:#0c1326;--panel2:#111a33;--line:#1e2a4c;--line2:#2c3b63;
+  --tx:#e8ecf8;--mut:#9aa8c8;--dim:#6b7899;
+  --cy:#00C7E6;--vi:#A23BFF;--cyBg:rgba(0,199,230,.12);--viBg:rgba(162,59,255,.14);
+  --up:#26a69a;--dn:#ef5350;--warn:#f2c14e;--err:#ff7b7b;
+  --buy:#2f7de1;--sell:#e0473f;
+  --r:14px;--safeB:env(safe-area-inset-bottom,0px)
 }
-
-.study-launch{margin-left:12px}.phone-bar,.phone-status{display:none}
-#lesson{width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:18px;color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:18px;overflow:auto}
-#lesson::backdrop{background:#060a17bd}.lesson-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.lesson-tabs button[aria-pressed="true"]{background:var(--cyan);color:#07172b}.lesson-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.lesson-actions button,.lesson-tabs button{min-height:44px}
-.candle-demo{margin:12px 0;padding:10px 16px;background:#0a142a;border-radius:12px}.candle-demo figcaption{font-size:.86rem;color:var(--muted)}.candle-diagram{height:132px;position:relative;margin:8px auto;width:min(230px,100%);color:var(--cyan)}.candle-diagram::before,.candle-diagram::after{content:"";position:absolute;background:currentColor;left:27px}.candle-diagram::before{width:2px;top:9px;height:112px}.candle-diagram::after{width:24px;left:16px;top:37px;height:56px;border-radius:2px}.candle-diagram span{position:absolute;left:55px;font-size:.82rem;color:var(--text);line-height:1}.candle-diagram span:nth-child(1){top:3px}.candle-diagram span:nth-child(2){top:31px}.candle-diagram span:nth-child(3){top:87px}.candle-diagram span:nth-child(4){top:115px}
-.sim-details{background:none;border:0;padding:0;margin:0}.sim-details summary{display:none}
-@media(max-width:690px){
-  .phone-ready{padding:10px 12px calc(132px + env(safe-area-inset-bottom))}
-  .phone-ready header{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}.phone-ready header h1,.phone-ready header p,.phone-ready header a,.phone-ready .study-launch,.phone-ready footer,.phone-ready #data-guide{display:none}
-  .phone-ready header::after{content:"新手教學・虛擬資金";color:var(--muted);font-size:.78rem}
-  .phone-ready .layout{display:block}.phone-ready .layout>section{display:none}
-  .phone-ready[data-screen="market"] #market-panel,.phone-ready[data-screen="order"] #order-panel,.phone-ready[data-screen="review"] #order-panel{display:block}
-  .phone-ready[data-screen="order"] #review,.phone-ready[data-screen="review"] #order,.phone-ready[data-screen="review"] #order-heading{display:none}
-  .phone-ready .phone-status{display:block;font-size:.86rem}
-  .phone-ready .chart{height:132px;height:clamp(80px,24dvh,200px)}
-  .phone-ready .chart-hint{display:none}.phone-ready .sim-details summary{display:list-item;min-height:44px;padding:9px 0;font-size:.9rem}
-  .phone-ready #order .actions{display:none}.phone-ready #order #message{font-size:.84rem;margin:.3em 0}.phone-ready #order-panel fieldset{margin:8px 0}
-  .phone-bar{position:fixed;z-index:2;left:0;right:0;bottom:0;background:#0b1328;border-top:1px solid var(--edge);padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:6px}
-  .phone-ready .phone-bar,.phone-bar .phone-actions{display:grid}.phone-actions{grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.phone-actions button{padding-inline:6px}.phone-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.phone-nav button{background:#172340;color:var(--muted);padding:5px 4px}.phone-nav button[aria-current="step"]{color:var(--cyan);background:#233654}
-  #lesson{margin:auto auto max(10px,env(safe-area-inset-bottom));padding:12px;max-height:calc(100dvh - 24px)}.lesson-actions{justify-content:stretch}.lesson-actions button{flex:1}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Hiragino Sans","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--cy)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.ic{width:20px;height:20px;flex:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- 頂部 ---------- */
+.top{border-bottom:1px solid var(--line);background:rgba(7,11,24,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font-weight:800;letter-spacing:.06em;margin-right:auto}
+.brand .lg{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--cy);background:linear-gradient(135deg,var(--cyBg),var(--viBg))}
+.brand small{font-weight:600;color:var(--mut);letter-spacing:0;margin-left:4px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{color:var(--mut);text-decoration:none;padding:10px 10px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--tx);background:var(--panel2)}
+.langSel{min-height:44px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:0 10px;font-size:16px}
+/* ---------- 首頁 ---------- */
+.hero{padding:44px 0 26px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
+.eyebrow{color:var(--cy);font-weight:700;font-size:.9rem;letter-spacing:.08em}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.15;margin:.25em 0 .35em}
+.hero p{color:var(--mut);margin:0 0 22px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:700;text-decoration:none;color:var(--tx)}
+.btn.pri{border:0;background:linear-gradient(100deg,var(--cy),#4f8dff 55%,var(--vi));color:#05101f}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.heroArt{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#0e1834,#0a1124);padding:18px;position:relative;overflow:hidden}
+.heroArt svg{width:100%;height:auto;display:block}
+.sec{padding:22px 0}
+.sec h2{font-size:1.35rem;margin:0 0 4px}
+.sec .sub{color:var(--mut);margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stepCard{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:8px;position:relative}
+.stepCard .no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:1px solid var(--cy);color:var(--cy)}
+.stepCard.done .no{background:var(--cy);color:#05101f}
+.stepCard h3{margin:4px 0 0;font-size:1.08rem;line-height:1.35}
+.stepCard p{margin:0;color:var(--mut);font-size:.94rem}
+.stepCard .meta{display:flex;gap:10px;color:var(--dim);font-size:.85rem;margin-top:auto;padding-top:6px}
+.stepCard .btn{margin-top:6px}
+.doneTag{position:absolute;top:16px;right:16px;color:var(--cy);font-size:.85rem;font-weight:700;display:flex;gap:4px;align-items:center}
+.freeBox{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.freeBox p{margin:0;color:var(--mut);flex:1 1 260px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);font-weight:600}
+.chip[aria-pressed="true"]{border-color:var(--cy);background:var(--cyBg);color:#bff4ff}
+.tbl{width:100%;border-collapse:collapse;font-size:.94rem;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{color:var(--mut);font-weight:600;background:var(--panel2)}
+.tblWrap{overflow-x:auto}
+.fine{color:var(--dim);font-size:.85rem;margin:8px 0 0}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 calc(28px + var(--safeB));color:var(--dim);font-size:.85rem}
+.foot .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
+.foot a{color:var(--mut);display:inline-flex;min-height:44px;align-items:center}
+/* ---------- 練習畫面 ---------- */
+#sim[hidden],#home[hidden]{display:none}
+.simBar{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 16px;border-bottom:1px solid var(--line);background:#0a1024;position:sticky;top:0;z-index:15}
+.modeTag{font-size:.8rem;font-weight:700;color:#bff4ff;background:var(--cyBg);border:1px solid rgba(0,199,230,.45);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.simTitle{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.iconBtn{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-weight:600}
+.simGrid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14px 16px calc(20px + var(--safeB));max-width:1440px;margin:0 auto}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px}
+.quote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.quote .pair{font-weight:800;font-size:1.15rem}
+.quote .tf{color:var(--mut);font-size:.85rem;border:1px solid var(--line2);border-radius:6px;padding:1px 6px}
+.qBox{display:flex;gap:8px;margin-left:auto}
+.qBox div{min-width:104px;border-radius:10px;padding:4px 10px;border:1px solid var(--line2);background:var(--panel2);text-align:center;line-height:1.3}
+.qBox small{display:block;color:var(--mut);font-size:.75rem}
+.qBox b{font-variant-numeric:tabular-nums}
+.qBox .s b{color:#ff9a97}.qBox .b b{color:#7fb3ff}
+.spreadTag{font-size:.8rem;color:var(--mut)}
+.chartBox{position:relative;height:min(52vh,460px);min-height:240px;border-radius:10px;background:#080e1f;border:1px solid var(--line)}
+.chartBox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.replay{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.replay .btn{min-height:44px;padding:0 14px}
+.replay .prog{margin-left:auto;color:var(--mut);font-size:.85rem}
+.acct{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.acct div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.acct small{display:block;color:var(--mut);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct b{font-variant-numeric:tabular-nums;font-size:1rem}
+.up{color:var(--up)}.dn{color:var(--dn)}.flat{color:var(--mut)}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sideBtn{min-height:58px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:800;line-height:1.2}
+.sideBtn small{display:block;font-weight:500;color:var(--mut);font-size:.8rem;margin-top:2px}
+.sideBtn.buy[aria-pressed="true"]{background:var(--buy);border-color:var(--buy)}
+.sideBtn.sell[aria-pressed="true"]{background:var(--sell);border-color:var(--sell)}
+.sideBtn[aria-pressed="true"] small{color:#e8f0ff}
+.fld{margin-top:14px}
+.fldHead{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:6px}
+.help{width:28px;height:28px;min-width:28px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--mut);font-size:.85rem;padding:0;position:relative}
+.help::after{content:"";position:absolute;inset:-8px}
+.tip{background:#13204a;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:.88rem;color:#d6def3;margin:6px 0 0}
+.tip a{display:inline-block;margin-top:4px}
+.lotRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lotRow .chip{padding:0 6px}
+.lotIn{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#0a1124;padding:0 10px;font-size:16px;text-align:center}
+.lotNote{font-size:.82rem;color:var(--mut);margin-top:6px}
+.seg{display:inline-grid;grid-auto-flow:column;border:1px solid var(--line2);border-radius:10px;overflow:hidden;margin-left:auto}
+.seg button{min-height:36px;min-width:52px;padding:0 10px;border:0;background:transparent;color:var(--mut);font-size:.88rem;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--cyBg);color:#bff4ff}
+.inRow{display:flex;align-items:center;gap:8px}
+.inRow .pre{color:var(--mut);min-width:40px;font-size:.9rem}
+.inRow input{flex:1;min-width:0;min-height:46px;border-radius:10px;border:1px solid var(--line2);background:#0a1124;padding:0 12px;font-size:16px;font-variant-numeric:tabular-nums}
+.inRow input:focus,.lotIn:focus{outline:2px solid var(--cy);outline-offset:1px}
+.conv{font-size:.84rem;color:var(--mut);margin-top:5px;min-height:1.3em}
+.conv.bad{color:var(--err)}
+.sum{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.sumGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sumGrid div{background:var(--panel2);border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
+.sumGrid small{display:block;color:var(--mut);font-size:.78rem}
+.sumGrid b{font-variant-numeric:tabular-nums}
+.riskW{border-color:rgba(242,193,78,.6)!important}.riskW b{color:var(--warn)}
+.riskR{border-color:rgba(255,123,123,.7)!important}.riskR b{color:var(--err)}
+.sentence{margin:10px 0 0;font-size:.95rem;color:#d6def3;background:var(--cyBg);border:1px solid rgba(0,199,230,.35);border-radius:10px;padding:8px 10px}
+details.more{margin-top:10px}
+details.more summary{min-height:44px;display:flex;align-items:center;color:var(--mut);cursor:pointer;font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.kv span:first-child{color:var(--mut)}
+.kv span:last-child{font-variant-numeric:tabular-nums}
+.submit{width:100%;margin-top:12px;min-height:54px;font-size:1.05rem}
+.submit.buy{background:var(--buy);color:#fff;border:0}
+.submit.sell{background:var(--sell);color:#fff;border:0}
+.err{color:var(--err);font-size:.9rem;margin-top:8px;min-height:1.2em}
+.posCard{margin-top:14px}
+.posCard h3{font-size:1rem;margin:0 0 8px}
+.pos{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;background:var(--panel2)}
+.pos+.pos{margin-top:8px}
+.pos .l1{font-weight:700}
+.pos .l2{font-size:.84rem;color:var(--mut)}
+.pos .pl{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.pos .x{grid-column:2;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#1a2547;font-weight:700;padding:0 14px}
+.empty{color:var(--dim);font-size:.92rem}
+.histList{margin-top:10px;font-size:.88rem;color:var(--mut)}
+.histList div{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding:6px 0}
+/* ---------- 引導 ---------- */
+#guide[hidden]{display:none}
+.gRing{position:fixed;z-index:40;border-radius:12px;box-shadow:0 0 0 3px var(--cy),0 0 0 9999px rgba(3,6,15,.58);pointer-events:none;transition:all .25s ease}
+.gCard{position:fixed;z-index:41;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 20px));background:#101b3d;border:1px solid var(--cy);border-radius:16px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.gCard{pointer-events:none}.gCard button,.gCard a,.gCard input,.gCard select{pointer-events:auto}
+.gCard .gStep{font-size:.8rem;color:var(--cy);font-weight:700}
+.gCard p{margin:6px 0 10px;line-height:1.55}
+.gCard .gHint{color:var(--warn);font-size:.9rem;margin:-4px 0 10px}
+.gBtns{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.gBtns .skip{background:none;border:0;color:var(--mut);min-height:44px;padding:0 6px;text-decoration:underline}
+.gBtns .btn{min-height:44px}
+.gCard.mini p{margin:4px 0 6px;font-size:.92rem}
+/* ---------- 結束畫面 ---------- */
+dialog{color:var(--tx);background:#0e1733;border:1px solid var(--line2);border-radius:18px;padding:20px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(3,6,15,.7)}
+dialog h2{margin:0 0 4px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.res div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.res small{display:block;color:var(--mut);font-size:.8rem}
+.res b{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.recap{background:var(--viBg);border:1px solid rgba(162,59,255,.45);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.dBtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.dBtns .btn{padding:0 8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--safeB));transform:translateX(-50%);background:#16224a;border:1px solid var(--line2);padding:10px 16px;border-radius:12px;z-index:60;max-width:calc(100vw - 24px);font-size:.92rem}
+/* ---------- 響應式 ---------- */
+@media (max-width:980px){
+  .simGrid{grid-template-columns:1fr}
+  .acct{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-
-.lab-toolbar,.lab-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.lab-values div,.lab-record{padding:8px 10px;border-radius:8px;background:#0a142a}
-.lab-values dt,.lab-caption{color:var(--muted);font-size:.82rem}.lab-values dd{margin:0}
-.lab-chart{background:#0a142a;border:1px solid var(--edge);border-radius:10px;margin:8px 0}
-.lab-chart canvas{width:100%;height:auto;display:block}
-#lesson .lesson-tabs{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}
-#lesson .lesson-tabs button,.lab-toolbar button{padding:6px;min-height:44px}
-.lab-record{margin:6px 0}.lab-record p{margin:0}.lab-quote{width:100%;margin:4px 0;text-align:left}
-.lab-toolbar select{font-size:16px}
-button,a,summary,select,input,canvas{touch-action:manipulation}
-.lab-toolbar>*,.phone-nav button,.phone-actions button{min-width:0}
-#lab-title{margin:0 0 6px;font-size:1rem;color:var(--cyan)}
-#lab-ohlc{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0}
-#lab-ohlc div{padding:4px;font-size:.78rem;overflow-wrap:anywhere}
-#lab-reading,#lab-indicator,#draw-notice{font-size:.84rem}
-#lab-chart[data-drawing]{cursor:crosshair}
-.lab-return{margin-top:8px}
-@media(max-width:690px){
-  #lesson{margin:0 0 0 auto;height:100%;max-height:100%;width:min(340px,calc(100% - 30px));border-radius:16px 0 0 16px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
-  #lesson .lesson-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #candle-lesson #lab-next,#lab-return{display:none}
-  #candle-lesson .lab-chart canvas{height:clamp(105px,25dvh,210px)}
-  #candle-lesson details{margin-top:6px}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:26px}
+  .heroArt{display:none}
+  .steps{grid-template-columns:1fr}
+  .nav a.hideM{display:none}
 }
-:root{--bg:#070b18;--panel:#0c1326;--edge:#1e2a4c;--text:#e8ecf8;--muted:#a9b5d1;--cyan:#22d3ee;--violet:#ab91ff;--loss:#ff8f8c}body{background:var(--bg)}button.secondary{background:#141d38}#lesson .lesson-tabs{grid-template-columns:minmax(0,1fr);gap:6px}#lesson .lesson-tabs button{text-align:left;padding:8px 12px;border:1px solid var(--edge)}#lesson .lesson-tabs button[aria-current="page"]{background:#142541;color:var(--cyan);border-color:var(--cyan);box-shadow:inset 3px 0 var(--cyan)}#lesson-heading:focus{outline:none}.chapter-dock .lab-caption{margin:3px 0}.chapter p{font-size:.9rem}.chapter-switch{display:flex;gap:8px}.history-head{display:flex;justify-content:space-between;align-items:center;background:#141d38;padding:12px;border:1px solid var(--edge);border-radius:10px;margin-bottom:10px}.history-stats div{border:1px solid var(--edge)}#lab-history details{margin:6px 0;padding:10px;background:#141d38}#lab-history summary{min-height:36px}#lab-history .lab-values{margin-bottom:0}.history-stats dd,#history-net{font-variant-numeric:tabular-nums}
-@media(max-width:690px){#lab-controls #lab-next{display:none}#lab-controls .lab-chart canvas{height:clamp(105px,25dvh,210px)}#lesson .lesson-actions{align-items:center}}
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .brand small{display:none}
+  .simGrid{padding:10px 10px calc(16px + var(--safeB));gap:10px}
+  .card{padding:12px}
+  .chartBox{height:36vh;min-height:220px}
+  .qBox div{min-width:88px;padding:3px 8px}
+  .acct{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .acct div:last-child{grid-column:span 2}
+  .simTitle{font-size:.92rem}
+  .modeTag{display:none}
+}
+/* 手機橫向：左圖右單 */
+@media (orientation:landscape) and (max-height:500px){
+  .top{position:static}
+  .simBar{position:static;min-height:48px}
+  .simGrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:8px 10px calc(10px + var(--safeB));gap:10px}
+  .chartBox{height:calc(100dvh - 190px);min-height:160px}
+  .acct{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gCard{width:min(400px,calc(50vw - 20px));left:auto;right:10px;transform:none}
+  .hero{grid-template-columns:1fr;padding-top:18px}.heroArt{display:none}.steps{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.gRing{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<header><div class="brand">HAIYI FX</div><h1>在用真錢之前，先練習風險</h1><p>公開練習版・用示範行情和虛擬資金，從不同市場情境練習停損、停利與復盤。</p><a href="https://miler-du.github.io/haiyi-preview-7k3q/">了解 HAIYI FX 募資計畫</a> <a href="./learn.html">HAIYI 學院筆記</a><button class="secondary study-launch" id="desktop-study" type="button">教學</button></header>
-<div class="layout">
-<section class="panel" id="market-panel" aria-labelledby="market-heading">
-<h2 id="market-heading" tabindex="-1">示範行情</h2>
-<div id="trade-market"><p class="phone-status" id="phone-market-status" role="status" hidden></p>
-<details class="sim-details" id="market-settings-toggle" open><summary>商品、情境與重設</summary><div class="market-settings">
-<div><label for="market">選擇練習商品</label>
-<select id="market"><option value="eur">EUR/USD 歐元／美元</option><option value="gold">XAU/USD 黃金／美元</option></select></div>
-<p><label for="scenario">選擇練習情境</label>
-<select id="scenario"><option value="reversal">回升後反轉</option><option value="trend">趨勢延伸</option><option value="range">區間震盪</option></select></p>
-</div>
-<p id="scenario-note"></p><button class="secondary" id="restart" type="button">重新練習</button></details>
-<div class="chart"><canvas id="chart" width="800" height="360" role="img" aria-label="目前練習的示範價走勢"></canvas></div>
-<p class="lab-caption">合成 K 線；交易依每筆收盤報價推進。</p><p class="chart-hint" id="chart-hint">目前只有第一筆行情。送出模擬單後，按「下一筆示範行情」新增 K 線。</p>
-<dl class="metrics"><div><dt>示範中間價</dt><dd id="mid"></dd></div><div><dt>買賣價差</dt><dd id="spread"></dd></div><div><dt>每輪虛擬起始資金</dt><dd>US$10,000.00</dd></div><div><dt>練習進度</dt><dd id="progress"></dd></div></dl></div>
-<div id="lab-controls" hidden><label>商品<select id="lab-symbol"></select></label><p class="lab-caption">教學合成行情 · 1H</p><div class="lab-chart"><canvas id="lab-chart" tabindex="0" width="740" height="300" role="img" aria-label="示範 K 線圖"></canvas></div><div class="lab-toolbar"><button class="secondary" id="lab-prev" type="button">上一根</button><button id="lab-next" type="button">下一根</button></div><p id="lab-bar" role="status"></p></div>
-<section class="chapter" id="candle-lesson" hidden><div class="chapter-dock"></div><dl id="lab-ohlc" class="lab-values"></dl><p id="lab-reading"></p><p>實體連接開盤與收盤。上影線頂端是最高價，下影線底端是最低價。顏色比較同一根的收盤與開盤。</p></section>
-<section class="chapter" id="bb-lesson" hidden><div class="chapter-dock"></div><div class="chapter-switch"><button class="secondary" id="bb-width" type="button" aria-pressed="false">顯示通道寬度</button></div><dl class="lab-values" id="bb-values"></dl><p id="bb-reading"></p><p>中軌是 20 根收盤價的平均。上下軌距中軌各 2 個標準差。通道變寬表示這段價格的波動較大，碰到軌道本身不能判斷接下來的方向。</p></section>
-<section class="chapter" id="ma-lesson" hidden><div class="chapter-dock"></div><button class="secondary" id="ma-cross" type="button">查看死亡交叉範例</button><dl class="lab-values" id="ma-values"></dl><p id="lab-indicator"></p></section>
-<section class="chapter" id="draw-lesson" hidden><div class="chapter-dock"></div><p id="draw-notice" role="status"></p><button type="button" class="secondary" id="draw-clear">清除畫線</button></section>
-<section id="forex-lesson" hidden><p>外匯是不同貨幣之間的兌換。<strong>EUR/USD＝1.0824</strong> 表示 1 歐元約值 1.0824 美元。</p><p>買入 EUR/USD 表示你預期歐元相對美元升值；賣出則表示你預期它相對美元貶值。<strong>點差</strong>是同一時間的買價和賣價之差。</p><p>試著先選 EUR/USD，送出一筆模擬單，再推進行情觀察價格和損益。</p></section>
-<section id="quotes-lesson" hidden><p>以下是教學合成報價。點商品即可開啟對應的 K 線練習。</p><div id="lab-quotes"></div></section>
-<section id="history-lesson" hidden><div class="history-head"><strong>已實現損益</strong><span id="history-net"></span></div><label>紀錄來源<select id="history-source"><option value="example">教學範例</option><option value="session">本次模擬</option></select></label><dl class="lab-values history-stats" id="history-stats"></dl><h3>成交明細</h3><div id="lab-history" aria-live="polite"></div></section>
-<section id="backtest-lesson" hidden><p>回測是用一套固定規則跑過已知行情。此示範使用教學合成行情與固定點差。SMA 20 收盤時向下穿越 SMA 60，下一根開盤模擬賣出 1 單位，持有 5 根後於下一個開盤買回。</p><p>規則一筆一筆執行，結果含點差，未計入其他費用。可切回 K 線換商品。這組結果只能用來讀懂回測。</p><button id="lab-run" type="button">執行回測</button><div id="lab-report" aria-live="polite"></div></section>
-<button type="button" class="secondary lab-return" id="lab-return" hidden>返回交易模擬</button>
-</section>
-<section class="panel" id="order-panel" aria-labelledby="order-heading">
-<h2 id="order-heading" tabindex="-1">完成第一筆模擬</h2>
-<form id="order">
-<fieldset id="input-fields"><legend>交易設定</legend>
-<div class="side"><label><input type="radio" name="side" value="buy" checked> 買入</label><label><input type="radio" name="side" value="sell"> 賣出</label></div>
-<div class="controls"><label>數量（單位）<input id="units" type="number" min="1" max="100" value="10" required></label><label>停損距離（%）<input id="stop" type="number" min="0.1" max="10" step="0.1" value="0.5" required></label><label>停利距離（%）<input id="target" type="number" min="0.1" max="10" step="0.1" value="1" required></label></div>
-</fieldset>
-<details class="sim-details" id="order-estimates" open><summary>成交價、保證金與風險估算</summary><dl class="metrics"><div><dt>示範成交價</dt><dd id="entry"></dd></div><div><dt>保證金估算（10:1）</dt><dd id="margin"></dd></div><div><dt>開倉即時點差成本</dt><dd id="cost"></dd></div><div><dt>停損參考價</dt><dd id="stop-price"></dd></div><div><dt>停利參考價</dt><dd id="target-price"></dd></div><div><dt>計畫風險金額（1R）</dt><dd id="planned-risk"></dd></div></dl></details>
-<div class="actions"><button id="open" type="submit">送出模擬單</button><button id="advance" type="button" disabled>下一筆示範行情</button><button id="close" class="secondary" type="button" disabled>手動平倉</button></div>
-<p id="message" role="status" aria-live="polite"></p>
-</form>
-<div id="review" hidden><h2 id="review-heading" tabindex="-1">交易後回顧</h2><dl class="metrics"><div><dt>出場價</dt><dd id="exit"></dd></div><div><dt>示範損益</dt><dd id="pnl"></dd></div><div><dt>實際損益／計畫風險</dt><dd id="realized-r"></dd></div><div><dt>出場原因</dt><dd id="reason"></dd></div></dl><p>1R 是入場價到預設停損價的價差乘上數量。行情跨過停損或停利價時，依當筆示範買賣價結算，實際損益可能與原計畫不同。</p></div>
-</section>
-</div>
-<details id="data-guide"><summary>選讀｜Twelve Data 註冊與練習指南</summary><ol><li>前往 <a href="https://twelvedata.com/" target="_blank" rel="noopener noreferrer">Twelve Data</a>，從 Sign in 進入 Sign up。送出註冊後，開啟確認信完成驗證。</li><li>登入自己的 Dashboard 查看 API 金鑰與方案。金鑰請保留在自己的帳號內，錄影時遮住金鑰、信箱與通知。</li><li>回到本頁，選擇商品，查看點差和保證金，設定停損後送出模擬單。推進示範行情，最後讀取回顧。</li></ol><p>本頁僅使用內建示範行情，不會要求 API 金鑰。<a href="https://support.twelvedata.com/en/articles/5544963-how-do-i-create-a-twelve-data-account" target="_blank" rel="noopener noreferrer">官方註冊步驟</a> · <a href="https://twelvedata.com/pricing" target="_blank" rel="noopener noreferrer">官方方案</a></p></details>
-<footer>教育模擬。沒有實際報價、真實下單或資金往來。示範條件不代表券商交易條件。</footer>
-<div class="phone-bar" aria-label="新手練習操作">
-<div class="phone-actions"><button id="phone-primary" type="button">開始第一筆模擬</button><button class="secondary" id="phone-close" type="button" hidden>手動平倉</button></div>
-<nav class="phone-nav" aria-label="練習頁面"><button type="button" id="phone-market" aria-current="step">看行情</button><button type="button" id="phone-order">設定下單</button><button type="button" id="phone-study">教學</button></nav>
-</div>
-<dialog id="lesson" aria-labelledby="lesson-heading">
-<h2 id="lesson-heading" tabindex="-1" autofocus>教學</h2>
-<div class="lesson-tabs"><button type="button" class="secondary" id="topic-forex" aria-pressed="false">什麼是外匯？</button><button type="button" class="secondary" id="topic-candle" aria-pressed="false">K 線教學</button><button class="secondary" id="topic-bb" type="button">布林通道教學</button><button class="secondary" id="topic-ma" type="button">均線教學</button><button class="secondary" id="topic-draw" type="button">畫線教學</button><button class="secondary" id="topic-quotes" type="button">行情</button><button class="secondary" id="topic-history" type="button">歷史交易</button><button class="secondary" id="topic-backtest" type="button">回測</button></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./index.html" id="brand"><span class="lg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h4l3-8 4 10 3-6h4"/><circle cx="3" cy="17" r="1.2"/><circle cx="21" cy="13" r="1.2"/></svg></span>HAIYI FX<small data-t>新手練習</small></a>
+  <nav class="nav">
+    <a href="./learn.html" data-t>HAIYI 學院</a>
+    <a class="hideM" href="./lab.html" data-t>進階工具</a>
+    <label class="sr" for="lang" data-t>語言</label>
+    <select id="lang" class="langSel"></select>
+  </nav>
+</div></header>
 
+<main id="home">
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow" data-t>外匯・黃金・虛擬資金</div>
+      <h1 data-t>在用真錢之前，先練習風險</h1>
+      <p data-t>每一題都會一步一步帶你操作：先看懂點差和保證金，再學會用「最多願意虧多少」來設停損，最後自己做一次復盤。</p>
+      <div class="ctas"><a class="btn pri" id="ctaStart" href="#lab=spread-margin"></a><a class="btn ghost" href="#free" data-t>自由練習</a></div>
+    </div>
+    <div class="heroArt" aria-hidden="true">
+      <svg viewBox="0 0 360 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#00C7E6"/><stop offset="1" stop-color="#A23BFF"/></linearGradient></defs>
+        <g stroke="#1e2a4c"><path d="M0 40h360M0 90h360M0 140h360"/></g>
+        <g stroke-width="2"><path d="M30 120v40M30 128h0" stroke="#26a69a"/><rect x="25" y="128" width="10" height="22" fill="#26a69a" stroke="none"/>
+          <path d="M60 100v40" stroke="#26a69a"/><rect x="55" y="108" width="10" height="22" fill="#26a69a" stroke="none"/>
+          <path d="M90 90v34" stroke="#ef5350"/><rect x="85" y="96" width="10" height="18" fill="#ef5350" stroke="none"/>
+          <path d="M120 70v40" stroke="#26a69a"/><rect x="115" y="78" width="10" height="24" fill="#26a69a" stroke="none"/>
+          <path d="M150 60v36" stroke="#26a69a"/><rect x="145" y="66" width="10" height="20" fill="#26a69a" stroke="none"/>
+          <path d="M180 66v40" stroke="#ef5350"/><rect x="175" y="74" width="10" height="22" fill="#ef5350" stroke="none"/></g>
+        <path d="M10 160h340" stroke="#ef5350" stroke-dasharray="6 5" stroke-width="1.6"/>
+        <path d="M10 46h340" stroke="#00C7E6" stroke-dasharray="6 5" stroke-width="1.6"/>
+        <path d="M200 86h40l14-14h40l12 12h44" stroke="url(#hg)" stroke-width="2"/>
+        <circle cx="200" cy="86" r="4" stroke="url(#hg)" stroke-width="2"/><circle cx="350" cy="84" r="4" stroke="url(#hg)" stroke-width="2"/>
+        <text x="300" y="40" fill="#00C7E6" font-size="12" font-family="system-ui" id="artTP">停利</text>
+        <text x="300" y="176" fill="#ef5350" font-size="12" font-family="system-ui" id="artSL">停損</text>
+      </svg>
+    </div>
+  </section>
 
+  <section class="wrap sec">
+    <h2 data-t>新手 3 步驟</h2>
+    <p class="sub" data-t>依序完成，每題約 3 分鐘。全部使用虛擬資金，不影響任何真實帳戶。</p>
+    <div class="steps" id="stepCards"></div>
+  </section>
 
+  <section class="wrap sec">
+    <h2 data-t>自由練習</h2>
+    <div class="freeBox">
+      <p data-t>選一個商品，用教學合成行情自己下單、設停損，練到熟悉為止。</p>
+      <div class="chips" id="freePairs"></div>
+      <a class="btn pri" id="freeGo" href="#free" data-t>開始自由練習</a>
+    </div>
+  </section>
 
-<div class="lesson-actions"><a href="https://miler-du.github.io/haiyi-preview-7k3q/" class="lesson-campaign">募資計畫</a><button class="secondary" id="lesson-close" type="button">返回</button><button id="lesson-start" type="button">回到交易</button></div>
-</dialog>
+  <section class="wrap sec">
+    <h2 data-t>保證金怎麼算</h2>
+    <p class="sub" data-t>保證金是開倉時先押著的錢，不是費用，平倉後會退回。下表是每個商品 0.01 手需要押多少。</p>
+    <div class="tblWrap"><table class="tbl" id="levTbl"></table></div>
+    <p class="fine" data-t>槓桿倍數參考群益期貨槓桿交易商規格，實際以券商公告為準。維持率低於 50% 時強制平倉。</p>
+  </section>
+
+  <footer class="foot"><div class="wrap">
+    <div class="links"><a href="./learn.html" data-t>HAIYI 學院</a><a href="./lab.html" data-t>進階工具：K 線、指標、回測</a></div>
+    <p data-t>本平台所有數據與模擬操作僅供金融知識與風險管理教育使用，範例行情為教學合成資料或過去行情，不構成任何金融商品之投資建議或買賣邀約，亦無代客操作或真實資金交易功能。</p>
+  </div></footer>
 </main>
+
+<div id="sim" hidden>
+  <div class="simBar">
+    <span class="modeTag" id="modeTag"></span>
+    <span class="simTitle" id="simTitle"></span>
+    <button class="iconBtn" id="btnRestart" type="button" data-t>重來</button>
+    <button class="iconBtn" id="btnExit" type="button" data-t>離開</button>
+  </div>
+  <div class="simGrid">
+    <div>
+      <div class="card">
+        <div class="quote" id="quote">
+          <span class="pair" id="qPair"></span><span class="tf" id="qTf"></span>
+          <span class="spreadTag" id="qSpread"></span>
+          <div class="qBox"><div class="s"><small data-t>賣出價</small><b id="qBid"></b></div><div class="b"><small data-t>買入價</small><b id="qAsk"></b></div></div>
+        </div>
+        <div class="chartBox"><canvas id="cv" aria-label="K 線圖"></canvas></div>
+        <div class="replay" id="replay">
+          <button class="btn" id="btnNext" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l8 7-8 7M17 5v14"/></svg><span data-t>下一根</span></button>
+          <button class="btn" id="btnPlay" type="button"></button>
+          <button class="chip" id="btnSpeed" type="button" aria-pressed="false">1x</button>
+          <span class="prog" id="prog"></span>
+        </div>
+        <div class="acct" id="acct">
+          <div><small data-t>本金</small><b id="accBal"></b></div>
+          <div><small data-t>淨值</small><b id="accEq"></b></div>
+          <div id="accFloat"><small data-t>浮動損益</small><b id="accFl"></b></div>
+          <div id="accMargin"><small data-t>已用保證金</small><b id="accMg"></b></div>
+          <div id="accLevel"><small data-t>維持率</small><b id="accLv"></b></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" id="ticket">
+        <div class="side">
+          <button class="sideBtn buy" id="sideBuy" type="button" aria-pressed="false"><span data-t>買入</span><small data-t>預期會漲</small></button>
+          <button class="sideBtn sell" id="sideSell" type="button" aria-pressed="false"><span data-t>賣出</span><small data-t>預期會跌</small></button>
+        </div>
+        <div class="fld">
+          <div class="fldHead"><span data-t>手數</span><button class="help" type="button" data-help="lots" aria-label="?">?</button></div>
+          <div class="lotRow" id="lotRow"></div>
+          <div class="lotNote" id="lotNote"></div>
+          <div class="tip" id="tip-lots" hidden></div>
+        </div>
+        <div class="fld" id="slBox">
+          <div class="fldHead"><span data-t>停損：最多願意虧多少？</span><button class="help" type="button" data-help="sl" aria-label="?">?</button><div class="seg" id="slSeg"></div></div>
+          <div class="tip" id="tip-sl" hidden></div>
+          <div class="inRow"><span class="pre" id="slPre"></span><input id="slIn" inputmode="decimal" autocomplete="off"></div>
+          <div class="conv" id="slConv"></div>
+        </div>
+        <div class="fld" id="tpBox">
+          <div class="fldHead"><span data-t>停利：賺到多少就出場？</span><button class="help" type="button" data-help="tp" aria-label="?">?</button><div class="seg" id="tpSeg"></div></div>
+          <div class="tip" id="tip-tp" hidden></div>
+          <div class="inRow"><span class="pre" id="tpPre"></span><input id="tpIn" inputmode="decimal" autocomplete="off"></div>
+          <div class="conv" id="tpConv"></div>
+        </div>
+        <div class="sum">
+          <div class="sumGrid">
+            <div><small data-t>最多虧</small><b id="sMaxL"></b></div>
+            <div><small data-t>最多賺</small><b id="sMaxP"></b></div>
+            <div><small data-t>風險報酬比</small><b id="sRR"></b></div>
+            <div id="sRiskBox"><small data-t>風險占本金</small><b id="sRisk"></b></div>
+          </div>
+          <p class="sentence" id="sentence" hidden></p>
+          <details class="more"><summary data-t>詳細數字</summary><div id="details"></div></details>
+        </div>
+        <button class="btn submit" id="submit" type="button"></button>
+        <div class="err" id="err" role="alert"></div>
+      </div>
+      <div class="card posCard" id="posList"><h3 data-t>持倉</h3><div id="posBody"></div><div class="histList" id="histBody"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="guide" hidden><div class="gRing" id="gRing"></div><div class="gCard" id="gCard" role="dialog" aria-live="polite"><div class="gStep" id="gStep"></div><p id="gText"></p><p class="gHint" id="gHint" hidden></p><div class="gBtns"><button class="skip" id="gSkip" type="button" data-t>略過引導</button><button class="btn pri" id="gNext" type="button" data-t>下一步</button></div></div></div>
+
+<dialog id="endDlg"><h2 id="endTitle"></h2><div class="res" id="endRes"></div><p class="recap" id="endRecap"></p><div class="dBtns"><button class="btn" id="endRetry" type="button" data-t>重練</button><a class="btn" id="endNote" data-t>回到筆記</a><a class="btn pri" id="endNext"></a></div></dialog>
+<dialog id="missDlg"><h2 data-t>這題練習還在製作中</h2><p data-t>你點的練習目前還沒有內容。可以先回學院閱讀筆記，或從新手 3 步驟開始。</p><div class="dBtns" style="grid-template-columns:1fr 1fr"><a class="btn" href="./learn.html" data-t>回學院</a><a class="btn pri" href="#" data-t>回新手練習</a></div></dialog>
+
 <script>
-"use strict";
-const $ = id => document.getElementById(id);
-const markets = {
-  eur: {base:1.0824, spread:0.0002, digits:5},
-  gold: {base:2650, spread:0.35, digits:2}
+'use strict';
+/* ================= 語言 ================= */
+const LANGS=[['zh-TW','繁體中文'],['en','English'],['ja','日本語'],['ko','한국어']];
+const LKEY='haiyi_learn_lang';                      // 與學院共用，切換一次兩邊都跟著變
+const LI={en:0,ja:1,ko:2};
+const I18N={
+'新手練習':['Beginner practice','初心者練習','초보자 연습'],
+'HAIYI 學院':['HAIYI Academy','HAIYI 学院','HAIYI 아카데미'],
+'進階工具':['Advanced tools','上級ツール','고급 도구'],
+'語言':['Language','言語','언어'],
+'外匯・黃金・虛擬資金':['Forex · Gold · Virtual money','FX・金・仮想資金','외환・금・가상 자금'],
+'在用真錢之前，先練習風險':['Practise risk before you use real money','本物のお金を使う前に、リスクを練習しよう','실제 돈을 쓰기 전에 위험부터 연습하세요'],
+'每一題都會一步一步帶你操作：先看懂點差和保證金，再學會用「最多願意虧多少」來設停損，最後自己做一次復盤。':['Each exercise walks you through step by step: first understand spread and margin, then set a stop-loss from “how much am I willing to lose”, and finally review a trade yourself.','各問題を一歩ずつ案内します。まずスプレッドと証拠金を理解し、次に「最大いくら損してよいか」から損切りを設定し、最後に自分で振り返ります。','각 문제를 한 단계씩 안내합니다. 먼저 스프레드와 증거금을 이해하고, ‘최대 얼마까지 잃어도 되는가’로 손절을 설정한 뒤, 마지막으로 직접 복기합니다.'],
+'自由練習':['Free practice','自由練習','자유 연습'],
+'新手 3 步驟':['3 steps for beginners','初心者 3 ステップ','초보자 3단계'],
+'依序完成，每題約 3 分鐘。全部使用虛擬資金，不影響任何真實帳戶。':['Do them in order, about 3 minutes each. Everything uses virtual money and never touches a real account.','順番に進めて、各約 3 分です。すべて仮想資金で、実際の口座には影響しません。','순서대로, 문제당 약 3분입니다. 모두 가상 자금이며 실제 계좌에 영향이 없습니다.'],
+'選一個商品，用教學合成行情自己下單、設停損，練到熟悉為止。':['Pick an instrument and practise ordering and setting stops on synthetic teaching data until it feels natural.','銘柄を選び、教材用の合成相場で注文と損切り設定を慣れるまで練習します。','상품을 고르고 교육용 합성 시세로 주문과 손절 설정을 익숙해질 때까지 연습하세요.'],
+'開始自由練習':['Start free practice','自由練習を始める','자유 연습 시작'],
+'保證金怎麼算':['How margin works','証拠金の計算','증거금 계산 방법'],
+'保證金是開倉時先押著的錢，不是費用，平倉後會退回。下表是每個商品 0.01 手需要押多少。':['Margin is money set aside when you open a trade. It is not a fee and is returned when you close. The table shows what 0.01 lot needs for each instrument.','証拠金は建玉時に預けるお金で、手数料ではなく決済すると戻ります。下表は各銘柄 0.01 ロットに必要な額です。','증거금은 진입할 때 맡겨 두는 돈으로 수수료가 아니며 청산하면 돌려받습니다. 아래 표는 상품별 0.01랏에 필요한 금액입니다.'],
+'槓桿倍數參考群益期貨槓桿交易商規格，實際以券商公告為準。維持率低於 50% 時強制平倉。':['Leverage follows the Capital Futures leveraged-dealer specification for reference; your broker’s published terms apply. Positions are closed automatically below a 50% margin level.','レバレッジは群益期貨の店頭レバレッジ取引仕様を参考にしています。実際は各業者の公表条件に従います。証拠金維持率 50% 未満でロスカットされます。','레버리지는 군익선물 레버리지 딜러 규격을 참고했으며 실제는 각 브로커 공지를 따릅니다. 유지율 50% 미만이면 강제 청산됩니다.'],
+'進階工具：K 線、指標、回測':['Advanced tools: candles, indicators, backtest','上級ツール：ローソク足・指標・バックテスト','고급 도구: 캔들, 지표, 백테스트'],
+'本平台所有數據與模擬操作僅供金融知識與風險管理教育使用，範例行情為教學合成資料或過去行情，不構成任何金融商品之投資建議或買賣邀約，亦無代客操作或真實資金交易功能。':['All data and simulated trading on this platform are for financial literacy and risk-management education only. Sample prices are synthetic teaching data or past prices. Nothing here is investment advice or an offer to buy or sell any financial product, and there is no managed-account or real-money trading.','本サービスのデータと模擬取引は、金融知識とリスク管理の教育のみを目的としています。例示の相場は教材用の合成データまたは過去の相場であり、金融商品の投資助言や売買の勧誘ではありません。運用代行や実資金での取引機能もありません。','이 플랫폼의 모든 데이터와 모의 거래는 금융 지식과 위험 관리 교육만을 위한 것입니다. 예시 시세는 교육용 합성 데이터 또는 과거 시세이며, 어떤 금융상품의 투자 조언이나 매매 권유가 아니고 대리 운용이나 실제 자금 거래 기능도 없습니다.'],
+'重來':['Restart','やり直す','다시 시작'],
+'離開':['Exit','終了','나가기'],
+'賣出價':['Sell','売値','매도가'],
+'買入價':['Buy','買値','매수가'],
+'下一根':['Next candle','次の足','다음 캔들'],
+'自動播放':['Play','自動再生','자동 재생'],
+'暫停':['Pause','一時停止','일시정지'],
+'本金':['Balance','残高','잔고'],
+'淨值':['Equity','有効証拠金','순자산'],
+'浮動損益':['Floating P/L','評価損益','평가손익'],
+'已用保證金':['Used margin','使用中の証拠金','사용 증거금'],
+'維持率':['Margin level','証拠金維持率','유지율'],
+'買入':['Buy','買い','매수'],
+'賣出':['Sell','売り','매도'],
+'預期會漲':['Expect it to rise','上がると予想','오를 것으로 예상'],
+'預期會跌':['Expect it to fall','下がると予想','내릴 것으로 예상'],
+'手數':['Lot size','ロット数','랏 수'],
+'自訂':['Custom','カスタム','직접 입력'],
+'停損：最多願意虧多少？':['Stop-loss: the most you will lose','損切り：最大いくら損してよい？','손절: 최대 얼마까지 잃어도 되나요?'],
+'停利：賺到多少就出場？':['Take-profit: where you take the gain','利確：いくら利益が出たら決済？','익절: 얼마 벌면 나갈까요?'],
+'金額':['Amount','金額','금액'],
+'點數':['Pips','pips','핍'],
+'價格':['Price','価格','가격'],
+'最多虧':['Max loss','最大損失','최대 손실'],
+'最多賺':['Max gain','最大利益','최대 이익'],
+'風險報酬比':['Risk : reward','リスクリワード比','손익비'],
+'風險占本金':['Risk vs balance','元本に対するリスク','원금 대비 위험'],
+'詳細數字':['Details','詳細','상세 수치'],
+'持倉':['Positions','ポジション','포지션'],
+'略過引導':['Skip guide','ガイドをスキップ','가이드 건너뛰기'],
+'下一步':['Next','次へ','다음'],
+'重練':['Try again','もう一度','다시 하기'],
+'回到筆記':['Back to note','ノートに戻る','노트로 돌아가기'],
+'這題練習還在製作中':['This exercise is still being made','この練習は準備中です','이 연습은 준비 중입니다'],
+'你點的練習目前還沒有內容。可以先回學院閱讀筆記，或從新手 3 步驟開始。':['The exercise you opened has no content yet. Read the note in the academy, or start with the 3 beginner steps.','開いた練習はまだ内容がありません。学院でノートを読むか、初心者 3 ステップから始めてください。','연 연습은 아직 내용이 없습니다. 아카데미에서 노트를 읽거나 초보자 3단계부터 시작하세요.'],
+'回學院':['Back to academy','学院に戻る','아카데미로'],
+'回新手練習':['Beginner practice home','初心者練習へ','초보자 연습으로'],
+'教學模式｜虛擬資金':['Lesson mode · Virtual money','レッスンモード｜仮想資金','레슨 모드｜가상 자금'],
+'自由練習｜虛擬資金':['Free practice · Virtual money','自由練習｜仮想資金','자유 연습｜가상 자금'],
+'從第 1 題開始':['Start with step 1','ステップ 1 から始める','1단계부터 시작'],
+'繼續第 {n} 題':['Continue with step {n}','ステップ {n} へ進む','{n}단계 계속하기'],
+'再練一次第 1 題':['Practise step 1 again','ステップ 1 をもう一度','1단계 다시 연습'],
+'開始':['Start','始める','시작'],
+'再練一次':['Practise again','もう一度','다시 연습'],
+'已完成':['Done','完了','완료'],
+'約 3 分鐘':['About 3 min','約 3 分','약 3분'],
+'學會：點差是成本、保證金是押金':['Learn: spread is a cost, margin is a deposit','学ぶこと：スプレッドはコスト、証拠金は預け金','배우는 것: 스프레드는 비용, 증거금은 담보금'],
+'學會：先決定最多虧多少，再算停損價':['Learn: decide the max loss, then work out the stop price','学ぶこと：最大損失を決めてから損切り価格を出す','배우는 것: 최대 손실을 정하고 손절 가격 계산'],
+'學會：看虧損有沒有在計畫內':['Learn: check whether a loss stayed within plan','学ぶこと：損失が計画内だったか確認する','배우는 것: 손실이 계획 안이었는지 확인'],
+'商品':['Instrument','銘柄','상품'],
+'槓桿':['Leverage','レバレッジ','레버리지'],
+'保證金比例':['Margin rate','証拠金率','증거금률'],
+'0.01 手保證金':['Margin for 0.01 lot','0.01 ロットの証拠金','0.01랏 증거금'],
+'0.01 手每點':['Per pip at 0.01 lot','0.01 ロットの 1 pip','0.01랏 1핍'],
+'1 手＝{n}；0.01 手＝{m}':['1 lot = {n}; 0.01 lot = {m}','1 ロット＝{n}、0.01 ロット＝{m}','1랏＝{n}, 0.01랏＝{m}'],
+'先選「買入」或「賣出」':['Choose Buy or Sell first','先に「買い」か「売り」を選んでください','먼저 「매수」 또는 「매도」를 고르세요'],
+'送出：{side} {lots} 手':['Submit: {side} {lots} lot','送信：{side} {lots} ロット','주문: {side} {lots}랏'],
+'未設停損：虧損沒有上限':['No stop: loss has no limit','損切りなし：損失に上限なし','손절 없음: 손실 한도 없음'],
+'未設':['Not set','未設定','미설정'],
+'你用 {lots} 手{side} {pair}，最多虧 {loss}，還沒設停利。':['You {side} {pair} with {lots} lot. Max loss {loss}, no take-profit set yet.','{pair} を {lots} ロット{side}。最大損失 {loss}、利確は未設定です。','{pair} {lots}랏 {side}. 최대 손실 {loss}, 익절은 아직 미설정.'],
+'你用 {lots} 手{side} {pair}，最多虧 {loss}，目標賺 {gain}。':['You {side} {pair} with {lots} lot. Max loss {loss}, target gain {gain}.','{pair} を {lots} ロット{side}。最大損失 {loss}、目標利益 {gain}。','{pair}를 {lots}랏 {side}합니다. 최대 손실 {loss}, 목표 이익 {gain}.'],
+'你用 {lots} 手{side} {pair}，沒有設停損，虧損沒有上限。':['You {side} {pair} with {lots} lot and no stop-loss, so the loss has no limit.','{pair} を {lots} ロット{side}。損切りがないため損失に上限がありません。','{pair}를 {lots}랏 {side}합니다. 손절이 없어 손실 한도가 없습니다.'],
+'成交價':['Fill price','約定価格','체결가'],
+'點差成本':['Spread cost','スプレッドコスト','스프레드 비용'],
+'保證金（{lev} 倍）':['Margin ({lev}x)','証拠金（{lev} 倍）','증거금({lev}배)'],
+'每 1 點價值':['Value per pip','1 pip の価値','1핍 가치'],
+'停損價':['Stop price','損切り価格','손절 가격'],
+'停利價':['Take-profit price','利確価格','익절 가격'],
+'停損價 {p}・{pips} 點・{amt}':['Stop {p} · {pips} pips · {amt}','損切り {p}・{pips} pips・{amt}','손절 {p}・{pips}핍・{amt}'],
+'停利價 {p}・{pips} 點・{amt}':['Target {p} · {pips} pips · {amt}','利確 {p}・{pips} pips・{amt}','익절 {p}・{pips}핍・{amt}'],
+'買入的停損要低於成交價':['For a buy, the stop must be below the fill price','買いの損切りは約定価格より下にしてください','매수 손절은 체결가보다 낮아야 합니다'],
+'賣出的停損要高於成交價':['For a sell, the stop must be above the fill price','売りの損切りは約定価格より上にしてください','매도 손절은 체결가보다 높아야 합니다'],
+'買入的停利要高於成交價':['For a buy, the target must be above the fill price','買いの利確は約定価格より上にしてください','매수 익절은 체결가보다 높아야 합니다'],
+'賣出的停利要低於成交價':['For a sell, the target must be below the fill price','売りの利確は約定価格より下にしてください','매도 익절은 체결가보다 낮아야 합니다'],
+'選好方向後會算出價格':['The price is worked out after you choose a direction','方向を選ぶと価格が計算されます','방향을 고르면 가격이 계산됩니다'],
+'可用保證金不足':['Not enough free margin','余剰証拠金が不足しています','가용 증거금이 부족합니다'],
+'手數需在 0.01 到 10 之間':['Lot size must be between 0.01 and 10','ロット数は 0.01〜10 の範囲で入力してください','랏 수는 0.01~10 사이여야 합니다'],
+'還沒設停損！價格往反方向走時，虧損不會自動停止。確定不設的話，再按一次送出。':['No stop-loss yet! If the price moves against you, the loss will not stop by itself. Press submit again if you are sure.','損切りが未設定です。逆方向に動いても損失は自動で止まりません。設定しない場合はもう一度送信してください。','손절이 없습니다! 가격이 반대로 가도 손실이 자동으로 멈추지 않습니다. 정말 설정하지 않으려면 다시 주문하세요.'],
+'先照引導完成目前這一步':['Finish the current guided step first','先に現在のステップを完了してください','먼저 현재 단계를 완료하세요'],
+'沒有持倉。選方向、手數和停損後送出。':['No open positions. Choose direction, size and stop, then submit.','ポジションはありません。方向・ロット数・損切りを決めて送信してください。','포지션이 없습니다. 방향, 랏 수, 손절을 정한 뒤 주문하세요.'],
+'平倉':['Close','決済','청산'],
+'停損 {p}':['Stop {p}','損切り {p}','손절 {p}'],
+'停利 {p}':['Target {p}','利確 {p}','익절 {p}'],
+'第 {i}/{n} 步':['Step {i}/{n}','ステップ {i}/{n}','{i}/{n}단계'],
+'第 {i}/{n} 根':['Candle {i}/{n}','{i}/{n} 本目','{i}/{n}번째 캔들'],
+'練習完成':['Exercise complete','練習完了','연습 완료'],
+'這次損益':['P/L this time','今回の損益','이번 손익'],
+'最大浮虧':['Largest floating loss','最大含み損','최대 평가손실'],
+'是否觸發停損':['Stop-loss triggered','損切り発動','손절 발동'],
+'是否事先設停損':['Stop set before entry','事前に損切り設定','사전 손절 설정'],
+'是':['Yes','はい','예'],
+'否':['No','いいえ','아니요'],
+'下一題':['Next exercise','次の問題','다음 문제'],
+'回首頁':['Back to home','ホームへ','처음으로'],
+'行情已播放完。':['The replay has finished.','相場の再生が終わりました。','시세 재생이 끝났습니다.'],
+'已成交：{side} {lots} 手 @ {p}':['Filled: {side} {lots} lot @ {p}','約定：{side} {lots} ロット @ {p}','체결: {side} {lots}랏 @ {p}'],
+'停損觸發':['Stop-loss hit','損切り発動','손절 발동'],
+'停利觸發':['Take-profit hit','利確発動','익절 발동'],
+'已平倉':['Closed','決済しました','청산됨'],
+'維持率低於 50%，強制平倉':['Margin level below 50%: position closed automatically','証拠金維持率 50% 未満のためロスカット','유지율 50% 미만으로 강제 청산'],
+'教學情境不計隔夜利息與手續費。':['Lesson scenarios exclude overnight swap and commission.','レッスンではスワップと手数料を計算しません。','레슨에서는 스왑과 수수료를 계산하지 않습니다.'],
+'資料來源：':['Data: ','データ：','데이터: '],
+'help.lots':['Lot size sets how big the trade is. Bigger size means each price move changes your P/L more.','ロット数は取引の大きさです。大きいほど、同じ値動きで損益が大きく変わります。','랏 수는 거래 크기입니다. 클수록 같은 가격 변동에도 손익이 크게 변합니다.'],
+'help.sl':['A stop-loss closes the trade automatically when price reaches it. Start from the amount you are willing to lose; the app works out the price.','損切りは価格が届くと自動で決済します。損してよい金額から決めれば、価格は自動で計算されます。','손절은 가격이 닿으면 자동으로 청산합니다. 잃어도 되는 금액부터 정하면 가격은 자동 계산됩니다.'],
+'help.tp':['A take-profit closes the trade when price reaches your target. It is optional.','利確は目標価格に届くと決済します。設定は任意です。','익절은 목표 가격에 닿으면 청산합니다. 선택 사항입니다.'],
+'相關筆記':['Related note','関連ノート','관련 노트'],
+'第 {n} 題':['Step {n}','ステップ {n}','{n}단계'],
+'手':['lot','ロット','랏'],
+'停損':['Stop','損切り','손절'],
+'停利':['Target','利確','익절'],
+'點差 {n} 點':['Spread {n} pips','スプレッド {n} pips','스프레드 {n}핍'],
 };
-const scenarios = {
-  reversal: {moves:[0,.002,-.0015,.0038,-.004,-.0078,-.002,.006,.0108,.004],
-    note:"觀察價格回升後轉弱，對照預設停損和實際出場價。"},
-  trend: {moves:[0,.0018,.0034,.0021,.005,.0078,.0108,.0122,.0117,.0144],
-    note:"觀察價格逐步走高時，停利和提早平倉會帶來什麼差異。"},
-  range: {moves:[0,.0015,-.0012,.0026,-.0021,.0024,-.0017,.0011,-.0014,.0003],
-    note:"價格來回震盪。比較窄幅波動中的點差成本與交易結果。"}
+const ZH_HELP={'help.lots':'手數決定這筆交易有多大。手數越大，同樣的價格變動，損益變化越大。','help.sl':'停損是價格到了就自動出場。先想好最多願意虧多少錢，系統會幫你算出停損價。','help.tp':'停利是價格到了目標就自動出場，可以不設。'};
+function LG(){let v='';try{v=localStorage.getItem(LKEY)||''}catch(_){}const q=new URLSearchParams(location.hash.slice(1)).get('lang')||new URLSearchParams(location.search).get('lang');if(q&&LANGS.some(x=>x[0]===q))v=q;if(LANGS.some(x=>x[0]===v))return v;const n=(navigator.language||'').toLowerCase();return n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':n.startsWith('zh')?'zh-TW':'en'}
+let L=LG();
+function t(k,vars){let s=L==='zh-TW'?(ZH_HELP[k]||k):((I18N[k]||[])[LI[L]]||ZH_HELP[k]||k);if(vars)for(const x in vars)s=s.split('{'+x+'}').join(vars[x]);return s}
+const tx=o=>o?(o[L==='zh-TW'?'zh':L]||o.zh):'';
+function applyI18n(){document.documentElement.lang=L==='zh-TW'?'zh-Hant':L;document.querySelectorAll('[data-t]').forEach(e=>{if(!e.dataset.k)e.dataset.k=e.textContent.trim();e.textContent=t(e.dataset.k)});
+  $('#artTP').textContent=t('停利');$('#artSL').textContent=t('停損')}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ================= 商品規格（台灣槓桿交易商參考值） ================= */
+// 槓桿集中寫在這裡：主要貨幣對 30 倍、其他與黃金 20 倍、白銀 10 倍
+const LEVERAGE_TW={'EUR/USD':30,'GBP/USD':30,'USD/JPY':30,'USD/CAD':30,'USD/CHF':20,'NZD/USD':20,'AUD/USD':20,'XAU/USD':20,'XAG/USD':10};
+const PAIRS={
+ 'EUR/USD':{contract:100000,unit:'歐元',unitEn:'EUR',pip:0.0001,d:5,spread:0.0002,base:1.0825,vol:0.00022},
+ 'USD/JPY':{contract:100000,unit:'美元',unitEn:'USD',pip:0.01,d:3,spread:0.02,base:152.40,vol:0.03},
+ 'GBP/USD':{contract:100000,unit:'英鎊',unitEn:'GBP',pip:0.0001,d:5,spread:0.0003,base:1.2700,vol:0.00028},
+ 'XAU/USD':{contract:100,unit:'盎司',unitEn:'oz',pip:0.1,d:2,spread:0.40,base:2650.2,vol:0.6}
 };
-const startingFunds = 10000;
-const money = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
-let tick = 0;
-let position = null;
-let result = null;
-const sessionTrades = [];
-function market() { return markets[$("market").value]; }
-function scenario() { return scenarios[$("scenario").value]; }
-function quote(index = tick) {
-  const {base,spread} = market();
-  const mid = base * (1 + scenario().moves[index]);
-  return {mid,bid:mid-spread/2,ask:mid+spread/2};
-}
-function formatPrice(value) { return value.toFixed(market().digits); }
-function values() {
-  const side = new FormData($("order")).get("side");
-  const quantity = $("units").valueAsNumber;
-  const distance = $("stop").valueAsNumber / 100;
-  const targetDistance = $("target").valueAsNumber / 100;
-  const price = quote();
-  const entry = side === "buy" ? price.ask : price.bid;
-  const direction = side === "buy" ? 1 : -1;
-  return {side, quantity, entry, margin:entry*quantity/10, cost:(price.ask-price.bid)*quantity,
-    stopPrice:entry*(1-direction*distance), targetPrice:entry*(1+direction*targetDistance),
-    risk:entry*distance*quantity};
-}
-function renderChart() {
-  const canvas = $("chart"), ctx = canvas.getContext("2d");
-  const {width,height} = canvas;
-  const moves = scenario().moves;
-  const y = move => height/2 - move*height/0.033;
-  const x = i => 35+i*(width-70)/(moves.length-1);
-  ctx.clearRect(0,0,width,height);
-  moves.slice(0,tick+1).forEach((close,index) => {
-    const open = moves[Math.max(0,index-1)];
-    const wick = .0005 + (index%3)*.00018;
-    ctx.fillStyle = close >= open ? "#26a69a" : "#ef5350";
-    ctx.fillRect(x(index)-1,y(Math.max(open,close)+wick),3,y(Math.min(open,close)-wick)-y(Math.max(open,close)+wick));
-    ctx.fillRect(x(index)-10,Math.min(y(open),y(close)),20,Math.max(3,Math.abs(y(open)-y(close))));
-  });
-  canvas.setAttribute("aria-label","已顯示 " + (tick+1) + " 根示範 K 線，最新收盤 " + formatPrice(quote().mid));
-}
-function render() {
-  const current = position || result?.trade || values();
-  const valid = Number.isFinite(current.margin) && Number.isFinite(current.stopPrice)
-    && Number.isFinite(current.targetPrice);
-  $("mid").textContent = formatPrice(quote().mid);
-  $("spread").textContent = formatPrice(market().spread);
-  $("progress").textContent = (tick+1) + " / " + scenario().moves.length;
-  $("scenario-note").textContent = scenario().note;
-  $("entry").textContent = formatPrice(current.entry);
-  $("margin").textContent = valid ? money.format(current.margin) : "—";
-  $("cost").textContent = valid ? money.format(current.cost) : "—";
-  $("stop-price").textContent = valid ? formatPrice(current.stopPrice) : "—";
-  $("target-price").textContent = valid ? formatPrice(current.targetPrice) : "—";
-  $("planned-risk").textContent = valid ? money.format(current.risk) : "—";
-  $("input-fields").disabled = Boolean(position || result);
-  $("market").disabled = Boolean(position || result);
-  $("scenario").disabled = Boolean(position || result);
-  $("open").disabled = Boolean(position || result) || !valid;
-  $("advance").disabled = !position;
-  $("close").disabled = !position;
-  $("review").hidden = !result;
-  if (result) {
-    $("exit").textContent = formatPrice(result.exit);
-    $("pnl").textContent = money.format(result.pnl);
-    $("pnl").className = result.pnl < 0 ? "loss" : "gain";
-    $("realized-r").textContent = (result.pnl/result.trade.risk).toFixed(2) + " R";
-    $("reason").textContent = result.reason;
-  }
-  $("chart-hint").hidden = tick > 0;
-  renderChart();
-  showPhoneScreen(phoneScreen);
-}
-function exitPrice(trade) { return trade.side === "buy" ? quote().bid : quote().ask; }
-function close(reason) {
-  if (!position) return;
-  const exit = exitPrice(position);
-  const pnl = (exit-position.entry)*position.quantity*(position.side === "buy" ? 1 : -1);
-  result = {trade:position,exit,pnl,reason};
-  sessionTrades.unshift({...result, opened:position.opened, closed:new Date().toLocaleTimeString("zh-TW",{hour12:false}), symbol: $("market").selectedOptions[0].text.split(" ")[0]});
-  position = null;
-  $("message").textContent = "模擬單已結束。請看下方交易回顧。";
-  render();
-  if (phoneMedia.matches) showPhoneScreen("review", true);
-}
-function reset() {
-  const returnToMarket = phoneScreen !== "market";
-  tick = 0; position = null; result = null;
-  showPhoneScreen("market", returnToMarket);
-  $("message").textContent = "先確認示範成交價、點差與保證金。";
-  render();
-}
-$("order").addEventListener("input",render);
-$("market").addEventListener("change",reset);
-$("scenario").addEventListener("change",reset);
-$("restart").addEventListener("click",reset);
-$("order").addEventListener("submit",event => {
-  event.preventDefault();
-  if (position || result || !$("order").reportValidity()) return;
-  const trade = values();
-  if (trade.margin + trade.cost > startingFunds) {
-    $("message").textContent = "虛擬資金不足，請減少數量。";
-    return;
-  }
-  if (activeLab) setLabMode(null, false);
-  position = {...trade, opened:new Date().toLocaleTimeString("zh-TW",{hour12:false})};
-  $("message").textContent = "模擬單已成交。按「下一筆示範行情」觀察變化。";
-  render();
-  if (phoneMedia.matches) showPhoneScreen("market", true);
-});
-$("advance").addEventListener("click",() => {
-  if (!position) return;
-  tick += 1;
-  const exit = exitPrice(position);
-  const stopHit = position.side === "buy" ? exit <= position.stopPrice : exit >= position.stopPrice;
-  const targetHit = position.side === "buy" ? exit >= position.targetPrice : exit <= position.targetPrice;
-  if (stopHit) close("觸發停損");
-  else if (targetHit) close("觸發停利");
-  else if (tick === scenario().moves.length-1) close("練習行情結束");
-  else render();
-});
-$("close").addEventListener("click",() => close("手動平倉"));
-const phoneMedia = matchMedia("(max-width:690px)");
-const simulator = document.querySelector("main");
-let phoneScreen = "market";
+const UNIT={'歐元':['euros','ユーロ','유로'],'美元':['US dollars','米ドル','달러'],'英鎊':['pounds','ポンド','파운드'],'盎司':['oz','オンス','온스']};
+const unitName=u=>L==='zh-TW'?u:UNIT[u][LI[L]];
+const lev=p=>LEVERAGE_TW[p]||20;
+const quoteIsJPY=p=>p.endsWith('/JPY');
+// 報價貨幣金額換成美元（USD/JPY 用當下匯率換算）
+const toUSD=(p,amt,price)=>quoteIsJPY(p)?amt/price:amt;
+const pipVal=(p,lots,price)=>toUSD(p,lots*PAIRS[p].contract*PAIRS[p].pip,price);
+function marginUSD(p,lots,price){const c=PAIRS[p];return p.startsWith('USD/')?lots*c.contract/lev(p):lots*c.contract*price/lev(p)}
+const fm=v=>{v=Math.round(v*100)/100||0;return (v<0?'−':'')+'US$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+const fp=(p,v)=>v==null||!isFinite(v)?'—':v.toFixed(PAIRS[p].d);
+const f1=v=>(Math.round(v*10)/10).toFixed(1);
+const sgn=v=>{v=Math.round(v*100)/100;return v>0?'up':v<0?'dn':'flat'};
+function toast(m,ms){let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,ms||2600)}
+const svg=(d,c)=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={check:'<path d="M5 12l5 5 9-10"/>',play:'<path d="M7 5l12 7-12 7z"/>',pause:'<path d="M8 5v14M16 5v14"/>'};
 
-function showPhoneScreen(screen, focusHeading = false) {
-  phoneScreen = screen;
-  simulator.dataset.screen = screen;
-  const orderScreen = screen !== "market";
-  $("phone-market").setAttribute("aria-current", orderScreen ? "false" : "step");
-  $("phone-order").setAttribute("aria-current", orderScreen ? "step" : "false");
-  $("phone-order").textContent = result ? "交易復盤" : "設定下單";
-  $("phone-order").disabled = Boolean(position);
-  $("phone-close").hidden = !(position || activeLab);
-  $("phone-close").textContent = activeLab ? "返回交易" : "手動平倉";
-  $("phone-primary").textContent = {market: position ? "下一筆示範行情" : result ? "查看交易復盤" : "開始第一筆模擬", order:"送出模擬單", review:"重新練習"}[screen];
-  $("phone-primary").disabled = screen === "order" && $("open").disabled;
-  $("phone-market-status").hidden = !position;
-  if (position) $("phone-market-status").textContent = (position.side === "buy" ? "買入" : "賣出") + "已成交 · 進場價 " + formatPrice(position.entry);
-  if (activeLab) {
-    $("phone-primary").textContent = labTitles[activeLab] ? "下一根 K 線" : "返回交易模擬";
-    $("phone-primary").disabled = Boolean(labTitles[activeLab] && $("lab-next").disabled);
-    $("phone-close").hidden = !labTitles[activeLab];
-  }
-  if (focusHeading && phoneMedia.matches) {
-    const headings = {market:"market-heading",order:"order-heading",review:"review-heading"};
-    $(headings[screen]).focus({preventScroll:true});
-    window.scrollTo(0, 0);
-  }
-}
+/* ================= 存檔（只存完成紀錄；教學沙盒用 lesson_ 前綴，不碰其他資料） ================= */
+const DKEY='lesson_done';
+const loadDone=()=>{try{return JSON.parse(localStorage.getItem(DKEY))||{}}catch(_){return{}}};
+const saveDone=d=>{try{localStorage.setItem(DKEY,JSON.stringify(d))}catch(_){}};
 
-function configureScreen() {
-  const phone = phoneMedia.matches;
-  $("market-settings-toggle").open = !phone;
-  $("order-estimates").open = !phone;
-  simulator.classList.toggle("phone-ready", phone);
-  showPhoneScreen(result ? "review" : "market");
-}
+/* ================= 情境資料 ================= */
+let SC=[];
+const OLD_LABS=['forex','candle','bb','ma','backtest','draw','history','quotes'];
 
-function showTopic(topic) {
-  setLabMode(topic);
+/* ================= 首頁 ================= */
+const STEP_LEARN=['學會：點差是成本、保證金是押金','學會：先決定最多虧多少，再算停損價','學會：看虧損有沒有在計畫內'];
+let freePair='EUR/USD';
+function renderHome(){
+  const done=loadDone();
+  $('#stepCards').innerHTML=SC.map((s,i)=>{const ok=!!done[s.id];return`<article class="stepCard${ok?' done':''}"><div class="no">${ok?svg(IC.check):s.step}</div>${ok?`<span class="doneTag">${esc(t('已完成'))}</span>`:''}
+    <h3>${esc(tx(s.title))}</h3><p>${esc(t(STEP_LEARN[i]||''))}</p><div class="meta"><span>${esc(s.pair)}</span><span>${esc(t('約 3 分鐘'))}</span></div>
+    <a class="btn${ok?'':' pri'}" href="#lab=${encodeURIComponent(s.id)}">${esc(t(ok?'再練一次':'開始'))}</a></article>`}).join('');
+  const next=SC.find(s=>!done[s.id]);const c=$('#ctaStart');
+  if(!next){c.textContent=t('再練一次第 1 題');c.href='#lab='+(SC[0]?SC[0].id:'')}else if(next===SC[0]){c.textContent=t('從第 1 題開始');c.href='#lab='+next.id}else{c.textContent=t('繼續第 {n} 題',{n:next.step});c.href='#lab='+next.id}
+  $('#freePairs').innerHTML=Object.keys(PAIRS).map(p=>`<button class="chip" type="button" data-p="${p}" aria-pressed="${p===freePair}">${p}</button>`).join('');
+  $('#freeGo').href='#free='+encodeURIComponent(freePair);
+  $('#levTbl').innerHTML=`<thead><tr><th>${esc(t('商品'))}</th><th>${esc(t('槓桿'))}</th><th>${esc(t('保證金比例'))}</th><th>${esc(t('0.01 手保證金'))}</th><th>${esc(t('0.01 手每點'))}</th></tr></thead><tbody>`+
+    Object.keys(PAIRS).map(p=>{const c=PAIRS[p];return`<tr><td>${p}</td><td>${lev(p)}x</td><td>${(100/lev(p)).toFixed(2)}%</td><td>${fm(marginUSD(p,0.01,c.base))}</td><td>${fm(pipVal(p,0.01,c.base))}</td></tr>`}).join('')+'</tbody>';
 }
-for (const id of ["desktop-study", "phone-study"]) {
-  $(id).addEventListener("click", () => {
-    $("lesson").showModal();
-    $(activeLab ? "topic-"+activeLab : "lesson-heading").focus();
-  });
-}
-for (const topic of ["forex", "quotes", "history", "backtest"]) {
-  $("topic-"+topic).addEventListener("click", () => {
-    $("lesson").close();
-    showTopic(topic);
-  });
-}
-$("lesson-close").addEventListener("click", () => $("lesson").close());
-$("lesson-start").addEventListener("click", () => {
-  $("lesson").close();
-  setLabMode(null);
-});
-$("phone-market").addEventListener("click", () => setLabMode(null));
-$("phone-order").addEventListener("click", () => { if (activeLab) setLabMode(null, false); showPhoneScreen(result ? "review" : "order", true); });
-$("phone-close").addEventListener("click", () => activeLab ? setLabMode(null) : $("close").click());
-$("phone-primary").addEventListener("click", () => {
-  if (labTitles[activeLab]) $("lab-next").click();
-  else if (activeLab) setLabMode(null);
-  else if (position) $("advance").click();
-  else if (phoneScreen === "review") $("restart").click();
-  else if (result) showPhoneScreen("review", true);
-  else if (phoneScreen === "order") $("order").requestSubmit($("open"));
-  else showPhoneScreen("order", true);
-});
+$('#freePairs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;freePair=b.dataset.p;renderHome()});
 
-const labMarkets = [
-  {symbol:"EUR/USD", name:"歐元／美元", base:1.0824, digits:5, spread:0.0002},
-  {symbol:"USD/JPY", name:"美元／日圓", base:152.4, digits:3, spread:0.02},
-  {symbol:"XAU/USD", name:"黃金／美元", base:2650, digits:2, spread:0.35}
-];
-const labData = labMarkets.map((item, series) => Array.from({length:112}, (_, i) => {
-  const path = n => item.base * (1 + 0.011 * Math.sin((n + series * 3) / 10) + 0.002 * Math.sin(n * 1.6 + series));
-  const open = path(i - 1), close = path(i);
-  return {
-    open, close,
-    high:Math.max(open, close) + item.base * (0.0004 + (i % 4) * 0.00017),
-    low:Math.min(open, close) - item.base * (0.0004 + (i % 5) * 0.00013)
-  };
-}));
-const labStart = 64;
-let labIndex = labStart;
-let labSeries = 0;
-function labPrice(value) { return value.toFixed(labMarkets[labSeries].digits); }
-function labStats(data, index, period) {
-  if (index + 1 < period) return null;
-  const sample = data.slice(index + 1 - period, index + 1);
-  const mean = sample.reduce((sum, bar) => sum + bar.close, 0) / period;
-  const deviation = Math.sqrt(sample.reduce((sum, bar) => sum + (bar.close - mean) ** 2, 0) / period);
-  return {mean, deviation};
+/* ================= 練習引擎 ================= */
+let R=null;           // 目前這一輪
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function genBars(p,n,seed){const c=PAIRS[p],r=rng(seed);let v=c.base,out=[];const t0=Math.floor(Date.now()/9e5)*900-n*900;
+  for(let i=0;i<n;i++){const g=(r()+r()+r()-1.5)*c.vol*1.4,o=v,cl=v+g,h=Math.max(o,cl)+r()*c.vol*.7,l=Math.min(o,cl)-r()*c.vol*.7;out.push({t:t0+i*900,o,h,l,c:cl});v=cl}
+  // 讓目前價格接近基準價，方便對照保證金表
+  const k=c.base-out[Math.floor(n*0.3)-1].c;return out.map(b=>({t:b.t,o:b.o+k,h:b.h+k,l:b.l+k,c:b.c+k}))}
+function newRun(kind,arg){
+  const sc=kind==='lesson'?arg:null,pair=sc?sc.pair:arg;
+  const bars=sc?sc.candles.map(a=>({t:a[0],o:a[1],h:a[2],l:a[3],c:a[4]})):genBars(pair,400,(Date.now()/1000)|0);
+  R={kind,sc,pair,bars,idx:sc?sc.startIndex:120,bal:sc?sc.balance:10000,start:sc?sc.balance:10000,pos:[],hist:[],nextId:1,playing:false,speed:1,
+     tk:{side:null,lots:sc?null:0.01,custom:false,sl:{mode:'amount',v:''},tp:{mode:'amount',v:''},noSLok:false},
+     step:0,stepBase:0,guide:!!sc,maxFloatLoss:0,spreadPaid:0,slSetBefore:null,hitSL:false,ended:false,timer:null};
+  if(sc){R.tk.lots=null}
 }
-function labCross(data, index) {
-  if (index < 60) return false;
-  return labStats(data,index-1,20).mean >= labStats(data,index-1,60).mean &&
-    labStats(data,index,20).mean < labStats(data,index,60).mean;
-}
-function labValueList(container, entries) {
-  container.replaceChildren(...entries.map(([label, value]) => {
-    const row = document.createElement("div");
-    const term = document.createElement("dt");
-    const detail = document.createElement("dd");
-    term.textContent = label;
-    detail.textContent = value;
-    row.append(term, detail);
-    return row;
-  }));
-}
-function labRecord(label, details) {
-  const article = document.createElement("article");
-  article.className = "lab-record";
-  const heading = document.createElement("strong");
-  const text = document.createElement("p");
-  heading.textContent = label;
-  text.textContent = details;
-  article.append(heading, text);
-  return article;
-}
-function renderLab() {
-  const data = labData[labSeries], selected = inspectedCandle ?? labIndex, current = data[selected], overlay = activeLab;
-  const chart = $("lab-chart"), ctx = chart.getContext("2d");
-  const first = Math.max(0,labIndex-17);
-  const rows = data.slice(first,labIndex+1).map((bar, offset) => {
-    const index = first + offset, fast = labStats(data,index,20), slow = labStats(data,index,60);
-    const lines = overlay === "bb" ? [fast.mean,fast.mean + 2*fast.deviation,fast.mean - 2*fast.deviation] :
-      overlay === "ma" ? [fast.mean,slow?.mean] : [];
-    return {bar,lines,index};
-  });
-  const extent = rows.flatMap(({bar,lines}) => [bar.low,bar.high,...lines]).filter(Number.isFinite);
-  const low = Math.min(...extent), high = Math.max(...extent), span = high-low;
-  const x = i => 24 + i*(chart.width-48)/(rows.length-1);
-  const y = price => 18 + (high-price)*(chart.height-36)/span;
-  ctx.clearRect(0,0,chart.width,chart.height);
-  ctx.fillStyle="#172b48";
-  for (let i=1;i<5;i++) ctx.fillRect(0,chart.height*i/5,chart.width,1);
-  rows.forEach(({bar,index},i) => {
-    const color = bar.close >= bar.open ? "#63e9f2" : "#ff9aaa";
-    ctx.fillStyle = color;
-    ctx.fillRect(x(i)-1,y(bar.high),2,y(bar.low)-y(bar.high));
-    ctx.fillRect(x(i)-8,Math.min(y(bar.open),y(bar.close)),16,Math.max(2,Math.abs(y(bar.open)-y(bar.close))));
-    if(index===selected){ctx.strokeStyle="#f2f6ff";ctx.strokeRect(x(i)-11,y(bar.high)-3,22,y(bar.low)-y(bar.high)+6);}
-  });
-  ["#e3b341","#ab91ff","#ab91ff"].forEach((color,k) => {
-    ctx.beginPath(); let started = false;
-    rows.forEach(({lines},i) => {
-      if (!Number.isFinite(lines[k])) return;
-      if (started) ctx.lineTo(x(i),y(lines[k]));
-      else {ctx.moveTo(x(i),y(lines[k]));started=true;}
-    });
-    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
-  });
-  if (activeLab === "draw") {
-    const last = rows.length-1;
-    chartFocusIndex = Math.min(labIndex,Math.max(first,chartFocusIndex));
-    const visiblePoints = linePoints.filter(index => index >= first && index <= labIndex);
-    ctx.strokeStyle = "#ffd479";
-    ctx.fillStyle = "#ffd479";
-    ctx.lineWidth = 3;
-    if (linePoints.length === 2) {
-      ctx.beginPath();
-      ctx.moveTo(x(linePoints[0]-first),y(data[linePoints[0]].close));
-      ctx.lineTo(x(linePoints[1]-first),y(data[linePoints[1]].close));
-      ctx.stroke();
-    }
-    for (const index of visiblePoints) {
-      ctx.beginPath();ctx.arc(x(index-first),y(data[index].close),5,0,Math.PI*2);ctx.fill();
-    }
-    ctx.strokeRect(x(Math.min(last,chartFocusIndex-first))-4,y(data[chartFocusIndex].close)-4,8,8);
-    $("draw-notice").textContent = ["點兩根 K 線，以收盤價連成趨勢線。可用方向鍵選擇，Enter 確認。","已選第一點，再選一根 K 線。","趨勢線已畫出。可清除或重新選兩根。"] [linePoints.length];
-  }
-  const values = [["最高",current.high],["最低",current.low],["開盤",current.open],["收盤",current.close]];
-  labValueList($("lab-ohlc"), values.map(([label,value])=>[label,labPrice(value)]));
-  $("lab-bar").textContent = "播放 " + (labIndex-labStart+1) + "／" + (data.length-labStart) + " 根" + (overlay === "candle" ? " · 點任一根查看開高低收" : "");
-  chart.setAttribute("aria-label", labMarkets[labSeries].symbol + " K 線。" + values.map(([label,value])=>label+labPrice(value)).join("，"));
-  $("lab-reading").textContent = current.close >= current.open ?
-    "這根收盤在實體上方，開盤在下方。影線兩端是最高與最低。" :
-    "這根開盤在實體上方，收盤在下方。影線兩端是最高與最低。";
-  $("lab-indicator").textContent = overlay === "bb" ?
-    "金線是 20 期均線，紫線是均線上下各 2 個標準差。碰到上下軌只表示價格接近區間邊緣。" :
-    overlay === "ma" ? (labCross(data,labIndex) ? "這根出現死亡交叉：金色 SMA 20 向下穿過紫色 SMA 60，只反映短期均價相對轉弱。" :
-    "SMA 是收盤價的平均。金線是 20 期，紫線是 60 期。死亡交叉是短均線由上往下穿過長均線，單靠它無法預測下一根。") : "";
-  $("lab-next").disabled = labIndex === data.length-1;
-  $("lab-prev").disabled = labIndex === labStart;
-  if(overlay === "bb") {
-    const {mean,deviation}=labStats(data,labIndex,20);
-    const upper=mean+2*deviation, lower=mean-2*deviation;
-    const showWidth=$("bb-width").getAttribute("aria-pressed")==="true";
-    const values=[["上軌",labPrice(upper)],["中軌 SMA 20",labPrice(mean)],["下軌",labPrice(lower)],["收盤",labPrice(current.close)]];
-    if(showWidth) values.push(["標準化通道寬度",((upper-lower)*100/mean).toFixed(2)+"%"]);
-    labValueList($("bb-values"),values);
-    $("bb-reading").textContent = current.close > upper ? "這根收在上軌以外。" : current.close < lower ? "這根收在下軌以外。" : "這根收在通道內。";
-  }
-  if(overlay === "ma") labValueList($("ma-values"),[["SMA 20",labPrice(labStats(data,labIndex,20).mean)],["SMA 60",labPrice(labStats(data,labIndex,60).mean)]]);
-  if (labTitles[activeLab]) $("phone-primary").disabled = $("lab-next").disabled;
-}
-function selectLabSeries(series) {
-  labSeries = series;
-  inspectedCandle = null;
-  labIndex = labStart;
-  $("lab-symbol").value = String(series);
-  $("lab-report").replaceChildren();
-  linePoints = [];
-  chartFocusIndex = labIndex;
-  if (activeLab === "quotes") setLabMode("candle");
-  else renderLab();
-}
-const historyExamples = [
-  {symbol:"EUR/USD", trade:{side:"buy",quantity:100,entry:1.0825},exit:1.0867,pnl:.42,reason:"觸發停利",opened:"10:00",closed:"11:00"},
-  {symbol:"XAU/USD", trade:{side:"sell",quantity:10,entry:2650},exit:2652.1,pnl:-21,reason:"觸發停損",opened:"09:00",closed:"10:00"},
-  {symbol:"XAU/USD", trade:{side:"buy",quantity:10,entry:2645},exit:2651,pnl:60,reason:"手動平倉",opened:"07:00",closed:"08:00"}
-];
-function renderHistory() {
-  const records = $("history-source").value === "example" ? historyExamples : sessionTrades;
-  const net = records.reduce((sum,row) => sum+row.pnl,0);
-  const wins = records.filter(row => row.pnl > 0), losses = records.filter(row => row.pnl < 0);
-  const grossWin = wins.reduce((sum,row) => sum+row.pnl,0), grossLoss = -losses.reduce((sum,row) => sum+row.pnl,0);
-  $("history-net").textContent=money.format(net);
-  $("history-net").className=net < 0 ? "loss" : "gain";
-  labValueList($("history-stats"),[["交易筆數",records.length],["獲利筆數占比",records.length ? Math.round(wins.length*100/records.length)+"%" : "—"],["平均獲利",wins.length ? money.format(grossWin/wins.length) : "—"],["平均虧損",losses.length ? money.format(-grossLoss/losses.length) : "—"],["獲利因子",grossLoss ? (grossWin/grossLoss).toFixed(2) : "—"],["虛擬餘額",money.format(startingFunds+net)]]);
-  $("lab-history").replaceChildren(...records.map(({symbol,trade,exit,pnl,reason,opened,closed}) => {
-    const row=document.createElement("details"), title=document.createElement("summary"), data=document.createElement("dl");
-    const digits=symbol==="XAU/USD"?2:5;
-    title.textContent=symbol+" · "+(trade.side==="buy"?"買入":"賣出")+" · "+reason+" · "+money.format(pnl);
-    data.className="lab-values";
-    labValueList(data,[["數量",trade.quantity+" 單位"],["已實現損益",money.format(pnl)],["進場價",trade.entry.toFixed(digits)],["出場價",exit.toFixed(digits)],["開倉時間",opened],["平倉時間",closed]]);
-    row.append(title,data);
-    return row;
-  }));
-  if (!records.length) $("lab-history").append(labRecord("目前沒有已平倉紀錄","送出模擬單並平倉後，明細會出現在這裡。"));
-}
-$("history-source").addEventListener("change",renderHistory);
-function backtest(data, spread) {
-  const trades=[];
-  for(let i=60;i+6<data.length;i++){
-    if(!labCross(data,i)) continue;
-    const entry=data[i+1].open-spread/2, exit=data[i+6].open+spread/2;
-    trades.push({signal:i,entry,exit,pnl:entry-exit});
-    i+=5;
-  }
-  return trades;
-}
-$("lab-run").addEventListener("click", () => {
-  const item=labMarkets[labSeries], trades=backtest(labData[labSeries],item.spread);
-  const currency=item.symbol.split("/")[1];
-  const net=trades.reduce((sum,trade)=>sum+trade.pnl,0);
-  $("lab-report").replaceChildren(labRecord(item.symbol+" · "+trades.length+" 筆",
-    "合計損益 "+net.toFixed(item.digits)+" "+currency),
-    ...trades.map(trade=>labRecord("第 "+(trade.signal+1)+" 根觸發死亡交叉",
-      "賣出 "+labPrice(trade.entry)+" → 買回 "+labPrice(trade.exit)+" · 損益 "+labPrice(trade.pnl)+" "+currency)));
-});
-labMarkets.forEach((item,index) => {
-  $("lab-symbol").add(new Option(item.symbol+" "+item.name,index));
-  const quoteButton=document.createElement("button");
-  quoteButton.type="button";
-  quoteButton.className="secondary lab-quote";
-  quoteButton.textContent=item.symbol+" "+item.name+" · "+labData[index][labStart].close.toFixed(item.digits);
-  quoteButton.addEventListener("click",()=>selectLabSeries(index));
-  $("lab-quotes").append(quoteButton);
-});
-$("lab-symbol").addEventListener("change", event=>selectLabSeries(Number(event.target.value)));
+const mid=()=>R.bars[R.idx-1].c;
+const hs=()=>PAIRS[R.pair].spread/2;
+const bid=()=>mid()-hs(),ask=()=>mid()+hs();
+function pnlOf(p,price){const c=PAIRS[R.pair];return toUSD(R.pair,(p.side==='buy'?price-p.open:p.open-price)*p.lots*c.contract,price)}
+const closePx=p=>p.side==='buy'?bid():ask();
+function acct(){let fl=0,mg=0;for(const p of R.pos){fl+=pnlOf(p,closePx(p));mg+=p.margin}const eq=R.bal+fl;return{fl,mg,eq,free:eq-mg,lvl:mg?eq/mg*100:null}}
 
-$("lab-prev").addEventListener("click",()=>{inspectedCandle=null;labIndex=Math.max(labStart,labIndex-1);renderLab();});
-$("lab-next").addEventListener("click",()=>{inspectedCandle=null;labIndex=Math.min(labData[labSeries].length-1,labIndex+1);renderLab();});
-
-let activeLab = null;
-let linePoints = [];
-let chartFocusIndex = 0;
-let inspectedCandle = null;
-const labTitles = {candle:"K 線練習", bb:"布林通道練習", ma:"均線練習", draw:"畫線練習"};
-
-function setLabMode(mode, focus = true) {
-  activeLab = mode;
-  inspectedCandle = null;
-  $("trade-market").hidden = Boolean(mode);
-  $("lab-return").hidden = !mode;
-  const charts = Object.keys(labTitles);
-  const otherTitles = {forex:"什麼是外匯？",quotes:"行情",history:"歷史交易",backtest:"回測"};
-  for (const name of [...charts,...Object.keys(otherTitles)]) {
-    $(name+"-lesson").hidden = mode !== name;
-    const button = $("topic-"+name);
-    button.removeAttribute("aria-pressed");
-    if (mode === name) button.setAttribute("aria-current","page");
-    else button.removeAttribute("aria-current");
-  }
-  $("market-heading").textContent = labTitles[mode] || otherTitles[mode] || "示範行情";
-  $("lab-chart").toggleAttribute("data-drawing", mode === "draw");
-  $("lab-controls").hidden = !labTitles[mode];
-  showPhoneScreen("market");
-  if (labTitles[mode]) {
-    $(mode+"-lesson").querySelector(".chapter-dock").append($("lab-controls"));
-    chartFocusIndex = labIndex;
-    renderLab();
-  }
-  if (mode === "history") renderHistory();
-  if (focus) { $("market-heading").focus({preventScroll:true}); window.scrollTo(0,0); }
+/* ---- 下單單據的換算 ---- */
+function entryPx(){if(!R.tk.side)return null;return R.tk.side==='buy'?ask():bid()}
+// 依停損／停利的輸入方式，換算成價格、點數、金額
+function legCalc(kind){
+  const L0=R.tk[kind],v=parseFloat(String(L0.v).replace(/,/g,'')),lots=R.tk.lots,side=R.tk.side,e=entryPx(),c=PAIRS[R.pair];
+  if(!(v>0))return{set:false};
+  if(!side||!lots||e==null)return{set:true,pending:true};
+  const pv=pipVal(R.pair,lots,e),dirLoss=side==='buy'?-1:1,dir=kind==='sl'?dirLoss:-dirLoss;
+  let pips,price;
+  if(L0.mode==='amount'){pips=v/pv;price=e+dir*pips*c.pip}
+  else if(L0.mode==='pips'){pips=v;price=e+dir*pips*c.pip}
+  else{price=v;pips=(price-e)/c.pip*dir}
+  const amt=pips*pv;
+  let bad=null;if(!(pips>0)){bad=kind==='sl'?(side==='buy'?'買入的停損要低於成交價':'賣出的停損要高於成交價'):(side==='buy'?'買入的停利要高於成交價':'賣出的停利要低於成交價')}
+  return{set:true,price:+price.toFixed(c.d),pips,amt,bad};
 }
-function addLinePoint(index) {
-  if (linePoints.length === 2) linePoints = [];
-  if (linePoints[0] === index) return;
-  linePoints.push(index);
-  renderLab();
+function updTicket(){
+  if(!R)return;const tk=R.tk,c=PAIRS[R.pair],e=entryPx();
+  $('#sideBuy').setAttribute('aria-pressed',tk.side==='buy');$('#sideSell').setAttribute('aria-pressed',tk.side==='sell');
+  // 手數
+  const presets=[0.01,0.05,0.1];
+  $('#lotRow').innerHTML=presets.map(v=>`<button class="chip" type="button" data-lot="${v}" aria-pressed="${!tk.custom&&tk.lots===v}">${v}</button>`).join('')+
+    (tk.custom?`<input class="lotIn" id="lotIn" inputmode="decimal" value="${tk.lots||''}" aria-label="${esc(t('自訂'))}">`:`<button class="chip" type="button" data-lot="c" aria-pressed="false">${esc(t('自訂'))}</button>`);
+  const li=$('#lotIn');if(li){li.oninput=()=>{const v=parseFloat(li.value);tk.lots=v>0?Math.round(v*100)/100:null;updTicket.soft();gEvent('lots')}}
+  $('#lotNote').textContent=t('1 手＝{n}；0.01 手＝{m}',{n:c.contract.toLocaleString('en-US')+' '+unitName(c.unit),m:(c.contract/100).toLocaleString('en-US')+' '+unitName(c.unit)});
+  for(const k of ['sl','tp']){$('#'+k+'Seg').innerHTML=['amount','pips','price'].map(m=>`<button type="button" data-m="${m}" aria-pressed="${tk[k].mode===m}">${esc(t({amount:'金額',pips:'點數',price:'價格'}[m]))}</button>`).join('');
+    $('#'+k+'Pre').textContent=tk[k].mode==='amount'?'US$':tk[k].mode==='pips'?t('點數'):PAIRS[R.pair].unitEn==='oz'?'US$':'';}
+  updTicket.soft();
 }
-$("lab-chart").addEventListener("click", event => {
-  if (activeLab !== "draw" && activeLab !== "candle") return;
-  const rect = event.currentTarget.getBoundingClientRect();
-  const ratio = (event.clientX-rect.left)/rect.width;
-  const first = labIndex-17;
-  const slot = Math.max(0,Math.min(17,Math.round((ratio*740-24)*17/692)));
-  if(activeLab === "draw") addLinePoint(first+slot);
-  else { inspectedCandle=first+slot; renderLab(); }
-});
-$("lab-chart").addEventListener("keydown", event => {
-  if (activeLab !== "draw" || !["ArrowLeft","ArrowRight","Enter"," "].includes(event.key)) return;
-  event.preventDefault();
-  if (event.key === "Enter" || event.key === " ") addLinePoint(chartFocusIndex);
-  else {
-    chartFocusIndex = Math.max(labIndex-17,Math.min(labIndex,chartFocusIndex+(event.key==="ArrowLeft"?-1:1)));
-    renderLab();
+updTicket.soft=function(){
+  const tk=R.tk,c=PAIRS[R.pair],e=entryPx(),lots=tk.lots;
+  const sl=legCalc('sl'),tp=legCalc('tp');
+  const conv=(id,x,k)=>{const el=$(id);el.classList.toggle('bad',!!x.bad);if(!x.set){el.textContent='';return}if(x.pending){el.textContent=t('選好方向後會算出價格');return}
+    el.textContent=x.bad?t(x.bad):t(k==='sl'?'停損價 {p}・{pips} 點・{amt}':'停利價 {p}・{pips} 點・{amt}',{p:fp(R.pair,x.price),pips:f1(x.pips),amt:fm(x.amt)})};
+  conv('#slConv',sl,'sl');conv('#tpConv',tp,'tp');
+  const okSL=sl.set&&!sl.pending&&!sl.bad,okTP=tp.set&&!tp.pending&&!tp.bad;
+  $('#sMaxL').textContent=okSL?fm(sl.amt):sl.set?'—':t('未設停損：虧損沒有上限');
+  $('#sMaxL').className=okSL?'':'dn';
+  $('#sMaxP').textContent=okTP?fm(tp.amt):t('未設');
+  $('#sRR').textContent=okSL&&okTP?'1 : '+(tp.amt/sl.amt).toFixed(2):'—';
+  const risk=okSL?sl.amt/R.bal*100:null,rb=$('#sRiskBox');rb.classList.toggle('riskW',risk!=null&&risk>2&&risk<=5);rb.classList.toggle('riskR',risk!=null&&risk>5);
+  $('#sRisk').textContent=risk==null?'—':risk.toFixed(1)+'%';
+  const sideTx=tk.side?t(tk.side==='buy'?'買入':'賣出'):'';
+  const s=$('#sentence');
+  if(tk.side&&lots){s.hidden=false;s.textContent=okSL?(okTP?t('你用 {lots} 手{side} {pair}，最多虧 {loss}，目標賺 {gain}。',{lots,side:sideTx,pair:R.pair,loss:fm(sl.amt),gain:fm(tp.amt)}):t('你用 {lots} 手{side} {pair}，最多虧 {loss}，還沒設停利。',{lots,side:sideTx,pair:R.pair,loss:fm(sl.amt)})):t('你用 {lots} 手{side} {pair}，沒有設停損，虧損沒有上限。',{lots,side:sideTx,pair:R.pair})}else s.hidden=true;
+  const pv=lots&&e!=null?pipVal(R.pair,lots,e):null;
+  const kv=(a,b)=>`<div class="kv"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
+  $('#details').innerHTML=kv(t('成交價'),e==null?'—':fp(R.pair,e))+kv(t('點差成本'),pv==null?'—':fm(-c.spread/c.pip*pv))+kv(t('保證金（{lev} 倍）',{lev:lev(R.pair)}),lots&&e!=null?fm(marginUSD(R.pair,lots,e)):'—')
+    +kv(t('每 1 點價值'),pv==null?'—':fm(pv))+kv(t('停損價'),okSL?fp(R.pair,sl.price):'—')+kv(t('停利價'),okTP?fp(R.pair,tp.price):'—')
+    +`<p class="fine">${esc(t('槓桿倍數參考群益期貨槓桿交易商規格，實際以券商公告為準。維持率低於 50% 時強制平倉。'))}${R.sc?' '+esc(t('教學情境不計隔夜利息與手續費。')):''}</p>`;
+  const b=$('#submit');b.className='btn submit'+(tk.side?' '+tk.side:'');b.disabled=!tk.side||!lots;
+  b.textContent=!tk.side?t('先選「買入」或「賣出」'):t('送出：{side} {lots} 手',{side:sideTx,lots:lots||'—'});
+  draw();
+};
+function setSide(s){R.tk.side=s;R.tk.noSLok=false;$('#err').textContent='';updTicket.soft();$('#sideBuy').setAttribute('aria-pressed',s==='buy');$('#sideSell').setAttribute('aria-pressed',s==='sell');gEvent('side')}
+$('#sideBuy').onclick=()=>setSide('buy');$('#sideSell').onclick=()=>setSide('sell');
+$('#lotRow').addEventListener('click',e=>{const b=e.target.closest('[data-lot]');if(!b)return;if(b.dataset.lot==='c'){R.tk.custom=true;updTicket();const li=$('#lotIn');li&&li.focus();return}R.tk.custom=false;R.tk.lots=+b.dataset.lot;updTicket();gEvent('lots')});
+for(const k of ['sl','tp']){
+  $('#'+k+'Seg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const cur=legCalc(k);const m=b.dataset.m;
+    // 切換輸入方式時保留同一個停損位置
+    if(cur.set&&!cur.pending&&!cur.bad)R.tk[k].v=m==='amount'?cur.amt.toFixed(2):m==='pips'?f1(cur.pips):fp(R.pair,cur.price);
+    R.tk[k].mode=m;$('#'+k+'In').value=R.tk[k].v;updTicket();gEvent(k)});
+  $('#'+k+'In').addEventListener('input',e=>{R.tk[k].v=e.target.value;R.tk.noSLok=false;updTicket.soft();gEvent(k)});
+}
+document.addEventListener('click',e=>{const h=e.target.closest('[data-help]');if(!h)return;const k=h.dataset.help,tp=$('#tip-'+k);if(!tp)return;
+  if(tp.hidden){const note={lots:'forex-basics',sl:'stop-loss-1r',tp:'stop-loss-1r'}[k];tp.innerHTML=esc(t('help.'+k))+`<br><a href="./learn.html#/note/${note}">${esc(t('相關筆記'))} →</a>`;tp.hidden=false}else tp.hidden=true});
+
+/* ---- 開倉、平倉、推進 ---- */
+function submitOrder(){
+  const tk=R.tk,err=$('#err');err.textContent='';
+  if(!tk.side)return err.textContent=t('先選「買入」或「賣出」');
+  if(!(tk.lots>=0.01&&tk.lots<=10))return err.textContent=t('手數需在 0.01 到 10 之間');
+  const st=curStep();
+  if(R.guide&&st){if(st.waitFor!=='open')return gHint(t('先照引導完成目前這一步'));const o=st.order||{};
+    if((o.side&&o.side!==tk.side)||(o.lots&&o.lots!==tk.lots))return gHint(tx(st.hint)||t('先照引導完成目前這一步'));}
+  const sl=legCalc('sl'),tp=legCalc('tp');
+  if(sl.bad)return err.textContent=t(sl.bad);if(tp.bad)return err.textContent=t(tp.bad);
+  const hasSL=sl.set&&!sl.pending;
+  if(R.guide&&st&&st.order&&st.order.needSL&&!hasSL)return gHint(tx(st.hint));
+  if(!hasSL&&!(R.guide&&st)&&!tk.noSLok){tk.noSLok=true;return err.textContent=t('還沒設停損！價格往反方向走時，虧損不會自動停止。確定不設的話，再按一次送出。')}
+  const price=entryPx(),m=marginUSD(R.pair,tk.lots,price);
+  if(acct().free<m)return err.textContent=t('可用保證金不足');
+  const p={id:R.nextId++,side:tk.side,lots:tk.lots,open:price,sl:hasSL?sl.price:null,tp:tp.set&&!tp.pending?tp.price:null,margin:m,at:R.idx,worst:0};
+  R.pos.push(p);R.spreadPaid+=PAIRS[R.pair].spread/PAIRS[R.pair].pip*pipVal(R.pair,p.lots,price);
+  if(R.slSetBefore==null)R.slSetBefore=!!p.sl;
+  toast(t('已成交：{side} {lots} 手 @ {p}',{side:t(p.side==='buy'?'買入':'賣出'),lots:p.lots,p:fp(R.pair,price)}));
+  tk.sl.v='';tk.tp.v='';$('#slIn').value='';$('#tpIn').value='';tk.noSLok=false;
+  render();gEvent('open');
+}
+$('#submit').onclick=submitOrder;
+function closePos(p,price,why){const i=R.pos.indexOf(p);if(i<0)return;const v=pnlOf(p,price);R.pos.splice(i,1);R.bal=Math.round((R.bal+v)*100)/100;
+  R.hist.unshift({id:p.id,side:p.side,lots:p.lots,open:p.open,close:price,pnl:v,why});if(why==='sl')R.hitSL=true;
+  toast(t({sl:'停損觸發',tp:'停利觸發',so:'維持率低於 50%，強制平倉',manual:'已平倉'}[why])+'　'+fm(v),3200);}
+function trackWorst(b){const c=PAIRS[R.pair];let fl=0;for(const p of R.pos){const w=p.side==='buy'?b.l-hs():b.h+hs();fl+=pnlOf(p,w)}if(fl<R.maxFloatLoss)R.maxFloatLoss=fl}
+function advance(){
+  if(R.idx>=R.bars.length){stopPlay();toast(t('行情已播放完。'));if(R.sc&&!R.ended)finish();return false}
+  R.idx++;const b=R.bars[R.idx-1],h=hs();
+  for(const p of R.pos.slice()){
+    if(p.side==='buy'){const lo=b.l-h,hi=b.h-h,op=b.o-h;
+      if(p.sl&&lo<=p.sl)closePos(p,op<p.sl?op:p.sl,'sl');else if(p.tp&&hi>=p.tp)closePos(p,op>p.tp?op:p.tp,'tp')}
+    else{const lo=b.l+h,hi=b.h+h,op=b.o+h;
+      if(p.sl&&hi>=p.sl)closePos(p,op>p.sl?op:p.sl,'sl');else if(p.tp&&lo<=p.tp)closePos(p,op<p.tp?op:p.tp,'tp')}
   }
-});
-$("draw-clear").addEventListener("click", () => {linePoints=[];renderLab();});
-$("lab-return").addEventListener("click", () => setLabMode(null));
-for (const mode of Object.keys(labTitles)) {
-  $("topic-"+mode).addEventListener("click", () => {
-    $("lesson").close();
-    setLabMode(mode);
-  });
+  trackWorst(b);
+  // 強制平倉：維持率低於 50%
+  let g=0;while(R.pos.length&&g++<50){const a=acct();if(a.lvl==null||a.lvl>=50)break;let w=null,wv=Infinity;for(const p of R.pos){const v=pnlOf(p,closePx(p));if(v<wv){wv=v;w=p}}closePos(w,closePx(w),'so')}
+  render();gEvent('advance');return true;
+}
+function stopPlay(){R.playing=false;clearInterval(R.timer);R.timer=null;playBtn()}
+function playBtn(){$('#btnPlay').innerHTML=svg(R&&R.playing?IC.pause:IC.play)+`<span>${esc(t(R&&R.playing?'暫停':'自動播放'))}</span>`}
+$('#btnNext').onclick=()=>{stopPlay();advance()};
+$('#btnPlay').onclick=()=>{if(R.playing)return stopPlay();R.playing=true;playBtn();R.timer=setInterval(()=>{if(!advance())stopPlay()},R.speed===2?380:760)};
+$('#btnSpeed').onclick=()=>{R.speed=R.speed===1?2:1;$('#btnSpeed').textContent=R.speed+'x';$('#btnSpeed').setAttribute('aria-pressed',R.speed===2);if(R.playing){stopPlay();$('#btnPlay').click()}};
+$('#posBody').addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(!b)return;const p=R.pos.find(x=>x.id===+b.dataset.close);if(!p)return;closePos(p,closePx(p),'manual');render();gEvent('close')});
+
+/* ---- 畫面 ---- */
+function render(){
+  if(!R)return;const c=PAIRS[R.pair],a=acct();
+  $('#qPair').textContent=R.pair;$('#qTf').textContent=R.sc?R.sc.tf:'M15';$('#qBid').textContent=fp(R.pair,bid());$('#qAsk').textContent=fp(R.pair,ask());
+  $('#qSpread').textContent=t('點差 {n} 點',{n:f1(c.spread/c.pip)});
+  $('#accBal').textContent=fm(R.bal);$('#accEq').textContent=fm(a.eq);
+  const fl=$('#accFl');fl.textContent=fm(a.fl);fl.className=sgn(a.fl);
+  $('#accMg').textContent=fm(a.mg);$('#accLv').textContent=a.lvl==null?'—':a.lvl.toFixed(0)+'%';$('#accLv').className=a.lvl!=null&&a.lvl<100?'dn':'';
+  const n=R.sc?R.bars.length-R.sc.startIndex:R.bars.length-120,i=R.idx-(R.sc?R.sc.startIndex:120);
+  $('#prog').textContent=t('第 {i}/{n} 根',{i:Math.max(0,i),n});
+  $('#posBody').innerHTML=R.pos.length?R.pos.map(p=>{const v=pnlOf(p,closePx(p));return`<div class="pos"><div><div class="l1"><span class="${p.side==='buy'?'up':'dn'}">${esc(t(p.side==='buy'?'買入':'賣出'))}</span> ${p.lots} ${esc(t('手'))} @ ${fp(R.pair,p.open)}</div>
+      <div class="l2">${p.sl?esc(t('停損 {p}',{p:fp(R.pair,p.sl)})):esc(t('未設停損：虧損沒有上限'))}${p.tp?'・'+esc(t('停利 {p}',{p:fp(R.pair,p.tp)})):''}</div></div><div class="pl ${sgn(v)}">${fm(v)}</div><button class="x" type="button" data-close="${p.id}">${esc(t('平倉'))}</button></div>`}).join('')
+    :`<p class="empty">${esc(t('沒有持倉。選方向、手數和停損後送出。'))}</p>`;
+  $('#histBody').innerHTML=R.hist.slice(0,5).map(h=>`<div><span>${esc(t(h.side==='buy'?'買入':'賣出'))} ${h.lots} @ ${fp(R.pair,h.open)} → ${fp(R.pair,h.close)}</span><b class="${sgn(h.pnl)}">${fm(h.pnl)}</b></div>`).join('');
+  updTicket.soft();
 }
 
-$("bb-width").addEventListener("click", () => {
-  const button=$("bb-width"), show=button.getAttribute("aria-pressed")!=="true";
-  button.setAttribute("aria-pressed",String(show));
-  button.textContent=show?"隱藏通道寬度":"顯示通道寬度";
-  renderLab();
-});
-$("ma-cross").addEventListener("click",()=>{
-  const data=labData[labSeries];
-  const match=data.findIndex((_,index)=>index>=labStart && labCross(data,index));
-  if(match<0){ $("lab-indicator").textContent="這組示範行情在可播放區間沒有死亡交叉。可切換其他商品。"; return; }
-  labIndex=match;renderLab();
-});
-phoneMedia.addEventListener("change", configureScreen);
-configureScreen();
-reset();
-// 深層連結：#lab=bb&sym=XAUUSD 直接開啟對應練習（供教學頁「在模擬器練這一題」使用）
-(function(){
+/* ---- K 線圖（K 線顏色固定 #26a69a／#ef5350） ---- */
+const cv=$('#cv');let drag=null;
+function geom(){const r=cv.getBoundingClientRect(),W=r.width,H=r.height,padR=W<420?64:76,pw=W-padR,ph=H-18;const N=Math.max(20,Math.min(R.idx,Math.floor(pw/(W<420?9:11))));const from=R.idx-N,vis=R.bars.slice(from,R.idx);
+  let lo=Infinity,hi=-Infinity;for(const b of vis){lo=Math.min(lo,b.l);hi=Math.max(hi,b.h)}
+  const lines=ticketLines();for(const p of R.pos){for(const v of [p.open,p.sl,p.tp])if(v){lo=Math.min(lo,v);hi=Math.max(hi,v)}}for(const l of lines){lo=Math.min(lo,l.v);hi=Math.max(hi,l.v)}
+  const pad=(hi-lo)*0.08||PAIRS[R.pair].pip*10;lo-=pad;hi+=pad;return{W,H,pw,ph,N,from,vis,lo,hi,Y:v=>8+(hi-v)/(hi-lo)*(ph-8),V:y=>hi-(y-8)/(ph-8)*(hi-lo),cw:pw/N}}
+function ticketLines(){const out=[];if(!R||!R.tk.side)return out;const sl=legCalc('sl'),tp=legCalc('tp');if(sl.set&&!sl.pending&&!sl.bad)out.push({k:'sl',v:sl.price});if(tp.set&&!tp.pending&&!tp.bad)out.push({k:'tp',v:tp.price});return out}
+function draw(){
+  if(!R||$('#sim').hidden)return;const dpr=window.devicePixelRatio||1,r=cv.getBoundingClientRect();if(!r.width)return;
+  if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const g=geom(),{W,H,pw,ph,vis,Y,cw}=g,c=PAIRS[R.pair];
+  x.clearRect(0,0,W,H);x.font='11px system-ui';x.textBaseline='middle';
+  // 格線與價格刻度
+  x.strokeStyle='#162242';x.fillStyle='#6b7899';x.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=8+(ph-8)*i/4;x.beginPath();x.moveTo(0,y+.5);x.lineTo(pw,y+.5);x.stroke();x.fillText(fp(R.pair,g.V(y)),pw+6,y)}
+  // K 線
+  vis.forEach((b,i)=>{const cx=i*cw+cw/2,up=b.c>=b.o,col=up?'#26a69a':'#ef5350';x.strokeStyle=col;x.fillStyle=col;x.beginPath();x.moveTo(cx+.5,Y(b.h));x.lineTo(cx+.5,Y(b.l));x.stroke();
+    const yo=Y(b.o),yc=Y(b.c),bw=Math.max(2,cw*.62);x.fillRect(cx-bw/2,Math.min(yo,yc),bw,Math.max(1,Math.abs(yc-yo)))});
+  const tag=(v,txt,col,dash)=>{const y=Y(v);x.strokeStyle=col;x.setLineDash(dash||[]);x.beginPath();x.moveTo(0,y+.5);x.lineTo(pw,y+.5);x.stroke();x.setLineDash([]);
+    x.fillStyle=col;x.fillRect(pw+1,y-9,W-pw-1,18);x.fillStyle='#05101f';x.fillText(fp(R.pair,v),pw+5,y);if(txt){x.fillStyle=col;x.textAlign='left';x.fillText(txt,6,y-9);}};
+  // 進場、停損、停利
+  for(const p of R.pos){tag(p.open,t(p.side==='buy'?'買入':'賣出')+' '+p.lots,'#c9d4f0',[2,3]);if(p.sl)tag(p.sl,t('停損'),'#ef5350',[6,4]);if(p.tp)tag(p.tp,t('停利'),'#00C7E6',[6,4])}
+  for(const l of ticketLines())tag(l.v,t(l.k==='sl'?'停損':'停利'),l.k==='sl'?'#ef5350':'#00C7E6',[6,4]);
+  // 目前賣出／買入價
+  tag(bid(),'', '#e0473f');const ya=Y(ask());x.strokeStyle='rgba(47,125,225,.6)';x.setLineDash([1,3]);x.beginPath();x.moveTo(0,ya+.5);x.lineTo(pw,ya+.5);x.stroke();x.setLineDash([]);
+}
+// 拖曳停損／停利線（送出前的單據、或已開倉的持倉）
+function hitLine(y){const g=geom();const cands=[];for(const l of ticketLines())cands.push({tk:l.k,y:g.Y(l.v)});for(const p of R.pos){if(p.sl)cands.push({p,k:'sl',y:g.Y(p.sl)});if(p.tp)cands.push({p,k:'tp',y:g.Y(p.tp)})}
+  let best=null;for(const c of cands){const d=Math.abs(c.y-y);if(d<14&&(!best||d<best.d))best=Object.assign({d},c)}return best}
+cv.addEventListener('pointerdown',e=>{if(!R)return;const r=cv.getBoundingClientRect(),h=hitLine(e.clientY-r.top);if(!h)return;drag=h;cv.setPointerCapture(e.pointerId);e.preventDefault()});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();if(!drag){cv.style.cursor=R&&hitLine(e.clientY-r.top)?'ns-resize':'default';return}
+  const v=+geom().V(e.clientY-r.top).toFixed(PAIRS[R.pair].d);
+  if(drag.tk){R.tk[drag.tk].mode='price';R.tk[drag.tk].v=String(v);$('#'+drag.tk+'In').value=v;updTicket();gEvent(drag.tk)}
+  else{const p=drag.p,ok=drag.k==='sl'?(p.side==='buy'?v<bid():v>ask()):(p.side==='buy'?v>bid():v<ask());if(ok){p[drag.k]=v;render()}}});
+cv.addEventListener('pointerup',()=>{drag=null});
+window.addEventListener('resize',()=>{draw();gPlace()});
+
+/* ================= 引導 ================= */
+const curStep=()=>R&&R.sc&&R.guide?R.sc.steps[R.step]:null;
+function gShow(){
+  const st=curStep(),G=$('#guide');if(!st){G.hidden=true;return}
+  G.hidden=false;$('#gStep').textContent=t('第 {i}/{n} 步',{i:R.step+1,n:R.sc.steps.length});$('#gText').textContent=tx(st.text);$('#gHint').hidden=true;
+  $('#gNext').hidden=st.waitFor!=='next';R.stepBase=R.idx;
+  const el=$(st.highlight);if(el&&innerWidth<981)el.scrollIntoView({block:'center',behavior:'smooth'});
+  setTimeout(gPlace,320);gPlace();
+  if(/^(lots|side|slAmount|slPrice):/.test(st.waitFor))setTimeout(()=>gEvent('show'),60);
+}
+function gPlace(){
+  const st=curStep();if(!st||$('#guide').hidden)return;const el=$(st.highlight),ring=$('#gRing'),card=$('#gCard');if(!el)return;
+  const r=el.getBoundingClientRect(),p=6;Object.assign(ring.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+p*2+'px',height:r.height+p*2+'px'});
+  const land=matchMedia('(orientation:landscape) and (max-height:500px)').matches;
+  if(land){card.style.top='auto';card.style.bottom='10px';return}
+  const ch=card.offsetHeight||150,below=innerHeight-r.bottom,above=r.top;
+  if(below>=ch+24){card.style.top=Math.min(innerHeight-ch-12,r.bottom+14)+'px';card.style.bottom='auto'}
+  else if(above>=ch+24){card.style.top=Math.max(12,r.top-ch-14)+'px';card.style.bottom='auto'}
+  else if(r.top+r.height/2>innerHeight/2){card.style.top='12px';card.style.bottom='auto'}   // 放不下時，放到目標的另一半畫面，不擋住按鈕
+  else{card.style.top='auto';card.style.bottom='12px'}
+}
+setInterval(gPlace,400);window.addEventListener('scroll',gPlace,{passive:true});
+function gHint(m){const h=$('#gHint');h.textContent=m;h.hidden=false;gPlace()}
+function gDone(){R.step++;if(R.step>=R.sc.steps.length){$('#guide').hidden=true;finish();return}gShow()}
+function gEvent(kind){
+  if(!R||!R.sc)return;
+  if(!R.guide){if(kind==='close'||kind==='advance'){if(R.hist.length&&!R.pos.length&&!R.ended)finish()}return}
+  const st=curStep();if(!st)return;const w=st.waitFor,[k,arg]=w.split(':'),tk=R.tk;let ok=false;
+  if(k==='lots')ok=tk.lots===+arg;
+  else if(k==='side')ok=tk.side===arg;
+  else if(k==='slAmount'){const s=legCalc('sl');ok=tk.sl.mode==='amount'&&Math.abs(parseFloat(tk.sl.v)-+arg)<0.01}
+  else if(k==='slPrice'){ok=tk.sl.mode==='price'&&Math.abs(parseFloat(tk.sl.v)-+arg)<PAIRS[R.pair].pip/2}
+  else if(k==='open')ok=kind==='open';
+  else if(k==='advance')ok=R.idx-R.stepBase>=+arg;
+  else if(k==='close')ok=kind==='close'&&!R.pos.length;
+  else if(k==='closed')ok=!R.pos.length&&R.hist.length>0;
+  if(ok){setTimeout(gDone,k==='open'||k==='closed'||k==='close'?450:250);return}
+  // 做錯時提示（不自動跳過）
+  if(st.hint&&((k==='lots'&&kind==='lots')||(k==='side'&&kind==='side')||(k==='slAmount'&&kind==='sl'&&tk.sl.mode!=='amount')||(k==='slPrice'&&kind==='sl'&&tk.sl.mode!=='price')))gHint(tx(st.hint));
+  if(k==='closed'&&kind==='close'&&R.pos.length===0)setTimeout(gDone,450);
+}
+$('#gNext').onclick=()=>{const st=curStep();if(st&&st.waitFor==='next')gDone()};
+$('#gSkip').onclick=()=>{R.guide=false;$('#guide').hidden=true};
+
+/* ================= 結束畫面 ================= */
+function finish(){
+  if(R.ended)return;R.ended=true;stopPlay();const sc=R.sc,pnl=R.bal-R.start;
+  const done=loadDone();done[sc.id]={at:Date.now(),pnl:Math.round(pnl*100)/100,hitSL:R.hitSL,slBefore:!!R.slSetBefore};saveDone(done);
+  $('#endTitle').textContent=t('練習完成')+'：'+tx(sc.title);
+  const cell=(a,b,cl)=>`<div><small>${esc(a)}</small><b class="${cl||''}">${esc(b)}</b></div>`;
+  $('#endRes').innerHTML=cell(t('這次損益'),fm(pnl),sgn(pnl))+cell(t('點差成本'),fm(-R.spreadPaid),'dn')+cell(t('最大浮虧'),fm(Math.min(0,R.maxFloatLoss)),R.maxFloatLoss<0?'dn':'')
+    +cell(t('是否觸發停損'),t(R.hitSL?'是':'否'))+cell(t('是否事先設停損'),t(R.slSetBefore?'是':'否'));
+  $('#endRecap').textContent=tx(sc.recap);
+  const back=safeBack(),note='./learn.html#/note/'+encodeURIComponent(sc.note||'');
+  const en=$('#endNote');en.href=back||note;
+  const i=SC.indexOf(sc),nx=SC[i+1],b=$('#endNext');b.textContent=t(nx?'下一題':'回首頁');b.href=nx?'#lab='+nx.id:'#';
+  b.onclick=()=>$('#endDlg').close();en.onclick=()=>$('#endDlg').close();
+  setTimeout(()=>$('#endDlg').showModal(),500);
+}
+$('#endRetry').onclick=()=>{$('#endDlg').close();startLesson(R.sc)};
+function safeBack(){const b=new URLSearchParams(location.hash.slice(1)).get('back');if(!b)return null;try{const u=new URL(b,location.href);return u.origin===location.origin&&/\/(learn|index)\.html$/.test(u.pathname)?u.href:null}catch(_){return null}}
+
+/* ================= 路由 ================= */
+function showHome(){stopAll();$('#home').hidden=false;$('#sim').hidden=true;$('#guide').hidden=true;document.title='HAIYI FX｜'+t('新手練習');renderHome();scrollTo(0,0)}
+function stopAll(){if(R){stopPlay()}const d=$('#endDlg');if(d.open)d.close()}
+function openSim(){$('#home').hidden=true;$('#sim').hidden=false;scrollTo(0,0);['#slIn','#tpIn'].forEach(i=>$(i).value='');['#tip-lots','#tip-sl','#tip-tp'].forEach(i=>$(i).hidden=true);$('#err').textContent='';
+  $('#btnSpeed').textContent='1x';$('#btnSpeed').setAttribute('aria-pressed','false');playBtn();updTicket();render();requestAnimationFrame(draw)}
+function startLesson(sc){stopAll();newRun('lesson',sc);$('#modeTag').textContent=t('教學模式｜虛擬資金');$('#simTitle').textContent=t('第 {n} 題',{n:sc.step})+'・'+tx(sc.title);document.title=tx(sc.title)+'｜HAIYI FX';openSim();gShow()}
+function startFree(p){stopAll();newRun('free',PAIRS[p]?p:'EUR/USD');$('#modeTag').textContent=t('自由練習｜虛擬資金');$('#simTitle').textContent=t('自由練習')+'・'+R.pair;document.title=t('自由練習')+'｜HAIYI FX';$('#guide').hidden=true;openSim()}
+function route(){
   const h=new URLSearchParams(location.hash.slice(1));
-  const sym=(h.get("sym")||"").toUpperCase().replace("/","");
-  if(sym){const i=labMarkets.findIndex(m=>m.symbol.replace("/","")===sym); if(i>=0) selectLabSeries(i);}
-  const lab=h.get("lab");
-  if(lab && document.getElementById(lab+"-lesson")) setLabMode(lab);
-})();
+  if(h.has('lab')){const id=h.get('lab'),sc=SC.find(s=>s.id===id);
+    if(sc)return startLesson(sc);
+    if(OLD_LABS.includes(id))return location.replace('./lab.html'+location.hash);   // 舊版深連結轉到進階工具
+    showHome();return $('#missDlg').showModal()}
+  if(h.has('free'))return startFree(h.get('free')||'EUR/USD');
+  showHome();
+}
+$('#btnExit').onclick=()=>{const b=R&&R.sc?safeBack():null;if(b)location.href=b;else location.hash=''};
+$('#btnRestart').onclick=()=>{if(R.sc)startLesson(R.sc);else startFree(R.pair)};
+$('#missDlg').addEventListener('click',e=>{if(e.target.closest('a'))$('#missDlg').close()});
+window.addEventListener('hashchange',route);
+$('#lang').innerHTML=LANGS.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');$('#lang').value=L;
+$('#lang').onchange=()=>{L=$('#lang').value;try{localStorage.setItem(LKEY,L)}catch(_){}applyI18n();if($('#sim').hidden)renderHome();else{const st=R&&R.sc;if(st){$('#simTitle').textContent=t('第 {n} 題',{n:st.step})+'・'+tx(st.title);$('#modeTag').textContent=t('教學模式｜虛擬資金')}else{$('#modeTag').textContent=t('自由練習｜虛擬資金');$('#simTitle').textContent=t('自由練習')+'・'+R.pair}updTicket();render();playBtn();if(curStep())gShow()}};
+applyI18n();playBtn();
+fetch('./scenarios.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{SC=Array.isArray(d)?d:[];route()}).catch(()=>{SC=[];route()});
 </script>
 </body>
 </html>
-
