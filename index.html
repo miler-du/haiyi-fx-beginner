@@ -105,7 +105,7 @@ button{cursor:pointer;touch-action:manipulation}
 .sideBtn.sell[aria-pressed="true"]{background:var(--sell);border-color:var(--sell)}
 .sideBtn[aria-pressed="true"] small{color:#e8f0ff}
 .fld{margin-top:14px}
-.fldHead{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:6px}
+.fldHead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;margin-bottom:6px}
 .help{width:28px;height:28px;min-width:28px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--mut);font-size:.85rem;padding:0;position:relative}
 .help::after{content:"";position:absolute;inset:-8px}
 .tip{background:#13204a;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:.88rem;color:#d6def3;margin:6px 0 0}
@@ -114,14 +114,17 @@ button{cursor:pointer;touch-action:manipulation}
 .lotRow .chip{padding:0 6px}
 .lotIn{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#0a1124;padding:0 10px;font-size:16px;text-align:center}
 .lotNote{font-size:.82rem;color:var(--mut);margin-top:6px}
-.seg{display:inline-grid;grid-auto-flow:column;border:1px solid var(--line2);border-radius:10px;overflow:hidden;margin-left:auto}
-.seg button{min-height:36px;min-width:52px;padding:0 10px;border:0;background:transparent;color:var(--mut);font-size:.88rem;font-weight:600}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex:1 0 100%;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;min-width:52px;padding:0 10px;border:0;background:transparent;color:var(--mut);font-size:.88rem;font-weight:600}
 .seg button[aria-pressed="true"]{background:var(--cyBg);color:#bff4ff}
 .inRow{display:flex;align-items:center;gap:8px}
 .inRow .pre{color:var(--mut);min-width:40px;font-size:.9rem}
 .inRow input{flex:1;min-width:0;min-height:46px;border-radius:10px;border:1px solid var(--line2);background:#0a1124;padding:0 12px;font-size:16px;font-variant-numeric:tabular-nums}
 .inRow input:focus,.lotIn:focus{outline:2px solid var(--cy);outline-offset:1px}
 .conv{font-size:.84rem;color:var(--mut);margin-top:5px;min-height:1.3em}
+.riskApply{width:100%;margin-top:6px;min-height:44px}
+[hidden]{display:none!important}
+#riskBox .inRow input::placeholder{color:var(--dim)}
 .conv.bad{color:var(--err)}
 .sum{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 .sumGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -315,20 +318,28 @@ dialog h2{margin:0 0 4px}
           <button class="sideBtn buy" id="sideBuy" type="button" aria-pressed="false"><span data-t>買入</span><small data-t>預期會漲</small></button>
           <button class="sideBtn sell" id="sideSell" type="button" aria-pressed="false"><span data-t>賣出</span><small data-t>預期會跌</small></button>
         </div>
+        <div class="fld" id="slBox">
+          <div class="fldHead"><span data-t>停損：價格到哪裡就認賠出場？</span><button class="help" type="button" data-help="sl" aria-label="?">?</button><div class="seg" id="slSeg"></div></div>
+          <div class="tip" id="tip-sl" hidden></div>
+          <div class="inRow"><span class="pre" id="slPre"></span><input id="slIn" inputmode="decimal" autocomplete="off"></div>
+          <div class="conv" id="slConv"></div>
+          <p class="fine" data-t>真實平台（例如 MT5）停損停利填的是「價格」；金額和點數是幫你換算用的。</p>
+        </div>
+        <div class="fld" id="riskBox">
+          <div class="fldHead"><span data-t>依風險算手數</span><button class="help" type="button" data-help="risk" aria-label="?">?</button></div>
+          <div class="tip" id="tip-risk" hidden></div>
+          <div class="inRow"><span class="pre">US$</span><input id="riskIn" inputmode="decimal" autocomplete="off"></div>
+          <div class="conv" id="riskConv"></div>
+          <button class="btn ghost riskApply" id="riskApply" type="button" hidden></button>
+        </div>
         <div class="fld">
           <div class="fldHead"><span data-t>手數</span><button class="help" type="button" data-help="lots" aria-label="?">?</button></div>
           <div class="lotRow" id="lotRow"></div>
           <div class="lotNote" id="lotNote"></div>
           <div class="tip" id="tip-lots" hidden></div>
         </div>
-        <div class="fld" id="slBox">
-          <div class="fldHead"><span data-t>停損：最多願意虧多少？</span><button class="help" type="button" data-help="sl" aria-label="?">?</button><div class="seg" id="slSeg"></div></div>
-          <div class="tip" id="tip-sl" hidden></div>
-          <div class="inRow"><span class="pre" id="slPre"></span><input id="slIn" inputmode="decimal" autocomplete="off"></div>
-          <div class="conv" id="slConv"></div>
-        </div>
         <div class="fld" id="tpBox">
-          <div class="fldHead"><span data-t>停利：賺到多少就出場？</span><button class="help" type="button" data-help="tp" aria-label="?">?</button><div class="seg" id="tpSeg"></div></div>
+          <div class="fldHead"><span data-t>停利：價格到哪裡就獲利出場？</span><button class="help" type="button" data-help="tp" aria-label="?">?</button><div class="seg" id="tpSeg"></div></div>
           <div class="tip" id="tip-tp" hidden></div>
           <div class="inRow"><span class="pre" id="tpPre"></span><input id="tpIn" inputmode="decimal" autocomplete="off"></div>
           <div class="conv" id="tpConv"></div>
@@ -341,6 +352,7 @@ dialog h2{margin:0 0 4px}
             <div id="sRiskBox"><small data-t>風險占本金</small><b id="sRisk"></b></div>
           </div>
           <p class="sentence" id="sentence" hidden></p>
+          <p class="fine" id="slipNote" data-t hidden>停損觸發時，模擬器以停損價成交；真實市場遇到跳空或重大數據時可能滑價，實際虧損可能超過這個金額。</p>
           <details class="more"><summary data-t>詳細數字</summary><div id="details"></div></details>
         </div>
         <button class="btn submit" id="submit" type="button"></button>
@@ -398,8 +410,8 @@ const I18N={
 '預期會跌':['Expect it to fall','下がると予想','내릴 것으로 예상'],
 '手數':['Lot size','ロット数','랏 수'],
 '自訂':['Custom','カスタム','직접 입력'],
-'停損：最多願意虧多少？':['Stop-loss: the most you will lose','損切り：最大いくら損してよい？','손절: 최대 얼마까지 잃어도 되나요?'],
-'停利：賺到多少就出場？':['Take-profit: where you take the gain','利確：いくら利益が出たら決済？','익절: 얼마 벌면 나갈까요?'],
+'停損：價格到哪裡就認賠出場？':['Stop-loss: at what price do you exit with a loss?','損切り：どの価格で損失を確定する？','손절: 어느 가격에서 손실을 확정하고 나갈까요?'],
+'停利：價格到哪裡就獲利出場？':['Take-profit: at what price do you take the gain?','利確：どの価格で利益を確定する？','익절: 어느 가격에서 이익을 확정하고 나갈까요?'],
 '金額':['Amount','金額','금액'],
 '點數':['Pips','pips','핍'],
 '價格':['Price','価格','가격'],
@@ -439,6 +451,27 @@ const I18N={
 '送出：{side} {lots} 手':['Submit: {side} {lots} lot','送信：{side} {lots} ロット','주문: {side} {lots}랏'],
 '未設停損：虧損沒有上限':['No stop: loss has no limit','損切りなし：損失に上限なし','손절 없음: 손실 한도 없음'],
 '未設':['Not set','未設定','미설정'],
+"真實平台（例如 MT5）停損停利填的是「價格」；金額和點數是幫你換算用的。":["On real platforms (such as MT5) you enter stop-loss and take-profit as a price. Amount and pips are here to help you convert.", "実際の取引プラットフォーム（MT5 など）では損切り・利確は「価格」で入力します。金額と pips は換算のための補助です。", "실제 플랫폼(MT5 등)에서는 손절·익절을 「가격」으로 입력합니다. 금액과 핍은 환산을 돕기 위한 것입니다."],
+"依風險算手數":["Size by risk", "リスクからロット数を計算", "위험 기준 랏 계산"],
+"最多願意虧多少":["Max you are willing to lose", "最大許容損失", "최대 허용 손실"],
+"停損觸發時，模擬器以停損價成交；真實市場遇到跳空或重大數據時可能滑價，實際虧損可能超過這個金額。":["In this simulator a stop fills exactly at the stop price. In real markets, gaps or major data releases can cause slippage, and the actual loss could exceed this amount.", "このシミュレーターでは損切りは損切り価格ちょうどで約定します。実際の相場では窓開けや重要指標の発表時にスリッページが起き、損失がこの金額を超える場合があります。", "이 시뮬레이터에서는 손절이 손절 가격 그대로 체결됩니다. 실제 시장에서는 갭이나 주요 지표 발표 때 슬리피지가 생겨 실제 손실이 이 금액을 넘을 수 있습니다."],
+"停損用「價格」或「點數」填寫時，才能依風險算手數":["Enter the stop as a price or in pips to size by risk", "リスクから計算するには、損切りを「価格」か「pips」で入力してください", "위험 기준 계산은 손절을 「가격」이나 「핍」으로 입력할 때만 됩니다"],
+"先填停損價":["Enter a stop price first", "先に損切り価格を入力してください", "먼저 손절 가격을 입력하세요"],
+"停損太遠或金額太小：最小 0.01 手就會超過這個金額":["Stop too far or amount too small: even 0.01 lot would exceed it", "損切りが遠すぎるか金額が小さすぎます：0.01 ロットでも超えます", "손절이 너무 멀거나 금액이 너무 작습니다: 0.01랏도 이 금액을 넘습니다"],
+"停損距離 {pips} 點，0.01 手每點 {pv} → 建議 {lots} 手（最多虧約 {loss}）":["Stop distance {pips} pips, {pv} per pip at 0.01 lot → {lots} lots (max loss about {loss})", "損切り幅 {pips} pips、0.01 ロットで 1 pip＝{pv} → {lots} ロット（最大損失 約 {loss}）", "손절 거리 {pips}핍, 0.01랏 1핍 {pv} → {lots}랏 (최대 손실 약 {loss})"],
+"輸入最多願意虧多少，系統用停損距離算出手數":["Enter the most you are willing to lose; the app sizes the trade from the stop distance", "最大許容損失を入力すると、損切り幅からロット数を計算します", "최대 허용 손실을 입력하면 손절 거리로 랏 수를 계산합니다"],
+"帶入 {lots} 手":["Use {lots} lots", "{lots} ロットを入力", "{lots}랏 적용"],
+"停損價 {p}・{pips} 點・選好手數後算出金額":["Stop {p} · {pips} pips · amount shown after you pick a size", "損切り {p}・{pips} pips・ロット数を選ぶと金額を表示", "손절 {p}・{pips}핍・랏을 고르면 금액 표시"],
+"停利價 {p}・{pips} 點・選好手數後算出金額":["Target {p} · {pips} pips · amount shown after you pick a size", "利確 {p}・{pips} pips・ロット数を選ぶと金額を表示", "익절 {p}・{pips}핍・랏을 고르면 금액 표시"],
+"選好手數後會算出價格":["The price appears after you pick a size", "ロット数を選ぶと価格を計算します", "랏을 고르면 가격이 계산됩니다"],
+"先決定最多願意虧多少，再用停損距離算手數。":["Decide the most you will lose first, then size the trade from the stop distance.", "先に最大許容損失を決め、損切り幅からロット数を出します。", "최대 허용 손실을 먼저 정하고 손절 거리로 랏 수를 계산합니다."],
+"手數 = 最多虧的金額 ÷（停損點數 × 1 手每點價值）":["Lots = max loss ÷ (stop pips × pip value per 1 lot)", "ロット数 = 最大損失 ÷（損切り pips × 1 ロットの 1 pip 価値）", "랏 = 최대 손실 ÷ (손절 핍 × 1랏 핍 가치)"],
+"例：{pair} 停損 {n} 點，0.01 手每點 {pv}；最多虧 {amt} → {lots} 手":["Example: {pair}, stop {n} pips, {pv} per pip at 0.01 lot; max loss {amt} → {lots} lots", "例：{pair} 損切り {n} pips、0.01 ロットで 1 pip＝{pv}；最大損失 {amt} → {lots} ロット", "예: {pair} 손절 {n}핍, 0.01랏 1핍 {pv}; 최대 손실 {amt} → {lots}랏"],
+"三種填法是同一件事，只是講法不同：":["The three inputs describe the same thing in different units:", "3 つの入力方法は同じことを別の単位で表しています：", "세 가지 입력은 같은 것을 다른 단위로 나타냅니다:"],
+"價格：{w}放在哪個價位（真實平台填這個）":["Price: the level where the {w} sits (what real platforms ask for)", "価格：{w}を置く価格（実際のプラットフォームで入力するもの）", "가격: {w}을 두는 가격 (실제 플랫폼에서 입력하는 값)"],
+"點數：離成交價多遠。點數 = |成交價 − {w}價| ÷ {pip}":["Pips: distance from the fill price. Pips = |fill − {w} price| ÷ {pip}", "pips：約定価格からの距離。pips = |約定価格 − {w}価格| ÷ {pip}", "핍: 체결가에서의 거리. 핍 = |체결가 − {w} 가격| ÷ {pip}"],
+"金額：碰到{w}時的損益。金額 = 點數 × 每點價值（{pair} 0.01 手每點 {pv}）":["Amount: the P/L when the {w} is hit. Amount = pips × pip value ({pair}: {pv} per pip at 0.01 lot)", "金額：{w}に届いたときの損益。金額 = pips × 1 pip の価値（{pair} 0.01 ロットで {pv}）", "금액: {w}에 닿았을 때 손익. 금액 = 핍 × 핍 가치 ({pair} 0.01랏 1핍 {pv})"],
+"例：成交價 {e}，{w}價 {p} → {n} 點 → 0.01 手約 {amt}":["Example: fill {e}, {w} {p} → {n} pips → about {amt} at 0.01 lot", "例：約定 {e}、{w} {p} → {n} pips → 0.01 ロットで約 {amt}", "예: 체결 {e}, {w} {p} → {n}핍 → 0.01랏 약 {amt}"],
 '你用 {lots} 手{side} {pair}，最多虧 {loss}，還沒設停利。':['You {side} {pair} with {lots} lot. Max loss {loss}, no take-profit set yet.','{pair} を {lots} ロット{side}。最大損失 {loss}、利確は未設定です。','{pair} {lots}랏 {side}. 최대 손실 {loss}, 익절은 아직 미설정.'],
 '你用 {lots} 手{side} {pair}，最多虧 {loss}，目標賺 {gain}。':['You {side} {pair} with {lots} lot. Max loss {loss}, target gain {gain}.','{pair} を {lots} ロット{side}。最大損失 {loss}、目標利益 {gain}。','{pair}를 {lots}랏 {side}합니다. 최대 손실 {loss}, 목표 이익 {gain}.'],
 '你用 {lots} 手{side} {pair}，沒有設停損，虧損沒有上限。':['You {side} {pair} with {lots} lot and no stop-loss, so the loss has no limit.','{pair} を {lots} ロット{side}。損切りがないため損失に上限がありません。','{pair}를 {lots}랏 {side}합니다. 손절이 없어 손실 한도가 없습니다.'],
@@ -564,7 +597,7 @@ function newRun(kind,arg){
   const sc=kind==='lesson'?arg:null,pair=sc?sc.pair:arg;
   const bars=sc?sc.candles.map(a=>({t:a[0],o:a[1],h:a[2],l:a[3],c:a[4]})):genBars(pair,400,(Date.now()/1000)|0);
   R={kind,sc,pair,bars,idx:sc?sc.startIndex:120,bal:sc?sc.balance:10000,start:sc?sc.balance:10000,pos:[],hist:[],nextId:1,playing:false,speed:1,
-     tk:{side:null,lots:sc?null:0.01,custom:false,sl:{mode:'amount',v:''},tp:{mode:'amount',v:''},noSLok:false},
+     tk:{side:null,lots:sc?null:0.01,custom:false,sl:{mode:'price',v:''},tp:{mode:'price',v:''},noSLok:false,risk:''},
      step:0,stepBase:0,guide:!!sc,maxFloatLoss:0,spreadPaid:0,slSetBefore:null,hitSL:false,ended:false,timer:null};
   if(sc){R.tk.lots=null}
 }
@@ -581,15 +614,30 @@ function entryPx(){if(!R.tk.side)return null;return R.tk.side==='buy'?ask():bid(
 function legCalc(kind){
   const L0=R.tk[kind],v=parseFloat(String(L0.v).replace(/,/g,'')),lots=R.tk.lots,side=R.tk.side,e=entryPx(),c=PAIRS[R.pair];
   if(!(v>0))return{set:false};
-  if(!side||!lots||e==null)return{set:true,pending:true};
-  const pv=pipVal(R.pair,lots,e),dirLoss=side==='buy'?-1:1,dir=kind==='sl'?dirLoss:-dirLoss;
+  if(!side||e==null)return{set:true,pending:true};
+  const dirLoss=side==='buy'?-1:1,dir=kind==='sl'?dirLoss:-dirLoss;
+  if(!lots){if(L0.mode==='amount')return{set:true,pending:true,needLots:true};
+    const price=L0.mode==='pips'?e+dir*v*c.pip:v,pips=L0.mode==='pips'?v:(price-e)/c.pip*dir;
+    return{set:true,pending:true,needLots:true,price:+price.toFixed(c.d),pips,bad:pips>0?null:badMsg(kind,side)}}
+  const pv=pipVal(R.pair,lots,e);
   let pips,price;
   if(L0.mode==='amount'){pips=v/pv;price=e+dir*pips*c.pip}
   else if(L0.mode==='pips'){pips=v;price=e+dir*pips*c.pip}
   else{price=v;pips=(price-e)/c.pip*dir}
   const amt=pips*pv;
-  let bad=null;if(!(pips>0)){bad=kind==='sl'?(side==='buy'?'買入的停損要低於成交價':'賣出的停損要高於成交價'):(side==='buy'?'買入的停利要高於成交價':'賣出的停利要低於成交價')}
-  return{set:true,price:+price.toFixed(c.d),pips,amt,bad};
+  return{set:true,price:+price.toFixed(c.d),pips,amt,bad:pips>0?null:badMsg(kind,side)};
+}
+function badMsg(kind,side){return kind==='sl'?(side==='buy'?'買入的停損要低於成交價':'賣出的停損要高於成交價'):(side==='buy'?'買入的停利要高於成交價':'賣出的停利要低於成交價')}
+// 依風險算手數：手數 = 最多願意虧的金額 ÷（停損點數 × 1 手每點價值），無條件捨去到 0.01
+function riskCalc(){
+  const tk=R.tk,v=parseFloat(String(tk.risk).replace(/,/g,'')),e=entryPx();
+  if(!(v>0))return{msg:''};
+  if(!tk.side||e==null)return{msg:'先選「買入」或「賣出」'};
+  if(tk.sl.mode==='amount')return{msg:'停損用「價格」或「點數」填寫時，才能依風險算手數'};
+  const sl=legCalc('sl');if(!sl.set||sl.price==null)return{msg:'先填停損價'};if(sl.bad)return{msg:sl.bad};
+  const pv1=pipVal(R.pair,1,e),lots=Math.floor(v/(sl.pips*pv1)*100+1e-9)/100;
+  if(lots<0.01)return{msg:'停損太遠或金額太小：最小 0.01 手就會超過這個金額',pips:sl.pips};
+  const L2=Math.min(lots,10);return{lots:L2,pips:sl.pips,pv:pipVal(R.pair,0.01,e),loss:sl.pips*pipVal(R.pair,L2,e)};
 }
 function updTicket(){
   if(!R)return;const tk=R.tk,c=PAIRS[R.pair],e=entryPx();
@@ -602,12 +650,13 @@ function updTicket(){
   $('#lotNote').textContent=t('1 手＝{n}；0.01 手＝{m}',{n:c.contract.toLocaleString('en-US')+' '+unitName(c.unit),m:(c.contract/100).toLocaleString('en-US')+' '+unitName(c.unit)});
   for(const k of ['sl','tp']){$('#'+k+'Seg').innerHTML=['amount','pips','price'].map(m=>`<button type="button" data-m="${m}" aria-pressed="${tk[k].mode===m}">${esc(t({amount:'金額',pips:'點數',price:'價格'}[m]))}</button>`).join('');
     $('#'+k+'Pre').textContent=tk[k].mode==='amount'?'US$':tk[k].mode==='pips'?t('點數'):PAIRS[R.pair].unitEn==='oz'?'US$':'';}
+  $('#riskIn').placeholder=t('最多願意虧多少');
   updTicket.soft();
 }
 updTicket.soft=function(){
   const tk=R.tk,c=PAIRS[R.pair],e=entryPx(),lots=tk.lots;
   const sl=legCalc('sl'),tp=legCalc('tp');
-  const conv=(id,x,k)=>{const el=$(id);el.classList.toggle('bad',!!x.bad);if(!x.set){el.textContent='';return}if(x.pending){el.textContent=t('選好方向後會算出價格');return}
+  const conv=(id,x,k)=>{const el=$(id);el.classList.toggle('bad',!!x.bad);if(!x.set){el.textContent='';return}if(x.pending){el.textContent=x.bad?t(x.bad):x.needLots&&x.price!=null?t(k==='sl'?'停損價 {p}・{pips} 點・選好手數後算出金額':'停利價 {p}・{pips} 點・選好手數後算出金額',{p:fp(R.pair,x.price),pips:f1(x.pips)}):x.needLots?t('選好手數後會算出價格'):t('選好方向後會算出價格');el.classList.toggle('bad',!!x.bad);return}
     el.textContent=x.bad?t(x.bad):t(k==='sl'?'停損價 {p}・{pips} 點・{amt}':'停利價 {p}・{pips} 點・{amt}',{p:fp(R.pair,x.price),pips:f1(x.pips),amt:fm(x.amt)})};
   conv('#slConv',sl,'sl');conv('#tpConv',tp,'tp');
   const okSL=sl.set&&!sl.pending&&!sl.bad,okTP=tp.set&&!tp.pending&&!tp.bad;
@@ -620,6 +669,10 @@ updTicket.soft=function(){
   const sideTx=tk.side?t(tk.side==='buy'?'買入':'賣出'):'';
   const s=$('#sentence');
   if(tk.side&&lots){s.hidden=false;s.textContent=okSL?(okTP?t('你用 {lots} 手{side} {pair}，最多虧 {loss}，目標賺 {gain}。',{lots,side:sideTx,pair:R.pair,loss:fm(sl.amt),gain:fm(tp.amt)}):t('你用 {lots} 手{side} {pair}，最多虧 {loss}，還沒設停利。',{lots,side:sideTx,pair:R.pair,loss:fm(sl.amt)})):t('你用 {lots} 手{side} {pair}，沒有設停損，虧損沒有上限。',{lots,side:sideTx,pair:R.pair})}else s.hidden=true;
+  $('#slipNote').hidden=!okSL;
+  const rc=riskCalc(),ra=$('#riskApply');
+  $('#riskConv').textContent=rc.lots?t('停損距離 {pips} 點，0.01 手每點 {pv} → 建議 {lots} 手（最多虧約 {loss}）',{pips:f1(rc.pips),pv:fm(rc.pv),lots:rc.lots,loss:fm(rc.loss)}):rc.msg?t(rc.msg):t('輸入最多願意虧多少，系統用停損距離算出手數');
+  ra.hidden=!rc.lots;if(rc.lots)ra.textContent=t('帶入 {lots} 手',{lots:rc.lots});
   const pv=lots&&e!=null?pipVal(R.pair,lots,e):null;
   const kv=(a,b)=>`<div class="kv"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
   $('#details').innerHTML=kv(t('成交價'),e==null?'—':fp(R.pair,e))+kv(t('點差成本'),pv==null?'—':fm(-c.spread/c.pip*pv))+kv(t('保證金（{lev} 倍）',{lev:lev(R.pair)}),lots&&e!=null?fm(marginUSD(R.pair,lots,e)):'—')
@@ -639,9 +692,20 @@ for(const k of ['sl','tp']){
     R.tk[k].mode=m;$('#'+k+'In').value=R.tk[k].v;updTicket();gEvent(k)});
   $('#'+k+'In').addEventListener('input',e=>{R.tk[k].v=e.target.value;R.tk.noSLok=false;updTicket.soft();gEvent(k)});
 }
+$('#riskIn').addEventListener('input',e=>{R.tk.risk=e.target.value;updTicket.soft();gEvent('risk')});
+$('#riskApply').onclick=()=>{const rc=riskCalc();if(!rc.lots)return;R.tk.lots=rc.lots;R.tk.custom=![0.01,0.05,0.1].includes(rc.lots);updTicket();gEvent('lots')};
 document.addEventListener('click',e=>{const h=e.target.closest('[data-help]');if(!h)return;const k=h.dataset.help,tp=$('#tip-'+k);if(!tp)return;
-  if(tp.hidden){const note={lots:'forex-basics',sl:'stop-loss-1r',tp:'stop-loss-1r'}[k];tp.innerHTML=esc(t('help.'+k))+`<br><a href="./learn.html#/note/${note}">${esc(t('相關筆記'))} →</a>`;tp.hidden=false}else tp.hidden=true});
+  if(tp.hidden){const note={lots:'forex-basics',sl:'stop-loss-1r',tp:'stop-loss-1r',risk:'stop-loss-1r'}[k];tp.innerHTML=helpHTML(k)+`<br><a href="./learn.html#/note/${note}">${esc(t('相關筆記'))} →</a>`;tp.hidden=false}else tp.hidden=true});
 
+// 「?」說明：停損停利用公式＋當下報價的實例，講清楚價格、點數、金額怎麼換算
+function helpHTML(k){
+  if(k==='lots')return esc(t('help.lots'));
+  const c=PAIRS[R.pair],e=entryPx()??ask(),side=R.tk.side||'buy',n=20,dirL=side==='buy'?-1:1,dir=k==='tp'?-dirL:dirL;
+  const px=e+dir*n*c.pip,pv=pipVal(R.pair,0.01,e),word=t(k==='tp'?'停利':'停損');
+  if(k==='risk')return esc(t('先決定最多願意虧多少，再用停損距離算手數。'))+'<br>'+esc(t('手數 = 最多虧的金額 ÷（停損點數 × 1 手每點價值）'))+'<br>'+esc(t('例：{pair} 停損 {n} 點，0.01 手每點 {pv}；最多虧 {amt} → {lots} 手',{pair:R.pair,n,pv:fm(pv),amt:fm(n*pv*5),lots:0.05}));
+  return esc(t('三種填法是同一件事，只是講法不同：'))+'<br>'+esc(t('價格：{w}放在哪個價位（真實平台填這個）',{w:word}))+'<br>'+esc(t('點數：離成交價多遠。點數 = |成交價 − {w}價| ÷ {pip}',{w:word,pip:String(c.pip)}))+'<br>'+esc(t('金額：碰到{w}時的損益。金額 = 點數 × 每點價值（{pair} 0.01 手每點 {pv}）',{w:word,pair:R.pair,pv:fm(pv)}))
+    +'<br>'+esc(t('例：成交價 {e}，{w}價 {p} → {n} 點 → 0.01 手約 {amt}',{e:fp(R.pair,e),w:word,p:fp(R.pair,px),n,amt:fm(n*pv)}));
+}
 /* ---- 開倉、平倉、推進 ---- */
 function submitOrder(){
   const tk=R.tk,err=$('#err');err.textContent='';
@@ -776,6 +840,7 @@ function gEvent(kind){
   else if(k==='side')ok=tk.side===arg;
   else if(k==='slAmount'){const s=legCalc('sl');ok=tk.sl.mode==='amount'&&Math.abs(parseFloat(tk.sl.v)-+arg)<0.01}
   else if(k==='slPrice'){ok=tk.sl.mode==='price'&&Math.abs(parseFloat(tk.sl.v)-+arg)<PAIRS[R.pair].pip/2}
+  else if(k==='risk')ok=Math.abs(parseFloat(tk.risk)-+arg)<0.01;
   else if(k==='open')ok=kind==='open';
   else if(k==='advance')ok=R.idx-R.stepBase>=+arg;
   else if(k==='close')ok=kind==='close'&&!R.pos.length;
@@ -809,7 +874,7 @@ function safeBack(){const b=new URLSearchParams(location.hash.slice(1)).get('bac
 /* ================= 路由 ================= */
 function showHome(){stopAll();$('#home').hidden=false;$('#sim').hidden=true;$('#guide').hidden=true;document.title='HAIYI FX｜'+t('新手練習');renderHome();scrollTo(0,0)}
 function stopAll(){if(R){stopPlay()}const d=$('#endDlg');if(d.open)d.close()}
-function openSim(){$('#home').hidden=true;$('#sim').hidden=false;scrollTo(0,0);['#slIn','#tpIn'].forEach(i=>$(i).value='');['#tip-lots','#tip-sl','#tip-tp'].forEach(i=>$(i).hidden=true);$('#err').textContent='';
+function openSim(){$('#home').hidden=true;$('#sim').hidden=false;scrollTo(0,0);['#slIn','#tpIn','#riskIn'].forEach(i=>$(i).value='');['#tip-lots','#tip-sl','#tip-tp','#tip-risk'].forEach(i=>$(i).hidden=true);$('#err').textContent='';
   $('#btnSpeed').textContent='1x';$('#btnSpeed').setAttribute('aria-pressed','false');playBtn();updTicket();render();requestAnimationFrame(draw)}
 function startLesson(sc){stopAll();newRun('lesson',sc);$('#modeTag').textContent=t('教學模式｜虛擬資金');$('#simTitle').textContent=t('第 {n} 題',{n:sc.step})+'・'+tx(sc.title);document.title=tx(sc.title)+'｜HAIYI FX';openSim();gShow()}
 function startFree(p){stopAll();newRun('free',PAIRS[p]?p:'EUR/USD');$('#modeTag').textContent=t('自由練習｜虛擬資金');$('#simTitle').textContent=t('自由練習')+'・'+R.pair;document.title=t('自由練習')+'｜HAIYI FX';$('#guide').hidden=true;openSim()}
