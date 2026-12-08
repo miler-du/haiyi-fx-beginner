@@ -1,0 +1,78 @@
+# HAIYI FX 專案總覽（給每個 Claude 對話先讀）
+
+> 這份檔案是跨對話的共同記憶。每次做完一個階段就更新「目前進度」與「Branch 一覽」。
+> 每週一會有排程把這份內容同步到 Google 雲端（資料夾「HAIYI 產品企劃」）。
+> 最後更新：2026-12-08
+
+## 產品
+- HAIYI 駭異科技的外匯／黃金**模擬交易教育** App。只用虛擬資金，不提供真實交易、代客操作或投資建議。
+- 學員路徑（B2C）：IG／影片 → HAIYI 學院 → 免費新手版 → 嘖嘖早鳥／候補名單。
+- 招商頁只私下給投資人與平台窗口（B2B）。**學員頁面不可連到招商頁。**
+- 上線規劃：2027 除夕是 2/5，嘖嘖上線日評估改到年後開工；金流審核天數待嘖嘖窗口確認。
+
+## 網址
+| 用途 | 網址 | Repo |
+|---|---|---|
+| 主 App（完整版，有邀請碼門檻） | https://miler-du.github.io/FX/ | miler-du/FX（index.html） |
+| 免費新手版 | https://miler-du.github.io/haiyi-fx-beginner/index.html | miler-du/haiyi-fx-beginner |
+| HAIYI 學院 | https://miler-du.github.io/haiyi-fx-beginner/learn.html | miler-du/haiyi-fx-beginner（learn.html、notes.json） |
+| 招商頁（只私下傳） | https://miler-du.github.io/haiyi-preview-7k3q/ | miler-du/haiyi-preview-7k3q |
+| Supabase 專案 haiyi-fx（東京） | https://supabase.com/dashboard/project/ageqvibgssqrrjstagik | — |
+| Instagram | https://www.instagram.com/ethen_vale/ | — |
+
+## 共同規則（每次動手都要遵守）
+- 動手前先 git pull 最新版，以最新版為基礎修改，不可用舊檔覆蓋。
+- 動手前先列出要改的檔案與做法，等使用者確認再開始。
+- 每個階段開新 branch，commit 訊息用繁中寫清楚；不可直接推 main，等使用者確認再合併。
+- 風格：深海軍藍底＋青色 #00C7E6／紫色 #A23BFF，Circuit Line 線條圖示，品牌色寫成 CSS 變數。
+- K 線顏色 #26a69a／#ef5350 不可更動。
+- 四種語言：繁中、English、日本語、한국어，新文字一律放進 i18n 字典。
+- 按鈕點擊區至少 44×44pt；輸入框字級至少 16px。
+- 不可放券商開戶、推薦碼、返佣、出入金連結。主 App 的「券商清單＋前往下單」暫停，等律師確認。
+- 「支持 HAIYI」全站只在頁尾出現一次，連嘖嘖早鳥或候補名單（都還沒上線前先不放連結）。
+- 「開始練習」只有能載入同一個情境時才顯示。
+- 法規寫作：過去式或條件假設句；重點放在風險計算；不寫穩賺、高勝率、翻倍、財富自由、保證獲利；學院不公開勝率、平均 R、累計獲利。
+- 測試用備份資料，不可破壞用戶的餘額、持倉、畫線；截圖三種畫面：手機直向 390、手機橫向、電腦版 1440。
+- Twelve Data 用伺服器金鑰提供行情需要商用授權，公開上線前要提醒使用者確認。
+
+## 工作順序（提示詞 v2）
+| # | 內容 | Repo | 狀態 |
+|---|---|---|---|
+| 0 | P0 交易引擎與資安修正 | FX | 合併版在 `claude/p0-merged`，待使用者確認合併 |
+| 1 | 學院列表＋內文頁改版 | haiyi-fx-beginner | `claude/academy-v2` 待確認；v2 新增項目（新手 3 步驟、預計耗時篩選、候補名單卡等）未做 |
+| 2 | 新手教學模式（真的能練） | haiyi-fx-beginner | 進行中：要做在新手版；主 App 已有一版 `?lesson=`（`claude/brave-bardeen-ibcbee`）可搬過來 |
+| 3 | 下單介面改版（新手看得懂、台灣槓桿） | haiyi-fx-beginner | 進行中，與 2 一起做 |
+| 4 | 新手課程 8 堂（預留影片） | haiyi-fx-beginner | 未開始 |
+| 5A | Supabase 候補名單 | FX＋beginner | 未開始（專案已建好，沒有資料表） |
+| 5B | Supabase 完整後端 | FX＋beginner | 未開始，前置條件是 P0 合併 |
+
+## Branch 一覽
+### miler-du/FX
+| Branch | 內容 | 狀態 |
+|---|---|---|
+| main | 線上版（邀請碼門檻 1.0 預覽） | 線上 |
+| claude/p0-merged | P0 合併版（以 p0-trading-security 為主，補上 p0-fixes） | **待確認合併** |
+| p0-trading-security | 另一個對話做的 P0 | 已併入 p0-merged，可刪 |
+| claude/p0-fixes | 這個對話做的 P0 | 已併入 p0-merged，可刪 |
+| claude/brave-bardeen-ibcbee | 主 App 教學模式 `?lesson=`（3 題） | 待決定：搬到新手版後可能不合併 |
+| claude/fervent-fermat-imjz6d | 種子測試期間關閉戰區（聊天室＋公告欄） | 待確認 |
+| haiyi-circuit-icons、landscape-chart-focus | 較早的圖示與橫向圖表 | 舊 |
+
+### miler-du/haiyi-fx-beginner
+| Branch | 內容 | 狀態 |
+|---|---|---|
+| main | 線上版 | 線上 |
+| claude/academy-v2 | 學院改版（篩選面板、單欄卡片、#/note/:id、移除招商頁與支持按鈕） | **待確認合併（建議用這版）** |
+| claude/academy-redesign | 另一個對話做的學院改版 | 與 academy-v2 擇一 |
+
+## 程式重點（主 App index.html）
+- 單一 HTML 檔、原生 JS。狀態 `S` 存在 localStorage `fxp1`（教學模式用 `lesson_fxp1`）。
+- i18n：`I18N` 字典以繁中為 key、值為 [en, ja, ko]；其餘文字機器翻譯。新增字串用 `Object.assign(I18N,{...})`。
+- 交易引擎：openPos／closePos／checkBar／setPx／stopOut（維持率 50%）；買用 ask、賣用 bid；報價超過 90 秒 `quoteFresh()` 為 false 就不可成交。
+- 安全：`esc()`、`safeUrl()`、`safeImg()`、`validateState()`；付費只看 `ENT.paid`（之後由 Supabase entitlement 寫入）。
+- 邀請碼門檻存在 localStorage `fxp_invite`（存的是邀請碼的 SHA-256）。
+
+## 待外部確認（不屬於 Claude Code）
+- 律師：學院寫作規範、券商連結、隱私權政策、付費完整版定位。
+- 嘖嘖窗口：金流審核天數、年後上線日期。
+- Twelve Data：商用與顯示授權報價。
