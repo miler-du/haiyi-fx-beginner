@@ -4,7 +4,14 @@ const {chromium}=require('playwright');const BASE=process.argv[2]||'http://127.0
 const sizes=[['phone',{width:390,height:844},2],['landscape',{width:844,height:390},2],['desktop',{width:1440,height:900},1]];
 async function drive(p,n){const steps=await p.evaluate(()=>R.sc.steps.map(s=>s.waitFor));
   for(const w of steps){const [a,arg]=w.split(':');await p.waitForTimeout(400);
+    const stepNow=await p.evaluate(()=>R.step);
+    const tapCandle=async last=>{const pt=await p.evaluate(l=>{const g=geom(),r=cv.getBoundingClientRect();const i=l?g.vis.length-1:Math.floor(g.vis.length/2);return{x:r.left+i*g.cw+g.cw/2,y:r.top+g.Y(g.vis[i].c)}},last);await p.mouse.click(pt.x,pt.y)};
     if(a==='next')await p.click('#gNext');
+    else if(a==='inspect'){await p.locator('#cv').scrollIntoViewIfNeeded();await tapCandle(false)}
+    else if(a==='inspectNew'){await p.click('#btnNext');await p.locator('#cv').scrollIntoViewIfNeeded();await tapCandle(true)}
+    else if(a==='quiz'){const ans=await p.evaluate(()=>R.sc.steps[R.step].quiz.answer);const wrong=ans===0?1:0;await p.click(`#gQuiz [data-q="${wrong}"]`);await p.waitForTimeout(150);await p.click(`#gQuiz [data-q="${ans}"]`);await p.waitForTimeout(1800)}
+    else if(a==='cross'||a==='touch'){await p.click('#btnPlay');await p.waitForFunction(s=>R.step>s,stepNow,{timeout:60000})}
+    else if(a==='backtest'){await p.click('#gAct');await p.waitForFunction(s=>R.step>s,stepNow,{timeout:60000})}
     else if(a==='lots'){if(await p.isVisible('#riskApply'))await p.click('#riskApply');else await p.click(`[data-lot="${arg}"]`)}
     else if(a==='risk')await p.fill('#riskIn',arg);
     else if(a==='side')await p.click(arg==='buy'?'#sideBuy':'#sideSell');

@@ -163,6 +163,13 @@ details.more summary{min-height:44px;display:flex;align-items:center;color:var(-
 .gCard p{margin:6px 0 10px;line-height:1.55}
 .gCard .gHint{color:var(--warn);font-size:.9rem;margin:-4px 0 10px}
 .gBtns{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.gQuiz{display:grid;gap:8px;margin:0 0 10px}
+.gQuiz button{min-height:44px;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:#0c1633;color:var(--tx);font-size:.95rem;line-height:1.4}
+.gQuiz button.no{border-color:#ef5350;color:#ffb3b0}
+.ohlc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 0;font-size:.85rem}
+.ohlc div{background:#0c1633;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.ohlc small{display:block;color:var(--mut);font-size:.75rem}
+.ohlc .cap{grid-column:1/-1;background:none;border:0;padding:0;color:var(--mut)}
 .gBtns .skip{background:none;border:0;color:var(--mut);min-height:44px;padding:0 6px;text-decoration:underline}
 .gBtns .btn{min-height:44px}
 .gCard.mini p{margin:4px 0 6px;font-size:.92rem}
@@ -258,6 +265,11 @@ dialog h2{margin:0 0 4px}
     <p class="sub" data-t>依序完成，每題約 3 分鐘。全部使用虛擬資金，不影響任何真實帳戶。</p>
     <div class="steps" id="stepCards"></div>
   </section>
+  <section class="wrap sec">
+    <h2 data-t>看圖與回測</h2>
+    <p class="sub" data-t>學院筆記裡的 K 線、均線、布林通道和回測，都能在這裡實際操作一次。</p>
+    <div class="steps" id="moreCards"></div>
+  </section>
 
   <section class="wrap sec">
     <h2 data-t>自由練習</h2>
@@ -296,7 +308,8 @@ dialog h2{margin:0 0 4px}
           <span class="spreadTag" id="qSpread"></span>
           <div class="qBox"><div class="s"><small data-t>賣出價</small><b id="qBid"></b></div><div class="b"><small data-t>買入價</small><b id="qAsk"></b></div></div>
         </div>
-        <div class="chartBox"><canvas id="cv" aria-label="K 線圖"></canvas></div>
+        <div class="chartBox" id="chartBox"><canvas id="cv" aria-label="K 線圖"></canvas></div>
+        <div class="ohlc" id="ohlc" hidden></div>
         <div class="replay" id="replay">
           <button class="btn" id="btnNext" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l8 7-8 7M17 5v14"/></svg><span data-t>下一根</span></button>
           <button class="btn" id="btnPlay" type="button"></button>
@@ -363,7 +376,7 @@ dialog h2{margin:0 0 4px}
   </div>
 </div>
 
-<div id="guide" hidden><div class="gRing" id="gRing"></div><div class="gCard" id="gCard" role="dialog" aria-live="polite"><div class="gStep" id="gStep"></div><p id="gText"></p><p class="gHint" id="gHint" hidden></p><div class="gBtns"><button class="skip" id="gSkip" type="button" data-t>略過引導</button><button class="btn pri" id="gNext" type="button" data-t>下一步</button></div></div></div>
+<div id="guide" hidden><div class="gRing" id="gRing"></div><div class="gCard" id="gCard" role="dialog" aria-live="polite"><div class="gStep" id="gStep"></div><p id="gText"></p><div class="gQuiz" id="gQuiz" hidden></div><p class="gHint" id="gHint" hidden></p><div class="gBtns"><button class="skip" id="gSkip" type="button" data-t>略過引導</button><button class="btn pri" id="gAct" type="button" hidden></button><button class="btn pri" id="gNext" type="button" data-t>下一步</button></div></div></div>
 
 <dialog id="endDlg"><h2 id="endTitle"></h2><div class="res" id="endRes"></div><p class="recap" id="endRecap"></p><div class="dBtns"><button class="btn" id="endRetry" type="button" data-t>重練</button><a class="btn" id="endNote" data-t>回到筆記</a><a class="btn pri" id="endNext"></a></div></dialog>
 <dialog id="missDlg"><h2 data-t>這題練習還在製作中</h2><p data-t>你點的練習目前還沒有內容。可以先回學院閱讀筆記，或從新手 3 步驟開始。</p><div class="dBtns" style="grid-template-columns:1fr 1fr"><a class="btn" href="./learn.html" data-t>回學院</a><a class="btn pri" href="#" data-t>回新手練習</a></div></dialog>
@@ -451,6 +464,25 @@ const I18N={
 '送出：{side} {lots} 手':['Submit: {side} {lots} lot','送信：{side} {lots} ロット','주문: {side} {lots}랏'],
 '未設停損：虧損沒有上限':['No stop: loss has no limit','損切りなし：損失に上限なし','손절 없음: 손실 한도 없음'],
 '未設':['Not set','未設定','미설정'],
+'這題的重點':['Focus of this lesson','この問題のポイント','이번 문제의 핵심'],
+'看懂圖表，沒有下單':['Reading the chart, no orders','チャートを読む（注文なし）','차트 읽기(주문 없음)'],
+"看圖與回測":["Charts and backtesting", "チャートとバックテスト", "차트와 백테스트"],
+"學院筆記裡的 K 線、均線、布林通道和回測，都能在這裡實際操作一次。":["Candles, moving averages, Bollinger Bands and backtesting from the academy notes, each one hands-on.", "学院ノートのローソク足・移動平均・ボリンジャーバンド・バックテストを、ここで実際に操作できます。", "학원 노트의 캔들·이동평균·볼린저 밴드·백테스트를 여기서 직접 해 볼 수 있습니다."],
+"學會：開盤、最高、最低、收盤怎麼看":["Learn: reading open, high, low and close", "学ぶ：始値・高値・安値・終値の読み方", "배움: 시가·고가·저가·종가 읽기"],
+"學會：均線交叉為什麼總是比較晚":["Learn: why moving-average crosses come late", "学ぶ：移動平均のクロスが遅れる理由", "배움: 이동평균 교차가 늦는 이유"],
+"學會：通道寬度代表波動大小":["Learn: band width shows volatility", "学ぶ：バンド幅は値動きの大きさ", "배움: 밴드 폭은 변동성의 크기"],
+"學會：回測結果只代表那一段行情":["Learn: a backtest only describes that stretch", "学ぶ：バックテストはその区間だけの結果", "배움: 백테스트는 그 구간만의 결과"],
+"青線 {a} 均線・紫線 {b} 均線":["Cyan {a}-bar MA · Purple {b}-bar MA", "水色 {a} 本平均・紫 {b} 本平均", "청록 {a}개 평균・보라 {b}개 평균"],
+"布林通道 {n}, {k}":["Bollinger Bands {n}, {k}", "ボリンジャーバンド {n}, {k}", "볼린저 밴드 {n}, {k}"],
+"開盤":["Open", "始値", "시가"],
+"最高":["High", "高値", "고가"],
+"最低":["Low", "安値", "저가"],
+"收盤":["Close", "終値", "종가"],
+"陽線（綠）：收盤比開盤高":["Up candle (green): closed above the open", "陽線（緑）：終値が始値より高い", "양봉(초록): 종가가 시가보다 높음"],
+"陰線（紅）：收盤比開盤低":["Down candle (red): closed below the open", "陰線（赤）：終値が始値より低い", "음봉(빨강): 종가가 시가보다 낮음"],
+"跑回測":["Run backtest", "バックテスト実行", "백테스트 실행"],
+"再想想：":["Think again: ", "もう一度考えて：", "다시 생각해 보세요: "],
+"依規則平倉":["Closed by rule", "ルールで決済", "규칙대로 청산"],
 "真實平台（例如 MT5）停損停利填的是「價格」；金額和點數是幫你換算用的。":["On real platforms (such as MT5) you enter stop-loss and take-profit as a price. Amount and pips are here to help you convert.", "実際の取引プラットフォーム（MT5 など）では損切り・利確は「価格」で入力します。金額と pips は換算のための補助です。", "실제 플랫폼(MT5 등)에서는 손절·익절을 「가격」으로 입력합니다. 금액과 핍은 환산을 돕기 위한 것입니다."],
 "依風險算手數":["Size by risk", "リスクからロット数を計算", "위험 기준 랏 계산"],
 "最多願意虧多少":["Max you are willing to lose", "最大許容損失", "최대 허용 손실"],
@@ -570,14 +602,16 @@ let SC=[];
 const OLD_LABS=['forex','candle','bb','ma','backtest','draw','history','quotes'];
 
 /* ================= 首頁 ================= */
-const STEP_LEARN=['學會：點差是成本、保證金是押金','學會：先決定最多虧多少，再算停損價','學會：看虧損有沒有在計畫內'];
+const STEP_LEARN=['學會：點差是成本、保證金是押金','學會：先決定最多虧多少，再算停損價','學會：看虧損有沒有在計畫內','學會：開盤、最高、最低、收盤怎麼看','學會：均線交叉為什麼總是比較晚','學會：通道寬度代表波動大小','學會：回測結果只代表那一段行情'];
 let freePair='EUR/USD';
 function renderHome(){
   const done=loadDone();
-  $('#stepCards').innerHTML=SC.map((s,i)=>{const ok=!!done[s.id];return`<article class="stepCard${ok?' done':''}"><div class="no">${ok?svg(IC.check):s.step}</div>${ok?`<span class="doneTag">${esc(t('已完成'))}</span>`:''}
-    <h3>${esc(tx(s.title))}</h3><p>${esc(t(STEP_LEARN[i]||''))}</p><div class="meta"><span>${esc(s.pair)}</span><span>${esc(t('約 3 分鐘'))}</span></div>
-    <a class="btn${ok?'':' pri'}" href="#lab=${encodeURIComponent(s.id)}">${esc(t(ok?'再練一次':'開始'))}</a></article>`}).join('');
-  const next=SC.find(s=>!done[s.id]);const c=$('#ctaStart');
+  const card=(s,i)=>{const ok=!!done[s.id];return`<article class="stepCard${ok?' done':''}"><div class="no">${ok?svg(IC.check):s.step}</div>${ok?`<span class="doneTag">${esc(t('已完成'))}</span>`:''}
+    <h3>${esc(tx(s.title))}</h3><p>${esc(t(STEP_LEARN[s.step-1]||''))}</p><div class="meta"><span>${esc(s.pair)}</span><span>${esc(t('約 3 分鐘'))}</span></div>
+    <a class="btn${ok?'':' pri'}" href="#lab=${encodeURIComponent(s.id)}">${esc(t(ok?'再練一次':'開始'))}</a></article>`};
+  $('#stepCards').innerHTML=SC.filter(s=>s.step<=3).map(card).join('');
+  $('#moreCards').innerHTML=SC.filter(s=>s.step>3).map(card).join('');
+  const next=SC.filter(s=>s.step<=3).find(s=>!done[s.id]);const c=$('#ctaStart');
   if(!next){c.textContent=t('再練一次第 1 題');c.href='#lab='+(SC[0]?SC[0].id:'')}else if(next===SC[0]){c.textContent=t('從第 1 題開始');c.href='#lab='+next.id}else{c.textContent=t('繼續第 {n} 題',{n:next.step});c.href='#lab='+next.id}
   $('#freePairs').innerHTML=Object.keys(PAIRS).map(p=>`<button class="chip" type="button" data-p="${p}" aria-pressed="${p===freePair}">${p}</button>`).join('');
   $('#freeGo').href='#free='+encodeURIComponent(freePair);
@@ -600,7 +634,16 @@ function newRun(kind,arg){
      tk:{side:null,lots:sc?null:0.01,custom:false,sl:{mode:'price',v:''},tp:{mode:'price',v:''},noSLok:false,risk:''},
      step:0,stepBase:0,guide:!!sc,maxFloatLoss:0,spreadPaid:0,slSetBefore:null,hitSL:false,ended:false,timer:null};
   if(sc){R.tk.lots=null}
+  R.ind=calcInd(R.bars,sc&&sc.ind);R.pick=null;R.bt=null;
 }
+// 指標：SMA、布林通道（只用收盤價）
+function calcInd(bars,cfg){if(!cfg)return null;const cl=bars.map(b=>b.c),o={};
+  const sma=n=>cl.map((_,i)=>i<n-1?null:cl.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n);
+  if(cfg.sma){o.fast=sma(cfg.sma[0]);o.slow=sma(cfg.sma[1]);o.sma=cfg.sma}
+  if(cfg.bb){const [n,k]=cfg.bb,m=sma(n);o.mid=m;o.up=[];o.lo=[];cl.forEach((_,i)=>{if(m[i]==null){o.up.push(null);o.lo.push(null);return}const sl=cl.slice(i-n+1,i+1),sd=Math.sqrt(sl.reduce((a,b)=>a+(b-m[i])**2,0)/n);o.up.push(m[i]+k*sd);o.lo.push(m[i]-k*sd)});o.bb=cfg.bb}
+  return o}
+function crossDown(i){const d=R.ind;return d&&d.fast&&i>0&&d.fast[i-1]!=null&&d.slow[i-1]!=null&&d.fast[i-1]>=d.slow[i-1]&&d.fast[i]<d.slow[i]}
+function crossUp(i){const d=R.ind;return d&&d.fast&&i>0&&d.fast[i-1]!=null&&d.slow[i-1]!=null&&d.fast[i-1]<=d.slow[i-1]&&d.fast[i]>d.slow[i]}
 const mid=()=>R.bars[R.idx-1].c;
 const hs=()=>PAIRS[R.pair].spread/2;
 const bid=()=>mid()-hs(),ask=()=>mid()+hs();
@@ -731,7 +774,7 @@ function submitOrder(){
 $('#submit').onclick=submitOrder;
 function closePos(p,price,why){const i=R.pos.indexOf(p);if(i<0)return;const v=pnlOf(p,price);R.pos.splice(i,1);R.bal=Math.round((R.bal+v)*100)/100;
   R.hist.unshift({id:p.id,side:p.side,lots:p.lots,open:p.open,close:price,pnl:v,why});if(why==='sl')R.hitSL=true;
-  toast(t({sl:'停損觸發',tp:'停利觸發',so:'維持率低於 50%，強制平倉',manual:'已平倉'}[why])+'　'+fm(v),3200);}
+  toast(t({sl:'停損觸發',tp:'停利觸發',so:'維持率低於 50%，強制平倉',manual:'已平倉',rule:'依規則平倉'}[why])+'　'+fm(v),3200);}
 function trackWorst(b){const c=PAIRS[R.pair];let fl=0;for(const p of R.pos){const w=p.side==='buy'?b.l-hs():b.h+hs();fl+=pnlOf(p,w)}if(fl<R.maxFloatLoss)R.maxFloatLoss=fl}
 function advance(){
   if(R.idx>=R.bars.length){stopPlay();toast(t('行情已播放完。'));if(R.sc&&!R.ended)finish();return false}
@@ -789,6 +832,12 @@ function draw(){
   // K 線
   vis.forEach((b,i)=>{const cx=i*cw+cw/2,up=b.c>=b.o,col=up?'#26a69a':'#ef5350';x.strokeStyle=col;x.fillStyle=col;x.beginPath();x.moveTo(cx+.5,Y(b.h));x.lineTo(cx+.5,Y(b.l));x.stroke();
     const yo=Y(b.o),yc=Y(b.c),bw=Math.max(2,cw*.62);x.fillRect(cx-bw/2,Math.min(yo,yc),bw,Math.max(1,Math.abs(yc-yo)))});
+  if(R.ind){const d=R.ind,line=(arr,col,dash,w)=>{x.strokeStyle=col;x.lineWidth=w||1.6;x.setLineDash(dash||[]);x.beginPath();let st=false;vis.forEach((_,i)=>{const v=arr[g.from+i];if(v==null)return;const px=i*cw+cw/2,py=Y(v);if(!st){x.moveTo(px,py);st=true}else x.lineTo(px,py)});x.stroke();x.setLineDash([]);x.lineWidth=1};
+    if(d.up){x.fillStyle='rgba(0,199,230,.06)';x.beginPath();let st=false;const pts=[];vis.forEach((_,i)=>{const u=d.up[g.from+i];if(u!=null)pts.push([i*cw+cw/2,Y(u),Y(d.lo[g.from+i])])});pts.forEach((q,j)=>j?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));pts.slice().reverse().forEach(q=>x.lineTo(q[0],q[2]));x.closePath();x.fill();
+      line(d.up,'#00C7E6',[5,4]);line(d.lo,'#00C7E6',[5,4]);line(d.mid,'#A23BFF')}
+    if(d.fast){line(d.slow,'#A23BFF');line(d.fast,'#00C7E6')}
+    x.font='11px system-ui';x.textAlign='left';x.fillStyle='#9fb0d6';x.fillText(d.fast?t('青線 {a} 均線・紫線 {b} 均線',{a:d.sma[0],b:d.sma[1]}):t('布林通道 {n}, {k}',{n:d.bb[0],k:d.bb[1]}),6,ph-4)}
+  if(R.pick!=null&&R.pick>=g.from&&R.pick<R.idx){const i=R.pick-g.from;x.strokeStyle='rgba(255,255,255,.55)';x.setLineDash([2,3]);x.strokeRect(i*cw+1,8,cw-2,ph-8);x.setLineDash([])}
   const tag=(v,txt,col,dash)=>{const y=Y(v);x.strokeStyle=col;x.setLineDash(dash||[]);x.beginPath();x.moveTo(0,y+.5);x.lineTo(pw,y+.5);x.stroke();x.setLineDash([]);
     x.fillStyle=col;x.fillRect(pw+1,y-9,W-pw-1,18);x.fillStyle='#05101f';x.fillText(fp(R.pair,v),pw+5,y);if(txt){x.fillStyle=col;x.textAlign='left';x.fillText(txt,6,y-9);}};
   // 進場、停損、停利
@@ -800,12 +849,16 @@ function draw(){
 // 拖曳停損／停利線（送出前的單據、或已開倉的持倉）
 function hitLine(y){const g=geom();const cands=[];for(const l of ticketLines())cands.push({tk:l.k,y:g.Y(l.v)});for(const p of R.pos){if(p.sl)cands.push({p,k:'sl',y:g.Y(p.sl)});if(p.tp)cands.push({p,k:'tp',y:g.Y(p.tp)})}
   let best=null;for(const c of cands){const d=Math.abs(c.y-y);if(d<14&&(!best||d<best.d))best=Object.assign({d},c)}return best}
-cv.addEventListener('pointerdown',e=>{if(!R)return;const r=cv.getBoundingClientRect(),h=hitLine(e.clientY-r.top);if(!h)return;drag=h;cv.setPointerCapture(e.pointerId);e.preventDefault()});
+cv.addEventListener('pointerdown',e=>{if(!R)return;const r=cv.getBoundingClientRect(),h=hitLine(e.clientY-r.top);if(!h){pickCandle(e.clientX-r.left);return}drag=h;cv.setPointerCapture(e.pointerId);e.preventDefault()});
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();if(!drag){cv.style.cursor=R&&hitLine(e.clientY-r.top)?'ns-resize':'default';return}
   const v=+geom().V(e.clientY-r.top).toFixed(PAIRS[R.pair].d);
   if(drag.tk){R.tk[drag.tk].mode='price';R.tk[drag.tk].v=String(v);$('#'+drag.tk+'In').value=v;updTicket();gEvent(drag.tk)}
   else{const p=drag.p,ok=drag.k==='sl'?(p.side==='buy'?v<bid():v>ask()):(p.side==='buy'?v>bid():v<ask());if(ok){p[drag.k]=v;render()}}});
 cv.addEventListener('pointerup',()=>{drag=null});
+// 點一下 K 線：顯示開盤、最高、最低、收盤
+function pickCandle(px){const g=geom();if(px>g.pw)return;const i=Math.floor(px/g.cw);if(i<0||i>=g.vis.length)return;R.pick=g.from+i;showOHLC();draw();gEvent('inspect')}
+function showOHLC(){const el=$('#ohlc');if(R.pick==null){el.hidden=true;return}const b=R.bars[R.pick],up=b.c>=b.o,f=v=>fp(R.pair,v);
+  el.innerHTML=`<div><small>${esc(t('開盤'))}</small>${f(b.o)}</div><div><small>${esc(t('最高'))}</small>${f(b.h)}</div><div><small>${esc(t('最低'))}</small>${f(b.l)}</div><div><small>${esc(t('收盤'))}</small>${f(b.c)}</div><div class="cap">${esc(t(up?'陽線（綠）：收盤比開盤高':'陰線（紅）：收盤比開盤低'))}</div>`;el.hidden=false}
 window.addEventListener('resize',()=>{draw();gPlace()});
 
 /* ================= 引導 ================= */
@@ -813,8 +866,10 @@ const curStep=()=>R&&R.sc&&R.guide?R.sc.steps[R.step]:null;
 function gShow(){
   const st=curStep(),G=$('#guide');if(!st){G.hidden=true;return}
   G.hidden=false;$('#gStep').textContent=t('第 {i}/{n} 步',{i:R.step+1,n:R.sc.steps.length});$('#gText').textContent=tx(st.text);$('#gHint').hidden=true;
-  $('#gNext').hidden=st.waitFor!=='next';R.stepBase=R.idx;
-  const el=$(st.highlight);if(el&&innerWidth<981)el.scrollIntoView({block:'center',behavior:'smooth'});
+  $('#gNext').hidden=st.waitFor!=='next';R.stepBase=R.mark!=null?R.mark:R.idx;R.mark=null;R.pickBase=R.pick;
+  const q=$('#gQuiz');if(st.quiz){q.innerHTML=st.quiz.choices.map((c,i)=>`<button type="button" data-q="${i}">${esc(tx(c))}</button>`).join('');q.hidden=false}else{q.innerHTML='';q.hidden=true}
+  const ga=$('#gAct');ga.hidden=st.waitFor!=='backtest';if(!ga.hidden)ga.textContent=t('跑回測');
+  const el=$(st.highlight);if(el){const r=el.getBoundingClientRect();if(innerWidth<981||r.bottom>innerHeight-40||r.top<60)el.scrollIntoView({block:'center',behavior:'smooth'})}
   setTimeout(gPlace,320);gPlace();
   if(/^(lots|side|slAmount|slPrice):/.test(st.waitFor))setTimeout(()=>gEvent('show'),60);
 }
@@ -828,6 +883,7 @@ function gPlace(){
   else if(above>=ch+24){card.style.top=Math.max(12,r.top-ch-14)+'px';card.style.bottom='auto'}
   else if(r.top+r.height/2>innerHeight/2){card.style.top='12px';card.style.bottom='auto'}   // 放不下時，放到目標的另一半畫面，不擋住按鈕
   else{card.style.top='auto';card.style.bottom='12px'}
+  const top=parseFloat(card.style.top);if(card.style.top!=='auto'&&(top<8||top>innerHeight-ch-8)){card.style.top='auto';card.style.bottom='12px'}
 }
 setInterval(gPlace,400);window.addEventListener('scroll',gPlace,{passive:true});
 function gHint(m){const h=$('#gHint');h.textContent=m;h.hidden=false;gPlace()}
@@ -840,17 +896,35 @@ function gEvent(kind){
   else if(k==='side')ok=tk.side===arg;
   else if(k==='slAmount'){const s=legCalc('sl');ok=tk.sl.mode==='amount'&&Math.abs(parseFloat(tk.sl.v)-+arg)<0.01}
   else if(k==='slPrice'){ok=tk.sl.mode==='price'&&Math.abs(parseFloat(tk.sl.v)-+arg)<PAIRS[R.pair].pip/2}
+  else if(k==='inspect')ok=kind==='inspect';
+  else if(k==='inspectNew')ok=kind==='inspect'&&R.idx>R.stepBase&&R.pick===R.idx-1;
+  else if(k==='quiz')ok=false;
+  else if(k==='backtest')ok=kind==='backtest';
+  else if(k==='cross'){ok=crossDown(R.idx-1);if(ok)stopPlay()}
+  else if(k==='touch'){const i=R.idx-1;ok=!!(R.ind&&R.ind.up&&R.ind.up[i]!=null&&R.bars[i].h>=R.ind.up[i]);if(ok)stopPlay()}
   else if(k==='risk')ok=Math.abs(parseFloat(tk.risk)-+arg)<0.01;
   else if(k==='open')ok=kind==='open';
   else if(k==='advance')ok=R.idx-R.stepBase>=+arg;
   else if(k==='close')ok=kind==='close'&&!R.pos.length;
   else if(k==='closed')ok=!R.pos.length&&R.hist.length>0;
-  if(ok){setTimeout(gDone,k==='open'||k==='closed'||k==='close'?450:250);return}
+  if(ok){R.mark=R.idx;setTimeout(gDone,k==='open'||k==='closed'||k==='close'?450:250);return}
   // 做錯時提示（不自動跳過）
   if(st.hint&&((k==='lots'&&kind==='lots')||(k==='side'&&kind==='side')||(k==='slAmount'&&kind==='sl'&&tk.sl.mode!=='amount')||(k==='slPrice'&&kind==='sl'&&tk.sl.mode!=='price')))gHint(tx(st.hint));
   if(k==='closed'&&kind==='close'&&R.pos.length===0)setTimeout(gDone,450);
 }
 $('#gNext').onclick=()=>{const st=curStep();if(st&&st.waitFor==='next')gDone()};
+$('#gQuiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');const st=curStep();if(!b||!st||!st.quiz)return;
+  if(+b.dataset.q===st.quiz.answer){$('#gQuiz').querySelectorAll('button').forEach(x=>x.disabled=true);b.style.borderColor='#26a69a';gHint(tx(st.quiz.why));setTimeout(gDone,1600)}
+  else{b.classList.add('no');gHint(t('再想想：')+tx(st.quiz.why))}});
+$('#gAct').onclick=()=>{const st=curStep();if(st&&st.waitFor==='backtest'&&!R.bt)runBacktest()};
+// 回測：青線往上穿紫線就買 0.01 手、停損 20 點；往下穿就平倉
+function runBacktest(){R.bt=true;stopPlay();$('#gAct').disabled=true;const c=PAIRS[R.pair];
+  const tick=()=>{if(R.idx>=R.bars.length){for(const p of R.pos.slice())closePos(p,closePx(p),'rule');render();clearInterval(R.timer);R.timer=null;$('#gAct').disabled=false;gEvent('backtest');return}
+    const i=R.idx-1;
+    if(crossUp(i)&&!R.pos.length){const price=ask(),m=marginUSD(R.pair,0.01,price);const p={id:R.nextId++,side:'buy',lots:0.01,open:price,sl:+(price-20*c.pip).toFixed(c.d),tp:null,margin:m,at:R.idx,worst:0};R.pos.push(p);R.spreadPaid+=c.spread/c.pip*pipVal(R.pair,0.01,price);if(R.slSetBefore==null)R.slSetBefore=true}
+    else if(crossDown(i)&&R.pos.length){for(const p of R.pos.slice())closePos(p,closePx(p),'rule')}
+    advance()};
+  R.timer=setInterval(tick,innerWidth<700?70:50)}
 $('#gSkip').onclick=()=>{R.guide=false;$('#guide').hidden=true};
 
 /* ================= 結束畫面 ================= */
@@ -859,6 +933,7 @@ function finish(){
   const done=loadDone();done[sc.id]={at:Date.now(),pnl:Math.round(pnl*100)/100,hitSL:R.hitSL,slBefore:!!R.slSetBefore};saveDone(done);
   $('#endTitle').textContent=t('練習完成')+'：'+tx(sc.title);
   const cell=(a,b,cl)=>`<div><small>${esc(a)}</small><b class="${cl||''}">${esc(b)}</b></div>`;
+  if(!R.hist.length&&R.slSetBefore==null){$('#endRes').innerHTML=cell(t('這題的重點'),t('看懂圖表，沒有下單'))}else
   $('#endRes').innerHTML=cell(t('這次損益'),fm(pnl),sgn(pnl))+cell(t('點差成本'),fm(-R.spreadPaid),'dn')+cell(t('最大浮虧'),fm(Math.min(0,R.maxFloatLoss)),R.maxFloatLoss<0?'dn':'')
     +cell(t('是否觸發停損'),t(R.hitSL?'是':'否'))+cell(t('是否事先設停損'),t(R.slSetBefore?'是':'否'));
   $('#endRecap').textContent=tx(sc.recap);
@@ -874,7 +949,7 @@ function safeBack(){const b=new URLSearchParams(location.hash.slice(1)).get('bac
 /* ================= 路由 ================= */
 function showHome(){stopAll();$('#home').hidden=false;$('#sim').hidden=true;$('#guide').hidden=true;document.title='HAIYI FX｜'+t('新手練習');renderHome();scrollTo(0,0)}
 function stopAll(){if(R){stopPlay()}const d=$('#endDlg');if(d.open)d.close()}
-function openSim(){$('#home').hidden=true;$('#sim').hidden=false;scrollTo(0,0);['#slIn','#tpIn','#riskIn'].forEach(i=>$(i).value='');['#tip-lots','#tip-sl','#tip-tp','#tip-risk'].forEach(i=>$(i).hidden=true);$('#err').textContent='';
+function openSim(){$('#home').hidden=true;$('#sim').hidden=false;$('#ohlc').hidden=true;scrollTo(0,0);['#slIn','#tpIn','#riskIn'].forEach(i=>$(i).value='');['#tip-lots','#tip-sl','#tip-tp','#tip-risk'].forEach(i=>$(i).hidden=true);$('#err').textContent='';
   $('#btnSpeed').textContent='1x';$('#btnSpeed').setAttribute('aria-pressed','false');playBtn();updTicket();render();requestAnimationFrame(draw)}
 function startLesson(sc){stopAll();newRun('lesson',sc);$('#modeTag').textContent=t('教學模式｜虛擬資金');$('#simTitle').textContent=t('第 {n} 題',{n:sc.step})+'・'+tx(sc.title);document.title=tx(sc.title)+'｜HAIYI FX';openSim();gShow()}
 function startFree(p){stopAll();newRun('free',PAIRS[p]?p:'EUR/USD');$('#modeTag').textContent=t('自由練習｜虛擬資金');$('#simTitle').textContent=t('自由練習')+'・'+R.pair;document.title=t('自由練習')+'｜HAIYI FX';$('#guide').hidden=true;openSim()}
