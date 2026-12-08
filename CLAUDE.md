@@ -2,7 +2,7 @@
 
 > 這份檔案是跨對話的共同記憶。每次做完一個階段就更新「目前進度」與「Branch 一覽」。
 > 每週一會有排程把這份內容同步到 Google 雲端（資料夾「HAIYI 產品企劃」）。
-> 最後更新：2026-12-08（基礎／進階教學分頁）
+> 最後更新：2026-12-08（5A 候補名單）
 
 ## 產品
 - HAIYI 駭異科技的外匯／黃金**模擬交易教育** App。只用虛擬資金，不提供真實交易、代客操作或投資建議。
@@ -40,10 +40,10 @@
 |---|---|---|---|
 | 0 | P0 交易引擎與資安修正 | FX | 合併版在 `claude/p0-merged`，待使用者確認合併 |
 | 1 | 學院列表＋內文頁改版 | haiyi-fx-beginner | academy-v2 已上線（2026-12-08 合併）；介面要整個重新設計（使用者會拿 GPT 提示詞做設計稿） |
-| 2 | 新手教學模式（真的能練） | haiyi-fx-beginner | 7 題已上線（學院 8 篇全部可練）；首頁改為基礎教學＋進階教學＋金鑰申請教學在 `claude/basic-advanced` 待確認 |
+| 2 | 新手教學模式（真的能練） | haiyi-fx-beginner | 已上線：首頁＝基礎教學（含金鑰申請教學）、進階教學 6 題，學院 8 篇全部可練 |
 | 3 | 下單介面改版（新手看得懂、台灣槓桿） | haiyi-fx-beginner | 已上線：停損停利預設填價格、依風險算手數、換算說明、滑價提醒；FX 完整版的對應功能未做 |
 | 4 | 新手課程 8 堂（預留影片） | haiyi-fx-beginner | 未開始 |
-| 5A | Supabase 候補名單 | FX＋beginner | 未開始（專案已建好，沒有資料表） |
+| 5A | Supabase 候補名單 | FX＋beginner | waitlist 表已建在 Supabase（只能新增、不能讀）；新手版頁尾表單在 `claude/waitlist-5a` 待確認合併；FX 完整版未接 |
 | 5B | Supabase 完整後端 | FX＋beginner | 未開始，前置條件是 P0 合併 |
 
 ## Branch 一覽
@@ -68,7 +68,8 @@
 | claude/beginner-v2 | 新手練習首頁＋教學模式 `#lab=`＋新下單介面；舊工具頁移到 lab.html | 已合併到 main（2026-12-08） |
 | claude/academy-practice | 教學字卡精簡（一開始就動手）＋學院→練習→回筆記的完整測試 | 已合併到 main |
 | claude/academy-all-lessons | 學院 8 篇筆記全部有練習（新增 K 線四價、均線交叉、布林通道、回測）；學院移除臨時 logo | 已合併到 main |
-| claude/basic-advanced | 首頁＝基礎教學（外匯、點差、保證金、手數、自由練習、金鑰申請教學＋影片預留）；進階教學 `#adv`（停損、復盤、K 線、均線、布林、回測）；刪除舊 lab.html（只留轉址） | **待確認合併** |
+| claude/basic-advanced | 首頁＝基礎教學（外匯、點差、保證金、手數、自由練習、金鑰申請教學＋影片預留）；進階教學 `#adv`（停損、復盤、K 線、均線、布林、回測）；刪除舊 lab.html（只留轉址） | 已合併到 main |
+| claude/waitlist-5a | 5A 候補名單：頁尾「支持 HAIYI」表單接 Supabase；學院頁尾連過去 | **待確認合併** |
 | claude/project-memory | 這份 CLAUDE.md | 待確認合併 |
 
 ## 產品策略（要記住，2026-12-08 使用者決定）
@@ -81,6 +82,11 @@
 - **比賽 → 學院筆記**：比賽期間 Supabase 即時記錄參賽者模擬交易（要事先同意，可撤回）；賽後只有前三名做成學院筆記＋同一段行情的練習題。
 - **作者呈現**：官方筆記用官方頭貼；前三名學員一律匿名代號，不顯示本名、頭貼、社群、聯絡方式、外部連結，不提供私訊，防止私下帶單。類似 591「物件 → 仲介 → 戰績」，但作者是匿名。
 - **衝突待律師確認**：共同規則禁止學院公開勝率、平均 R、累計獲利；作者頁建議改顯示風險紀律指標（有設停損比例、單筆風險占本金、最大回撤）。詳見雲端「策略｜學院筆記 × 比賽」。
+
+## 後端（Supabase haiyi-fx）
+- 新表預設不開放給前端；每張表都要明確 GRANT＋開 RLS（事件觸發器 ensure_rls 會自動開 RLS）。改完跑安全檢查（advisors）要 0 警告。
+- `waitlist`：前端用 publishable key 只能 INSERT（email、lang、source、consent、consent_version），不能讀。名單在 Dashboard → Table Editor → waitlist 看；有人要取消就填 withdrawn_at 或刪除。SQL 紀錄在 haiyi-fx-beginner 的 supabase/migrations。
+- 架構方向（使用者 2026-12-08 同意）：學院／新手版／FX 共用同一個 Supabase 帳號體系；學院與新手版不強迫登入；學習資料只能在同意下去識別化、彙總後對外提供（個資法，待律師）。正式收費前網站從 GitHub Pages 搬到 Cloudflare Pages 或 Vercel。
 
 ## 程式重點（主 App index.html）
 - 單一 HTML 檔、原生 JS。狀態 `S` 存在 localStorage `fxp1`（教學模式用 `lesson_fxp1`）。
