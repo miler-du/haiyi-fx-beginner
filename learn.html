@@ -204,6 +204,21 @@ body.isNote footer.ft span{display:none}
 }
 @media (min-width:821px) and (min-height:481px){.card .lvM{display:none}.card .thc{display:contents}.sheet,.sheetBg{display:none}}
 @media (max-height:480px){.sheet{max-height:94vh}.sheet .fRow{padding:8px 0}.sheet .chip{height:38px}.sheet .grab{display:none}}
+
+/* 健檢修正：點擊區至少 44px、輸入框 16px、IG 課程代號 */
+.search input{font-size:16px}
+.clear,.sorts button{min-height:44px;display:inline-flex;align-items:center}
+.chip{height:auto;min-height:44px}
+.lang>button{height:44px}
+.brand{min-height:44px}
+@media (min-width:821px) and (min-height:481px){.nav a{min-height:44px;display:inline-flex;align-items:center}}
+.nav.open a{min-height:44px}
+.menuBtn{width:44px;height:44px}
+#shX{min-width:44px;min-height:44px;display:inline-grid;place-items:center}
+.igc{display:inline-flex;align-items:center;height:22px;padding:0 8px;margin-right:8px;border-radius:999px;background:var(--cy);color:#05101f;font-size:12px;font-weight:800;vertical-align:middle}
+.practice .igc{margin:0 0 6px;display:flex;width:max-content}
+footer.ft .ga{display:block;margin-top:6px;color:var(--dim);font-size:12px}
+footer.ft .wrap{flex-wrap:wrap}
 </style>
 <!-- Google Analytics（GA4）--><script async src="https://www.googletagmanager.com/gtag/js?id=G-PM9G35890R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-PM9G35890R");</script>
 </head>
@@ -242,13 +257,15 @@ body.isNote footer.ft span{display:none}
   <footer><button class="sClr" id="shC" type="button" data-t>清除</button><button class="sGo" id="shGo" type="button"></button></footer>
 </section>
 
-<footer class="ft"><div class="wrap"><!-- 支持 HAIYI：嘖嘖早鳥或候補名單上線後再放連結（只在頁尾出現一次），不可連招商頁 --><span data-t>本站內容為教學與復盤用途，範例行情為教學合成資料或過去行情，不構成任何投資建議，也不預測未來價格。</span></div></footer>
+<footer class="ft"><div class="wrap"><!-- 支持 HAIYI：嘖嘖早鳥或候補名單上線後再放連結（只在頁尾出現一次），不可連招商頁 --><span data-t>本站內容為教學與復盤用途，範例行情為教學合成資料或過去行情，不構成任何投資建議，也不預測未來價格。</span><small class="ga" data-t>本網站使用 Google Analytics 統計瀏覽次數和使用的頁面，用來改善教學內容；不會收集姓名或 Email。</small></div></footer>
 
 <script>
 (function(){
 'use strict';
 /* ================= 語言（繁中／English／日本語／한국어）：與 FX App 同結構，key 為繁中，值為 [en, ja, ko] ================= */
 const I18N={
+'風險課 {n}':['Risk {n}','リスク講座 {n}','리스크 강좌 {n}'],'K 線課 {n}':['Candles {n}','ローソク足講座 {n}','캔들 강좌 {n}'],'工具課 {n}':['Tools {n}','ツール講座 {n}','도구 강좌 {n}'],
+'本網站使用 Google Analytics 統計瀏覽次數和使用的頁面，用來改善教學內容；不會收集姓名或 Email。':['This site uses Google Analytics to count visits and the pages used, to improve the lessons; it does not collect your name or email.','本サイトは教材改善のため Google Analytics で閲覧数と利用ページを集計しています。氏名やメールアドレスは収集しません。','이 사이트는 교육 내용 개선을 위해 Google Analytics로 방문 수와 이용 페이지를 집계하며, 이름이나 이메일은 수집하지 않습니다.'],
 '學院':['Academy','アカデミー','아카데미'],
 '關於 HAIYI FX':['About HAIYI FX','HAIYI FX について','HAIYI FX 소개'],
 '免費新手版':['Free beginner app','無料の初心者版','무료 초보자 버전'],
@@ -318,6 +335,7 @@ const loc=(n,f)=>(L!=='zh-TW'&&n.i18n&&n.i18n[L]&&n.i18n[L][f])||n[f];
 /* ================= 工具 ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CODE={};   // 練習 id → IG 課程代號（風險課 1…）
 const APPM=document.querySelector('meta[name="haiyi-app"]'),APP=(APPM||{}).content||'./index.html',APP_READY=!!APPM&&APPM.dataset.ready==='1';
 const PAIRS=['EUR/USD','XAU/USD','USD/JPY'];
 const pairLabel=p=>p==='XAU/USD'?t('黃金 XAU/USD'):p;
@@ -400,7 +418,7 @@ const noteHref=n=>location.pathname+location.search+'#/note/'+encodeURIComponent
 
 function card(n){const lv=`<span class="lv${n.level!=='新手'?' adv':''}">${esc(t(n.level))}</span>`;
   return `<a class="card" href="${noteHref(n)}"><div class="thc">${thumb(n)}<span class="lvM">${lv}</span></div>
-<div class="tx"><h2>${esc(loc(n,'title'))}</h2><p class="sm">${esc(loc(n,'summary'))}</p><div class="tg">${esc(t(n.topic))} ・ ${esc(t(n.level))}</div>
+<div class="tx"><h2>${esc(loc(n,'title'))}</h2><p class="sm">${esc(loc(n,'summary'))}</p><div class="tg">${CODE[n.lesson]?`<span class="igc">${esc(CODE[n.lesson])}</span>`:''}${esc(t(n.topic))} ・ ${esc(t(n.level))}</div>
 <div class="mt"><span>${SVG(IC.cal)}${fDate(n.date)}</span><span>${SVG(IC.clock)}${esc(t('閱讀約 {n} 分鐘',{n:n.readMin||1}))}</span></div></div><span class="lvR">${lv}</span></a>`}
 
 function renderList(){
@@ -457,7 +475,7 @@ function renderNote(id){const v=$('#vNote'),n=notes.find(x=>x.id===id);
     if(x&&x.tip)return `<div class="tip"><b>${SVG(IC.doc)}${esc(x.title||t('練習方式'))}</b><p>${esc(x.tip)}</p></div>`;
     return ''};
   const back=location.href.split('#')[0]+'#/note/'+encodeURIComponent(n.id);
-  const practice=n.lesson&&APP_READY?`<div class="practice"><div><b>${esc(t('這篇有互動練習'))}</b><small>${esc(t('在新手練習一步一步操作一次，用虛擬資金，不影響任何帳戶。'))}</small></div>
+  const practice=n.lesson&&APP_READY?`<div class="practice"><div>${CODE[n.lesson]?`<span class="igc">${esc(CODE[n.lesson])}</span>`:''}<b>${esc(t('這篇有互動練習'))}</b><small>${esc(t('在新手練習一步一步操作一次，用虛擬資金，不影響任何帳戶。'))}</small></div>
 <a class="btnP" href="${esc(APP+'#lab='+encodeURIComponent(n.lesson)+'&lang='+L+'&back='+encodeURIComponent(back))}">${SVG(IC.play)}${esc(t('開始練習'))}</a></div>`:'';
   const score=x=>(x.topic===n.topic?3:0)+(x.pair===n.pair?2:0)+(x.level===n.level?1:0);
   const rel=notes.filter(x=>x.id!==n.id).map((x,i)=>[x,score(x),i]).sort((a,b)=>b[1]-a[1]||byDate(a[0],b[0])||a[2]-b[2]).slice(0,3).map(a=>a[0]);
@@ -487,7 +505,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('#lang'))$('#lang').c
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('sheetOn'))closeSheet();$('#lang').classList.remove('open');$('#nav').classList.remove('open')});
 
 i18nStatic();
-fetch('./notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{notes=Array.isArray(d)?d:(d.notes||[]);route()})
+const scP=fetch('./scenarios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(d=>{const NO={risk:'風險課 {n}',kline:'K 線課 {n}',tool:'工具課 {n}'},cnt={};
+  (Array.isArray(d)?d:[]).forEach(x=>{const c=NO[x.course]?x.course:'risk';cnt[c]=(cnt[c]||0)+1;CODE[x.id]=t(NO[c],{n:cnt[c]})})}).catch(()=>{});
+fetch('./notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>scP.then(()=>{notes=Array.isArray(d)?d:(d.notes||[]);route()}))
   .catch(()=>{$('#list').innerHTML=`<div class="empty">${esc(t('筆記載入失敗，請重新整理。'))}</div>`});
 })();
 </script>

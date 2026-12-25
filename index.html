@@ -50,13 +50,12 @@ button{cursor:pointer;touch-action:manipulation}
 .sec .sub{color:var(--mut);margin:0 0 16px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .stepCard{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:8px;position:relative}
-.stepCard .no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:1px solid var(--cy);color:var(--cy)}
-.stepCard.done .no{background:var(--cy);color:#05101f}
+.stepCard .cTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .stepCard h3{margin:4px 0 0;font-size:1.08rem;line-height:1.35}
 .stepCard p{margin:0;color:var(--mut);font-size:.94rem}
 .stepCard .meta{display:flex;gap:10px;color:var(--dim);font-size:.85rem;margin-top:auto;padding-top:6px}
 .stepCard .btn{margin-top:6px}
-.doneTag{position:absolute;top:16px;right:16px;color:var(--cy);font-size:.85rem;font-weight:700;display:flex;gap:4px;align-items:center}
+.doneTag{color:var(--cy);font-size:.85rem;font-weight:700;display:flex;gap:4px;align-items:center}
 .freeBox{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .freeBox p{margin:0;color:var(--mut);flex:1 1 260px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -69,7 +68,6 @@ button{cursor:pointer;touch-action:manipulation}
 .tblWrap{overflow-x:auto}
 .fine{color:var(--dim);font-size:.85rem;margin:8px 0 0}
 /* ---------- 基礎／進階切換 ---------- */
-#home[data-view="adv"] [data-v="basic"],#home[data-view="basic"] [data-v="adv"]{display:none}
 .concepts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}
 .concept{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px 16px}
 .concept b{display:block;color:var(--cy);margin-bottom:2px}
@@ -86,9 +84,6 @@ button{cursor:pointer;touch-action:manipulation}
 .keyWarn b{color:var(--warn)}
 .keyLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .keyLinks a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--line2);border-radius:10px;text-decoration:none}
-.advBox{border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(100deg,var(--cyBg),var(--viBg));padding:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.advBox p{margin:0;flex:1 1 280px;color:var(--mut)}.advBox b{color:var(--tx)}
-.advHead{padding:30px 0 6px}.advHead h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:.2em 0 .25em}.advHead p{color:var(--mut);margin:0;max-width:40em}
 .backLink{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .foot{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 calc(28px + var(--safeB));color:var(--dim);font-size:.85rem}
 .foot .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
@@ -241,6 +236,25 @@ dialog h2{margin:0 0 4px}
   .hero{grid-template-columns:1fr;padding-top:18px}.heroArt{display:none}.steps{grid-template-columns:repeat(3,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.gRing{transition:none}}
+/* IG 課程入口 */
+.hero h1{text-wrap:balance}.hero .ctas{margin-bottom:6px}
+#courses{scroll-margin-top:70px}
+.course{margin-top:18px}.course:first-child{margin-top:0}
+.course h3{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:1.1rem}.course h3 small{color:var(--dim);font-weight:600;font-size:.85rem}
+.code{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:#05101f;background:var(--cy);width:max-content}
+.course[data-c="kline"] .code{background:var(--vi);color:#fff}.course[data-c="tool"] .code{background:var(--panel2);color:var(--tx);border:1px solid var(--line2)}
+.stepCard.ig{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset}
+.keyDet>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:48px;padding:10px 0;font-size:1.35rem;font-weight:800}
+.keyDet>summary::-webkit-details-marker{display:none}.keyDet>summary::after{content:"＋";margin-left:auto;color:var(--cy)}.keyDet[open]>summary::after{content:"－"}
+.keyDet>summary small{font-size:.85rem;font-weight:600;color:var(--dim)}
+.keyNote{border-left:3px solid var(--vi);padding:8px 12px;background:var(--viBg);border-radius:0 8px 8px 0;color:var(--tx);margin:0 0 14px}
+#introDlg .inLearn{color:var(--mut);margin:6px 0 10px}#introDlg .inMeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#introDlg .inMeta span{font-size:.85rem;color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+#introDlg .inBtns{grid-template-columns:1fr}#introDlg .inBtns .btn{min-height:48px}
+.inList{display:block;margin:10px auto 0;min-height:44px;padding:0 12px;color:var(--mut);text-decoration:underline;text-underline-offset:4px;background:none;border:0;font:inherit}
+@media (max-width:420px){.nav a{padding:10px 4px;font-size:.88rem}.langSel{max-width:84px}}
+@media (max-width:380px){.top .wrap{padding:0 8px;gap:4px}.nav{gap:0}.nav a{padding:10px 3px}.langSel{max-width:76px}}
+
 </style>
 <!-- Google Analytics（GA4）--><script async src="https://www.googletagmanager.com/gtag/js?id=G-PM9G35890R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-PM9G35890R");</script>
 </head>
@@ -249,19 +263,19 @@ dialog h2{margin:0 0 4px}
   <a class="brand" href="./index.html" id="brand">HAIYI FX<small data-t>新手練習</small></a>
   <nav class="nav">
     <a href="./learn.html" data-t>HAIYI 學院</a>
-    <a href="#adv" id="navAdv" data-t>進階教學</a>
+    <a href="#courses" id="navCourses" data-t>課程目錄</a>
     <label class="sr" for="lang" data-t>語言</label>
     <select id="lang" class="langSel"></select>
   </nav>
 </div></header>
 
-<main id="home" data-view="basic">
-  <section class="wrap hero" data-v="basic">
+<main id="home">
+  <section class="wrap hero">
     <div>
       <div class="eyebrow" data-t>外匯・黃金・虛擬資金</div>
-      <h1 data-t>在用真錢之前，先練習風險</h1>
-      <p data-t>先從基礎教學看懂外匯、點差和保證金，再到進階教學練習停損、K 線、指標和回測。每一題都一步一步帶你操作。</p>
-      <div class="ctas"><a class="btn pri" id="ctaStart" href="#lab=spread-margin"></a><a class="btn ghost" href="#free" data-t>自由練習</a></div>
+      <h1 data-t>看完 IG 課程，馬上練同一課</h1>
+      <p data-t>每一課都和 HAIYI FX 的 IG 課程同名。選你剛看的那一課，一步一步操作一次，約 3 分鐘。全部使用虛擬資金，不影響任何真實帳戶。</p>
+      <div class="ctas"><a class="btn pri" id="ctaStart" href="#lab=risk-stop"></a><a class="btn ghost" href="./learn.html" data-t>略過教學，逛 HAIYI 學院</a></div>
     </div>
     <div class="heroArt" aria-hidden="true">
       <svg viewBox="0 0 360 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -283,26 +297,31 @@ dialog h2{margin:0 0 4px}
     </div>
   </section>
 
-  <section class="wrap sec" data-v="basic" id="basic">
-    <h2 data-t>基礎教學：認識外匯</h2>
-    <p class="sub" data-t>先弄懂四個名詞，再實際下一張模擬單。全部使用虛擬資金，不影響任何真實帳戶。</p>
+  <section class="wrap sec" id="courses">
+    <h2 data-t>課程目錄</h2>
+    <p class="sub" data-t>IG 貼文寫的是哪一課，就點哪一課。不知道從哪開始，就從風險課 1 開始。</p>
+    <div id="courseList"></div>
+  </section>
+
+  <section class="wrap sec" id="basic">
+    <h2 data-t>先看懂四個名詞</h2>
+    <p class="sub" data-t>外匯、點差、保證金、手數。練習時看不懂，可以回來這裡查。</p>
     <div class="concepts">
       <div class="concept"><b data-t>外匯</b><p data-t>用一種貨幣換另一種貨幣。EUR/USD 1.0850 代表 1 歐元可以換 1.0850 美元。</p></div>
       <div class="concept"><b data-t>點差</b><p data-t>買價和賣價的差距。一開倉就先付出的成本。</p></div>
       <div class="concept"><b data-t>保證金</b><p data-t>開倉時先押著的錢，不是費用，平倉後會退回。</p></div>
       <div class="concept"><b data-t>手數</b><p data-t>下單的數量。1 手是 10 萬單位，這裡從 0.01 手開始練。</p></div>
     </div>
-    <div class="steps" id="stepCards"></div>
   </section>
 
-  <section class="wrap sec" data-v="basic">
+  <section class="wrap sec">
     <h2 data-t>保證金怎麼算</h2>
     <p class="sub" data-t>保證金是開倉時先押著的錢，不是費用，平倉後會退回。下表是每個商品 0.01 手需要押多少。</p>
     <div class="tblWrap"><table class="tbl" id="levTbl"></table></div>
     <p class="fine" data-t>槓桿倍數參考群益期貨槓桿交易商規格，實際以券商公告為準。維持率低於 50% 時強制平倉。</p>
   </section>
 
-  <section class="wrap sec" data-v="basic">
+  <section class="wrap sec">
     <h2 data-t>自由練習</h2>
     <div class="freeBox">
       <p data-t>選一個商品，用教學合成行情自己下單、設停損，練到熟悉為止。</p>
@@ -311,9 +330,10 @@ dialog h2{margin:0 0 4px}
     </div>
   </section>
 
-  <section class="wrap sec" data-v="basic" id="apikey">
-    <h2 data-t>金鑰（API Key）申請教學</h2>
+  <section class="wrap sec" id="apikey">
+    <details class="keyDet"><summary><span data-t>金鑰（API Key）申請教學</span><small data-t>新手練習不需要金鑰</small></summary>
     <p class="sub" data-t>新手練習使用內建教學行情，不需要金鑰。要在 HAIYI FX 完整版看即時報價時，才需要申請自己的 Twelve Data 金鑰。</p>
+    <p class="keyNote" data-t>HAIYI FX 完整版目前是邀請制：要先用 Google 登入、填寫基本資料、同意條款，再輸入邀請碼。沒有邀請碼的話，先用這裡的新手練習就可以。</p>
     <div class="keyGrid">
       <div class="video" id="keyVideo"></div>
       <div>
@@ -321,7 +341,7 @@ dialog h2{margin:0 0 4px}
           <li><b data-t>註冊帳號</b><span data-t>前往 Twelve Data 官網，按 Sign up，用 Email 註冊。</span></li>
           <li><b data-t>驗證信箱</b><span data-t>打開 Twelve Data 寄來的確認信，點信裡的連結完成驗證。</span></li>
           <li><b data-t>複製金鑰</b><span data-t>登入後進入 Dashboard 的 API Keys 頁面，複製自己的金鑰。</span></li>
-          <li><b data-t>貼到完整版</b><span data-t>打開 HAIYI FX 完整版，點右上角「設定」→「行情金鑰」，貼上後儲存。</span></li>
+          <li><b data-t>貼到完整版</b><span data-t>登入 HAIYI FX 完整版後，點右上角「設定」→「行情金鑰」，貼上後儲存。</span></li>
           <li><b data-t>替金鑰加密碼</b><span data-t>儲存時可以設定金鑰密碼，之後打開「行情金鑰」要先輸入密碼。</span></li>
         </ol>
         <div class="keyWarn"><b data-t>金鑰就像密碼</b> <span data-t>不要傳給別人，也不要貼到社群或群組。錄影或截圖時，請遮住金鑰、信箱和通知。如果外洩，到 Dashboard 重新產生一組。</span></div>
@@ -329,25 +349,13 @@ dialog h2{margin:0 0 4px}
         <div class="keyLinks"><a href="https://twelvedata.com/" target="_blank" rel="noopener noreferrer" data-t>Twelve Data 官網</a><a href="https://support.twelvedata.com/en/articles/5544963-how-do-i-create-a-twelve-data-account" target="_blank" rel="noopener noreferrer" data-t>官方註冊步驟</a><a href="https://twelvedata.com/pricing" target="_blank" rel="noopener noreferrer" data-t>官方方案</a></div>
       </div>
     </div>
-  </section>
-
-  <section class="wrap sec" data-v="basic">
-    <div class="advBox"><p><b data-t>基礎完成後，進入進階教學</b><br><span data-t>停損、復盤、K 線、均線、布林通道和回測，每一題都能實際操作。</span></p><a class="btn pri" href="#adv" data-t>前往進階教學</a></div>
-  </section>
-
-  <section class="wrap advHead" data-v="adv">
-    <a class="backLink" href="#" data-t>← 回基礎教學</a>
-    <div class="eyebrow" data-t>進階教學</div>
-    <h1 data-t>停損、看圖與回測</h1>
-    <p data-t>先決定最多虧多少，再學看 K 線、均線、布林通道，最後用回測檢查規則。建議先完成基礎教學。</p>
-  </section>
-  <section class="wrap sec" data-v="adv">
-    <div class="steps" id="moreCards"></div>
+    </details>
   </section>
 
   <footer class="foot"><div class="wrap">
-    <div class="links"><a href="./learn.html" data-t>HAIYI 學院</a><a href="#" data-t>基礎教學</a><a href="#adv" data-t>進階教學</a></div>
+    <div class="links"><a href="./learn.html" data-t>HAIYI 學院</a><a href="#courses" data-t>課程目錄</a><a href="#free" data-t>自由練習</a></div>
     <p data-t>本平台所有數據與模擬操作僅供金融知識與風險管理教育使用，範例行情為教學合成資料或過去行情，不構成任何金融商品之投資建議或買賣邀約，亦無代客操作或真實資金交易功能。</p>
+    <p data-t>本網站使用 Google Analytics 統計瀏覽次數和使用的頁面，用來改善教學內容；不會收集姓名或 Email。練習紀錄只存在你的裝置。</p>
   </div></footer>
 </main>
 
@@ -437,7 +445,9 @@ dialog h2{margin:0 0 4px}
 <div id="guide" hidden><div class="gRing" id="gRing"></div><div class="gCard" id="gCard" role="dialog" aria-live="polite"><div class="gStep" id="gStep"></div><p id="gText"></p><div class="gQuiz" id="gQuiz" hidden></div><p class="gHint" id="gHint" hidden></p><div class="gBtns"><button class="skip" id="gSkip" type="button" data-t>略過引導</button><button class="btn pri" id="gAct" type="button" hidden></button><button class="btn pri" id="gNext" type="button" data-t>下一步</button></div></div></div>
 
 <dialog id="endDlg"><h2 id="endTitle"></h2><div class="res" id="endRes"></div><p class="recap" id="endRecap"></p><div class="dBtns"><button class="btn" id="endRetry" type="button" data-t>重練</button><a class="btn" id="endNote" data-t>回到筆記</a><a class="btn pri" id="endNext"></a></div></dialog>
-<dialog id="missDlg"><h2 data-t>這題練習還在製作中</h2><p data-t>你點的練習目前還沒有內容。可以先回學院閱讀筆記，或從基礎教學開始。</p><div class="dBtns" style="grid-template-columns:1fr 1fr"><a class="btn" href="./learn.html" data-t>回學院</a><a class="btn pri" href="#" data-t>回新手練習</a></div></dialog>
+<dialog id="introDlg" aria-labelledby="inTitle"><div class="eyebrow" id="inFrom"></div><h2 id="inTitle"></h2><p class="inLearn" id="inLearn"></p><div class="inMeta" id="inMeta"></div>
+<div class="dBtns inBtns"><a class="btn pri" id="inStart" data-t>開始練習</a><a class="btn" href="./learn.html" id="inSkip" data-t>略過教學，逛 HAIYI 學院</a></div><button class="inList" type="button" id="inList" data-t>看全部課程</button></dialog>
+<dialog id="missDlg"><h2 data-t>這題練習還在製作中</h2><p data-t>你點的練習目前還沒有內容。可以先回學院閱讀筆記，或從課程目錄挑一課。</p><div class="dBtns" style="grid-template-columns:1fr 1fr"><a class="btn" href="./learn.html" data-t>回學院</a><a class="btn pri" href="#" data-t>回新手練習</a></div></dialog>
 
 <script>
 'use strict';
@@ -653,28 +663,33 @@ const loadDone=()=>{try{return JSON.parse(localStorage.getItem(DKEY))||{}}catch(
 const saveDone=d=>{try{localStorage.setItem(DKEY,JSON.stringify(d))}catch(_){}};
 
 Object.assign(I18N,{"先從基礎教學看懂外匯、點差和保證金，再到進階教學練習停損、K 線、指標和回測。每一題都一步一步帶你操作。": ["Start with the basics to understand forex, spread and margin, then practise stop-losses, candles, indicators and backtesting in the advanced lessons. Every exercise walks you through step by step.", "まず基礎レッスンで FX・スプレッド・証拠金を理解し、次に上級レッスンで損切り・ローソク足・指標・バックテストを練習します。どの問題も一歩ずつ案内します。", "먼저 기초 레슨에서 외환, 스프레드, 증거금을 이해하고, 고급 레슨에서 손절, 캔들, 지표, 백테스트를 연습합니다. 모든 문제를 한 단계씩 안내합니다."], "基礎教學": ["Basics", "基礎レッスン", "기초 레슨"], "基礎教學：認識外匯": ["Basics: what forex is", "基礎レッスン：FX を知る", "기초 레슨: 외환 알아보기"], "先弄懂四個名詞，再實際下一張模擬單。全部使用虛擬資金，不影響任何真實帳戶。": ["Learn four terms, then place one simulated order. Everything uses virtual money and never touches a real account.", "4 つの用語を理解してから、模擬注文を 1 回出してみます。すべて仮想資金で、実際の口座には影響しません。", "네 가지 용어를 익힌 뒤 모의 주문을 한 번 넣어 봅니다. 모두 가상 자금이며 실제 계좌에 영향이 없습니다."], "外匯": ["Forex", "FX（外国為替）", "외환"], "用一種貨幣換另一種貨幣。EUR/USD 1.0850 代表 1 歐元可以換 1.0850 美元。": ["Exchanging one currency for another. EUR/USD 1.0850 means 1 euro buys 1.0850 US dollars.", "ある通貨を別の通貨に交換すること。EUR/USD 1.0850 は 1 ユーロで 1.0850 米ドルに換えられるという意味です。", "한 통화를 다른 통화로 바꾸는 것입니다. EUR/USD 1.0850은 1유로로 1.0850달러를 바꿀 수 있다는 뜻입니다."], "點差": ["Spread", "スプレッド", "스프레드"], "買價和賣價的差距。一開倉就先付出的成本。": ["The gap between the buy and sell price. It is a cost you pay the moment you open a trade.", "買値と売値の差。建玉した瞬間に支払うコストです。", "매수가와 매도가의 차이입니다. 진입하는 순간 먼저 내는 비용입니다."], "保證金": ["Margin", "証拠金", "증거금"], "開倉時先押著的錢，不是費用，平倉後會退回。": ["Money set aside when you open a trade. It is not a fee and comes back when you close.", "建玉時に預けるお金。手数料ではなく、決済すると戻ります。", "진입할 때 맡겨 두는 돈입니다. 수수료가 아니며 청산하면 돌려받습니다."], "手數": ["Lots", "ロット", "랏"], "下單的數量。1 手是 10 萬單位，這裡從 0.01 手開始練。": ["The size of an order. 1 lot is 100,000 units; here you start with 0.01 lot.", "注文の数量。1 ロットは 10 万通貨で、ここでは 0.01 ロットから練習します。", "주문 수량입니다. 1랏은 10만 단위이며 여기서는 0.01랏부터 연습합니다."], "金鑰（API Key）申請教學": ["How to get an API key", "API キーの取得方法", "API 키 발급 방법"], "新手練習使用內建教學行情，不需要金鑰。要在 HAIYI FX 完整版看即時報價時，才需要申請自己的 Twelve Data 金鑰。": ["Beginner practice uses built-in teaching data and needs no key. You only need your own Twelve Data key to see live quotes in the full HAIYI FX app.", "初心者練習は内蔵の教材相場を使うため、キーは不要です。HAIYI FX 完全版でリアルタイム相場を見るときだけ、自分の Twelve Data キーが必要です。", "초보자 연습은 내장 교육용 시세를 쓰므로 키가 필요 없습니다. HAIYI FX 정식 버전에서 실시간 시세를 볼 때만 본인의 Twelve Data 키가 필요합니다."], "註冊帳號": ["Create an account", "アカウント登録", "계정 만들기"], "前往 Twelve Data 官網，按 Sign up，用 Email 註冊。": ["Go to the Twelve Data website, press Sign up and register with your email.", "Twelve Data 公式サイトで Sign up を押し、メールアドレスで登録します。", "Twelve Data 공식 사이트에서 Sign up을 눌러 이메일로 가입합니다."], "驗證信箱": ["Verify your email", "メール認証", "이메일 인증"], "打開 Twelve Data 寄來的確認信，點信裡的連結完成驗證。": ["Open the confirmation email from Twelve Data and click the link inside to verify.", "Twelve Data から届いた確認メールを開き、リンクを押して認証します。", "Twelve Data에서 온 확인 메일을 열고 링크를 눌러 인증합니다."], "複製金鑰": ["Copy your key", "キーをコピー", "키 복사"], "登入後進入 Dashboard 的 API Keys 頁面，複製自己的金鑰。": ["After signing in, open the API Keys page in the Dashboard and copy your key.", "ログイン後、Dashboard の API Keys ページで自分のキーをコピーします。", "로그인 후 Dashboard의 API Keys 페이지에서 본인 키를 복사합니다."], "貼到完整版": ["Paste it into the full app", "完全版に貼り付け", "정식 버전에 붙여넣기"], "打開 HAIYI FX 完整版，點右上角「設定」→「行情金鑰」，貼上後儲存。": ["Open the full HAIYI FX app, tap Settings (top right) → Market data key, paste it and save.", "HAIYI FX 完全版を開き、右上の「設定」→「相場キー」に貼り付けて保存します。", "HAIYI FX 정식 버전을 열고 오른쪽 위 ‘설정’ → ‘시세 키’에 붙여넣고 저장합니다."], "替金鑰加密碼": ["Lock your key", "キーにパスワードを設定", "키에 비밀번호 설정"], "儲存時可以設定金鑰密碼，之後打開「行情金鑰」要先輸入密碼。": ["When saving you can set a key password; after that, opening Market data key asks for it first.", "保存時にキー用パスワードを設定できます。以後「相場キー」を開くときに入力が必要です。", "저장할 때 키 비밀번호를 설정할 수 있으며, 이후 ‘시세 키’를 열 때 먼저 입력해야 합니다."], "金鑰就像密碼": ["Treat your key like a password.", "キーはパスワードと同じです。", "키는 비밀번호와 같습니다."], "不要傳給別人，也不要貼到社群或群組。錄影或截圖時，請遮住金鑰、信箱和通知。如果外洩，到 Dashboard 重新產生一組。": ["Never send it to anyone or post it in social media or group chats. Hide the key, your email and notifications when recording or taking screenshots. If it leaks, generate a new one in the Dashboard.", "他人に送ったり、SNS やグループに貼ったりしないでください。録画やスクリーンショットではキー・メールアドレス・通知を隠してください。漏れた場合は Dashboard で再発行します。", "다른 사람에게 보내거나 SNS·단체방에 올리지 마세요. 녹화나 캡처할 때는 키, 이메일, 알림을 가리세요. 유출되면 Dashboard에서 새로 발급하세요."], "免費方案有每分鐘和每天的使用次數限制，實際以 Twelve Data 官方方案頁為準。": ["The free plan limits requests per minute and per day; see the official Twelve Data pricing page for current terms.", "無料プランには 1 分ごと・1 日ごとの利用回数制限があります。最新の条件は Twelve Data 公式の料金ページをご確認ください。", "무료 요금제는 분당·일일 요청 횟수 제한이 있으며, 실제 조건은 Twelve Data 공식 요금 페이지를 따릅니다."], "Twelve Data 官網": ["Twelve Data website", "Twelve Data 公式サイト", "Twelve Data 공식 사이트"], "官方註冊步驟": ["Official sign-up guide", "公式の登録手順", "공식 가입 안내"], "官方方案": ["Official plans", "公式プラン", "공식 요금제"], "教學影片準備中": ["Video coming soon", "解説動画は準備中です", "영상 준비 중"], "影片上線後會放在這裡，先照右邊 5 個步驟完成。": ["The video will appear here. For now, follow the 5 steps.", "動画は公開後ここに表示されます。まずは 5 つの手順で進めてください。", "영상이 공개되면 여기에 표시됩니다. 우선 5단계를 따라 하세요."], "看教學影片": ["Watch the video", "動画を見る", "영상 보기"], "基礎完成後，進入進階教學": ["Done with the basics? Move on to the advanced lessons.", "基礎が終わったら上級レッスンへ", "기초를 마쳤다면 고급 레슨으로"], "停損、復盤、K 線、均線、布林通道和回測，每一題都能實際操作。": ["Stop-losses, trade review, candles, moving averages, Bollinger Bands and backtesting, all hands-on.", "損切り・振り返り・ローソク足・移動平均・ボリンジャーバンド・バックテストを、すべて実際に操作できます。", "손절, 복기, 캔들, 이동평균, 볼린저 밴드, 백테스트를 모두 직접 해 볼 수 있습니다."], "前往進階教學": ["Go to advanced lessons", "上級レッスンへ", "고급 레슨으로"], "← 回基礎教學": ["← Back to basics", "← 基礎レッスンへ戻る", "← 기초 레슨으로"], "停損、看圖與回測": ["Stop-losses, charts and backtesting", "損切り・チャート・バックテスト", "손절, 차트, 백테스트"], "先決定最多虧多少，再學看 K 線、均線、布林通道，最後用回測檢查規則。建議先完成基礎教學。": ["Decide your maximum loss first, then learn candles, moving averages and Bollinger Bands, and finally test a rule with a backtest. Finishing the basics first is recommended.", "まず最大損失を決め、次にローソク足・移動平均・ボリンジャーバンドを学び、最後にバックテストでルールを確かめます。先に基礎レッスンを終えることをおすすめします。", "먼저 최대 손실을 정하고, 캔들·이동평균·볼린저 밴드를 배운 뒤 백테스트로 규칙을 확인합니다. 기초 레슨을 먼저 마치길 권합니다."], "基礎 {n}": ["Basics {n}", "基礎 {n}", "기초 {n}"], "進階 {n}": ["Advanced {n}", "上級 {n}", "고급 {n}"], "回進階教學": ["Back to advanced", "上級レッスンへ戻る", "고급 레슨으로"], "開始基礎教學": ["Start the basics", "基礎レッスンを始める", "기초 레슨 시작"], "進階教學｜HAIYI FX": ["Advanced lessons | HAIYI FX", "上級レッスン｜HAIYI FX", "고급 레슨 | HAIYI FX"]});
+Object.assign(I18N,{"下一課":["Next lesson","次の講座へ","다음 강좌"],"課程目錄": ["Courses", "講座一覧", "강좌 목록"], "看完 IG 課程，馬上練同一課": ["Watched the IG lesson? Practise the same one now", "IG の講座を見たら、同じ内容をすぐ練習", "IG 강좌를 봤다면 같은 내용을 바로 연습"], "每一課都和 HAIYI FX 的 IG 課程同名。選你剛看的那一課，一步一步操作一次，約 3 分鐘。全部使用虛擬資金，不影響任何真實帳戶。": ["Every lesson has the same name as a HAIYI FX Instagram lesson. Pick the one you just saw and walk through it step by step in about 3 minutes. Everything uses virtual money and never touches a real account.", "どの講座も HAIYI FX の Instagram 講座と同じ名前です。見たばかりの講座を選び、約 3 分で一歩ずつ操作します。すべて仮想資金で、実際の口座には影響しません。", "모든 강좌는 HAIYI FX 인스타그램 강좌와 이름이 같습니다. 방금 본 강좌를 골라 약 3분 동안 한 단계씩 해 보세요. 모두 가상 자금이며 실제 계좌에 영향이 없습니다."], "略過教學，逛 HAIYI 學院": ["Skip and browse HAIYI Academy", "スキップして HAIYI 学院へ", "건너뛰고 HAIYI 아카데미 둘러보기"], "IG 貼文寫的是哪一課，就點哪一課。不知道從哪開始，就從風險課 1 開始。": ["Tap the lesson named in the Instagram post. Not sure where to start? Start with Risk 1.", "Instagram の投稿に書かれた講座を選んでください。迷ったらリスク講座 1 から。", "인스타그램 게시물에 적힌 강좌를 누르세요. 어디서 시작할지 모르겠다면 리스크 강좌 1부터."], "先看懂四個名詞": ["Four terms to know first", "まず知っておきたい 4 つの用語", "먼저 알아 둘 네 가지 용어"], "外匯、點差、保證金、手數。練習時看不懂，可以回來這裡查。": ["Forex, spread, margin and lots. Come back here whenever a lesson uses a word you don't know.", "FX・スプレッド・証拠金・ロット。練習中にわからない言葉があれば、ここに戻って確認できます。", "외환, 스프레드, 증거금, 랏. 연습 중 모르는 말이 나오면 여기서 확인하세요."], "新手練習不需要金鑰": ["Not needed for beginner practice", "初心者練習ではキーは不要", "초보자 연습에는 키가 필요 없음"], "HAIYI FX 完整版目前是邀請制：要先用 Google 登入、填寫基本資料、同意條款，再輸入邀請碼。沒有邀請碼的話，先用這裡的新手練習就可以。": ["The full HAIYI FX app is invite-only for now: sign in with Google, fill in your basic details, accept the terms, then enter an invite code. Without a code, keep using this beginner practice.", "HAIYI FX 完全版は現在招待制です。Google でログインし、基本情報を入力して規約に同意した後、招待コードを入力します。招待コードがない場合は、この初心者練習をお使いください。", "HAIYI FX 정식 버전은 현재 초대제입니다. Google로 로그인하고 기본 정보를 입력한 뒤 약관에 동의하고 초대 코드를 입력합니다. 초대 코드가 없다면 이 초보자 연습을 이용하세요."], "登入 HAIYI FX 完整版後，點右上角「設定」→「行情金鑰」，貼上後儲存。": ["After signing in to the full HAIYI FX app, tap Settings (top right) → Market data key, paste it and save.", "HAIYI FX 完全版にログインしたら、右上の「設定」→「相場キー」に貼り付けて保存します。", "HAIYI FX 정식 버전에 로그인한 뒤 오른쪽 위 ‘설정’ → ‘시세 키’에 붙여넣고 저장합니다."], "本網站使用 Google Analytics 統計瀏覽次數和使用的頁面，用來改善教學內容；不會收集姓名或 Email。練習紀錄只存在你的裝置。": ["This site uses Google Analytics to count visits and the pages used, to improve the lessons; it does not collect your name or email. Your practice record stays on your device.", "本サイトは教材改善のため Google Analytics で閲覧数と利用ページを集計しています。氏名やメールアドレスは収集しません。練習記録はお使いの端末にのみ保存されます。", "이 사이트는 교육 내용 개선을 위해 Google Analytics로 방문 수와 이용 페이지를 집계하며, 이름이나 이메일은 수집하지 않습니다. 연습 기록은 사용자 기기에만 저장됩니다."], "開始練習": ["Start practice", "練習を始める", "연습 시작"], "看全部課程": ["See all lessons", "すべての講座を見る", "전체 강좌 보기"], "你點的練習目前還沒有內容。可以先回學院閱讀筆記，或從課程目錄挑一課。": ["This practice isn't ready yet. Read the notes in the Academy, or pick a lesson from the course list.", "この練習はまだ準備中です。学院でノートを読むか、講座一覧から選んでください。", "이 연습은 아직 준비 중입니다. 아카데미에서 노트를 읽거나 강좌 목록에서 골라 보세요."], "風險課": ["Risk", "リスク講座", "리스크 강좌"], "K 線課": ["Candles", "ローソク足講座", "캔들 강좌"], "工具課": ["Tools", "ツール講座", "도구 강좌"], "風險課 {n}": ["Risk {n}", "リスク講座 {n}", "리스크 강좌 {n}"], "K 線課 {n}": ["Candles {n}", "ローソク足講座 {n}", "캔들 강좌 {n}"], "工具課 {n}": ["Tools {n}", "ツール講座 {n}", "도구 강좌 {n}"], "{n} 課": ["{n} lessons", "{n} 講", "{n}강"], "看課程目錄": ["See the course list", "講座一覧を見る", "강좌 목록 보기"], "第一次來？從{c}開始": ["New here? Start with {c}", "はじめての方は {c} から", "처음이라면 {c}부터"], "接著練：{c}": ["Continue: {c}", "続き：{c}", "이어서: {c}"], "回課程目錄": ["Back to courses", "講座一覧へ戻る", "강좌 목록으로"], "第一次來？從這一課開始": ["New here? Start with this lesson", "はじめての方はこの講座から", "처음이라면 이 강좌부터"], "虛擬資金": ["Virtual money", "仮想資金", "가상 자금"]});
 /* ================= 情境資料 ================= */
 let SC=[];
 const OLD_LABS={forex:'spread-margin',candle:'candle',bb:'bollinger',ma:'ma-cross',backtest:'backtest',draw:'',history:'',quotes:''};  // 舊進階工具深連結 → 新練習題
-const BASIC_IDS=['spread-margin'];                 // 基礎教學；其餘都是進階教學
 const KEY_VIDEO='';                                // 金鑰申請影片網址，上線後填入
-const isBasic=s=>BASIC_IDS.includes(s.id);
-const grp=s=>SC.filter(x=>isBasic(x)===isBasic(s));
-const lessonNo=s=>t(isBasic(s)?'基礎 {n}':'進階 {n}',{n:grp(s).indexOf(s)+1});
+// 課程分組：scenarios.json 每題的 course；順序＝IG 課程編號。IG 短網址 index.html?c=risk1
+const COURSES=[['risk','風險課'],['kline','K 線課'],['tool','工具課']];
+const COURSE_NO={risk:'風險課 {n}',kline:'K 線課 {n}',tool:'工具課 {n}'};
+const crs=s=>COURSE_NO[s.course]?s.course:'risk';
+const grp=s=>SC.filter(x=>crs(x)===crs(s));
+const codeOf=s=>crs(s)+(grp(s).indexOf(s)+1);
+const lessonNo=s=>t(COURSE_NO[crs(s)],{n:grp(s).indexOf(s)+1});
+const INTRO_KEY='haiyi_intro_seen';
+const introSeen=()=>{try{return !!localStorage.getItem(INTRO_KEY)}catch(_){return true}};
+const markIntro=()=>{try{localStorage.setItem(INTRO_KEY,'1')}catch(_){}};
 
 /* ================= 首頁 ================= */
-const STEP_LEARN=['學會：點差是成本、保證金是押金','學會：先決定最多虧多少，再算停損價','學會：看虧損有沒有在計畫內','學會：開盤、最高、最低、收盤怎麼看','學會：均線交叉為什麼總是比較晚','學會：通道寬度代表波動大小','學會：回測結果只代表那一段行情'];
 let freePair='EUR/USD';
 function renderHome(){
   const done=loadDone();
-  const card=(s,i)=>{const ok=!!done[s.id];return`<article class="stepCard${ok?' done':''}"><div class="no">${ok?svg(IC.check):i+1}</div>${ok?`<span class="doneTag">${esc(t('已完成'))}</span>`:''}
-    <h3>${esc(tx(s.title))}</h3><p>${esc(t(STEP_LEARN[s.step-1]||''))}</p><div class="meta"><span>${esc(s.pair)}</span><span>${esc(t('約 3 分鐘'))}</span></div>
-    <a class="btn${ok?'':' pri'}" href="#lab=${encodeURIComponent(s.id)}">${esc(t(ok?'再練一次':'開始'))}</a></article>`};
-  const basic=SC.filter(isBasic),adv=SC.filter(s=>!isBasic(s));
-  $('#stepCards').innerHTML=basic.map(card).join('');
-  $('#moreCards').innerHTML=adv.map(card).join('');
-  const next=basic.find(s=>!done[s.id]);const c=$('#ctaStart');
-  if(next){c.textContent=t('開始基礎教學');c.href='#lab='+next.id}else{c.textContent=t('前往進階教學');c.href='#adv'}
+  const card=s=>{const ok=!!done[s.id];return`<article class="stepCard${ok?' done':''}"><div class="cTop"><span class="code">${esc(lessonNo(s))}</span>${ok?`<span class="doneTag">${svg(IC.check)}${esc(t('已完成'))}</span>`:''}</div>
+    <h3>${esc(tx(s.title))}</h3><p>${esc(tx(s.learn)||'')}</p><div class="meta"><span>${esc(s.pair)}</span><span>${esc(t('約 3 分鐘'))}</span></div>
+    <a class="btn${ok?'':' pri'}" href="#lab=${encodeURIComponent(s.id)}">${esc(t(ok?'再練一次':'開始練習'))}</a></article>`};
+  $('#courseList').innerHTML=COURSES.map(([k,n])=>{const l=SC.filter(s=>crs(s)===k);return l.length?`<div class="course" data-c="${k}"><h3>${esc(t(n))}<small>${esc(t('{n} 課',{n:l.length}))}</small></h3><div class="steps">${l.map(card).join('')}</div></div>`:''}).join('');
+  const next=SC.find(s=>!done[s.id]),c=$('#ctaStart');
+  if(!next){c.textContent=t('看課程目錄');c.href='#courses'}
+  else{c.textContent=next===SC[0]?t('第一次來？從{c}開始',{c:lessonNo(next)}):t('接著練：{c}',{c:lessonNo(next)});c.href='#lab='+encodeURIComponent(next.id)}
   $('#keyVideo').innerHTML=KEY_VIDEO?`<a class="btn pri" href="${esc(KEY_VIDEO)}" target="_blank" rel="noopener noreferrer">${esc(t('看教學影片'))}</a>`
     :`<div><div class="play"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 7l8 5-8 5z"/></svg></div><b>${esc(t('教學影片準備中'))}</b><p>${esc(t('影片上線後會放在這裡，先照右邊 5 個步驟完成。'))}</p></div>`;
   $('#freePairs').innerHTML=Object.keys(PAIRS).map(p=>`<button class="chip" type="button" data-p="${p}" aria-pressed="${p===freePair}">${p}</button>`).join('');
@@ -1003,7 +1018,7 @@ function finish(){
   $('#endRecap').textContent=tx(sc.recap);
   const back=safeBack(),note='./learn.html#/note/'+encodeURIComponent(sc.note||'');
   const en=$('#endNote');en.href=back||note;
-  const i=SC.indexOf(sc),nx=SC[i+1],b=$('#endNext');b.textContent=t(nx?'下一題':isBasic(sc)?'回首頁':'回進階教學');b.href=nx?'#lab='+nx.id:isBasic(sc)?'#':'#adv';
+  const i=SC.indexOf(sc),nx=SC[i+1],b=$('#endNext');b.textContent=t(nx?'下一課':'回課程目錄');b.href=nx?'#lab='+nx.id:'#courses';
   b.onclick=()=>$('#endDlg').close();en.onclick=()=>$('#endDlg').close();
   setTimeout(()=>$('#endDlg').showModal(),500);
 }
@@ -1011,27 +1026,42 @@ $('#endRetry').onclick=()=>{$('#endDlg').close();startLesson(R.sc)};
 function safeBack(){const b=new URLSearchParams(location.hash.slice(1)).get('back');if(!b)return null;try{const u=new URL(b,location.href);return u.origin===location.origin&&/\/(learn|index)\.html$/.test(u.pathname)?u.href:null}catch(_){return null}}
 
 /* ================= 路由 ================= */
-function showHome(view){stopAll();const adv=view==='adv';$('#home').dataset.view=adv?'adv':'basic';$('#home').hidden=false;$('#sim').hidden=true;$('#guide').hidden=true;document.title=adv?t('進階教學｜HAIYI FX'):'HAIYI FX｜'+t('新手練習');renderHome();scrollTo(0,0)}
-function stopAll(){if(R){stopPlay()}const d=$('#endDlg');if(d.open)d.close()}
+function showHome(){stopAll();$('#home').hidden=false;$('#sim').hidden=true;$('#guide').hidden=true;document.title='HAIYI FX｜'+t('新手練習');renderHome();scrollTo(0,0)}
+function stopAll(){if(R){stopPlay()}for(const id of ['#endDlg','#introDlg']){const d=$(id);if(d.open)d.close()}}
 function openSim(){$('#home').hidden=true;$('#sim').hidden=false;$('#ohlc').hidden=true;scrollTo(0,0);['#slIn','#tpIn','#riskIn'].forEach(i=>$(i).value='');['#tip-lots','#tip-sl','#tip-tp','#tip-risk'].forEach(i=>$(i).hidden=true);$('#err').textContent='';
   $('#btnSpeed').textContent='1x';$('#btnSpeed').setAttribute('aria-pressed','false');playBtn();updTicket();render();requestAnimationFrame(draw)}
 function startLesson(sc){stopAll();newRun('lesson',sc);$('#modeTag').textContent=t('教學模式｜虛擬資金');$('#simTitle').textContent=lessonNo(sc)+'・'+tx(sc.title);document.title=tx(sc.title)+'｜HAIYI FX';openSim();gShow()}
 function startFree(p){stopAll();newRun('free',PAIRS[p]?p:'EUR/USD');$('#modeTag').textContent=t('自由練習｜虛擬資金');$('#simTitle').textContent=t('自由練習')+'・'+R.pair;document.title=t('自由練習')+'｜HAIYI FX';$('#guide').hidden=true;openSim()}
+// IG 入口卡：你剛看完哪一課 → 開始練習／略過去學院
+let introSc=null,introIG=false;
+function showIntro(sc,fromIG){introSc=sc;introIG=fromIG;markIntro();
+  $('#inFrom').textContent=t(fromIG?'你剛看完 IG 的':'第一次來？從這一課開始');
+  $('#inTitle').textContent=lessonNo(sc)+'・'+tx(sc.title);$('#inLearn').textContent=tx(sc.learn)||'';
+  $('#inMeta').innerHTML=[sc.pair,t('約 3 分鐘'),t('虛擬資金')].map(x=>`<span>${esc(x)}</span>`).join('');
+  $('#inStart').href='#lab='+encodeURIComponent(sc.id);const d=$('#introDlg');if(!d.open)d.showModal()}
+$('#introDlg').addEventListener('click',e=>{if(e.target.closest('a'))$('#introDlg').close()});
+$('#introDlg').addEventListener('close',()=>{introSc=null});
+$('#inList').onclick=()=>{$('#introDlg').close();$('#courses').scrollIntoView({block:'start'})};
 function route(){
-  const h=new URLSearchParams(location.hash.slice(1));
+  const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));
+  const code=(h.get('c')||q.get('c')||'').trim().toLowerCase();
+  if(code){history.replaceState(null,'',location.pathname);showHome();
+    const sc=SC.find(s=>codeOf(s)===code||s.id===code);return sc?showIntro(sc,true):$('#missDlg').showModal()}
   if(h.has('lab')){const id=h.get('lab'),sc=SC.find(s=>s.id===id);
     if(sc)return startLesson(sc);
-    if(id in OLD_LABS){const to=OLD_LABS[id];return location.replace(to&&SC.some(s=>s.id===to)?'#lab='+to:'#adv')}   // 舊版深連結
+    if(id in OLD_LABS){const to=OLD_LABS[id];return location.replace(to&&SC.some(s=>s.id===to)?'#lab='+to:'#courses')}   // 舊版深連結
     showHome();return $('#missDlg').showModal()}
   if(h.has('free'))return startFree(h.get('free')||'EUR/USD');
-  showHome(h.has('adv')?'adv':'basic');
+  showHome();
+  if(h.has('courses')||h.has('adv'))requestAnimationFrame(()=>$('#courses').scrollIntoView({block:'start'}));
+  else if(SC.length&&!introSeen()&&!Object.keys(loadDone()).length)showIntro(SC[0],false);   // 第一次來：直接邀請開始第一課，也可以略過
 }
-$('#btnExit').onclick=()=>{const b=R&&R.sc?safeBack():null;if(b)location.href=b;else location.hash=R&&R.sc&&!isBasic(R.sc)?'adv':''};
+$('#btnExit').onclick=()=>{const b=R&&R.sc?safeBack():null;if(b)location.href=b;else location.hash=R&&R.sc?'courses':''};
 $('#btnRestart').onclick=()=>{if(R.sc)startLesson(R.sc);else startFree(R.pair)};
 $('#missDlg').addEventListener('click',e=>{if(e.target.closest('a'))$('#missDlg').close()});
 window.addEventListener('hashchange',route);
 $('#lang').innerHTML=LANGS.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');$('#lang').value=L;
-$('#lang').onchange=()=>{L=$('#lang').value;try{localStorage.setItem(LKEY,L)}catch(_){}applyI18n();if($('#sim').hidden)renderHome();else{const st=R&&R.sc;if(st){$('#simTitle').textContent=lessonNo(st)+'・'+tx(st.title);$('#modeTag').textContent=t('教學模式｜虛擬資金')}else{$('#modeTag').textContent=t('自由練習｜虛擬資金');$('#simTitle').textContent=t('自由練習')+'・'+R.pair}updTicket();render();playBtn();if(curStep())gShow()}};
+$('#lang').onchange=()=>{L=$('#lang').value;try{localStorage.setItem(LKEY,L)}catch(_){}applyI18n();if(introSc)showIntro(introSc,introIG);if($('#sim').hidden)renderHome();else{const st=R&&R.sc;if(st){$('#simTitle').textContent=lessonNo(st)+'・'+tx(st.title);$('#modeTag').textContent=t('教學模式｜虛擬資金')}else{$('#modeTag').textContent=t('自由練習｜虛擬資金');$('#simTitle').textContent=t('自由練習')+'・'+R.pair}updTicket();render();playBtn();if(curStep())gShow()}};
 applyI18n();playBtn();
 fetch('./scenarios.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{SC=Array.isArray(d)?d:[];route()}).catch(()=>{SC=[];route()});
 </script>
