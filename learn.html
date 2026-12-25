@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HAIYI 學院｜外匯與黃金練習筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="description" content="依商品、主題、程度篩選外匯與黃金教學筆記、影片與復盤。僅供教育用途。">
 <!-- 「開始練習」連到 FX App 教學模式（index.html?lesson=<id>）。App 換網址時只改這一行 -->
 <!-- 「開始練習」連到新手練習的教學模式（#lab=情境 id）；data-ready 為 0 時按鈕不顯示 -->
@@ -219,6 +221,84 @@ body.isNote footer.ft span{display:none}
 .practice .igc{margin:0 0 6px;display:flex;width:max-content}
 footer.ft .ga{display:block;margin-top:6px;color:var(--dim);font-size:12px}
 footer.ft .wrap{flex-wrap:wrap}
+
+/* ===== 設計系統 v3（與新手練習同一套 tokens） ===== */
+:root{--bg-canvas:#060913;--bg-surface-1:#0B1221;--bg-surface-2:#121C30;--bg-surface-3:#192640;
+  --text-primary:#F4F8FF;--text-secondary:#B8C5D9;--text-muted:#7E91AD;--text-on-brand:#04101B;
+  --border-subtle:rgba(148,163,184,.14);--border-default:rgba(148,163,184,.26);--border-focus:#00C7E6;
+  --brand-cyan:#00C7E6;--brand-violet:#A23BFF;--brand-gradient:linear-gradient(90deg,#00C7E6 0%,#A23BFF 100%);
+  --brand-cyan-bg:rgba(0,199,230,.14);--brand-violet-bg:rgba(162,59,255,.14);
+  --radius-xs:6px;--radius-sm:10px;--radius-md:14px;--radius-lg:18px;--radius-pill:999px;
+  --safe-bottom:calc(92px + env(safe-area-inset-bottom,0px));
+  --font-sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Hiragino Sans","Malgun Gothic","Segoe UI",sans-serif;
+  --bg:var(--bg-canvas);--panel:var(--bg-surface-1);--panel2:var(--bg-surface-2);--line:var(--border-subtle);--line2:var(--border-default);
+  --tx:var(--text-primary);--mut:var(--text-secondary);--dim:var(--text-muted);--cy:var(--brand-cyan);--vi:var(--brand-violet);--cyS:var(--brand-cyan-bg);--viS:var(--brand-violet-bg)}
+body{font-family:var(--font-sans);font-size:15px;overflow-x:clip}
+:focus-visible{outline-color:var(--border-focus)}
+.wrap{width:min(1160px,calc(100% - 32px))}
+.top{background:rgba(6,9,19,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.top .wrap{height:64px}
+.brand{font-weight:800;font-size:17px;letter-spacing:.06em}
+.nav{color:var(--text-secondary)}.nav a:hover{color:var(--text-primary)}
+.lang>button{border-color:var(--border-default);background:var(--bg-surface-2);border-radius:var(--radius-sm)}
+.lang ul{background:var(--bg-surface-2);border-color:var(--border-default);border-radius:var(--radius-sm)}
+.lang li button{min-height:44px}
+h1.pt{font-size:40px;font-weight:700;letter-spacing:0}
+.search{height:48px;border-radius:var(--radius-sm);background:var(--bg-surface-3);border-color:var(--border-default)}
+.search:focus-within{border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(0,199,230,.28)}
+.fPanel{border-color:var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-1)}
+.chip{border-radius:var(--radius-pill);border-color:var(--border-default);color:var(--text-secondary);padding:0 14px}
+.chip[aria-pressed="true"]{border-color:var(--brand-cyan);background:var(--brand-cyan-bg);color:var(--text-primary)}
+.tab[aria-selected="true"]{color:var(--text-primary)}.tab[aria-selected="true"]::after{background:var(--brand-cyan)}
+.tab{min-height:44px}
+.rBar .cnt,.sorts button{color:var(--text-secondary)}
+.sorts button[aria-pressed="true"]{color:var(--brand-cyan)}
+.card{border-color:var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-1);transition:border-color .15s,background-color .15s}
+.card:hover{border-color:rgba(0,199,230,.5);background:var(--bg-surface-2)}
+.card h2{font-weight:600;font-size:17px}
+.card .sm,.card .tg{color:var(--text-secondary)}
+.th{border-color:var(--border-subtle);border-radius:var(--radius-sm)}
+.lv{border-radius:var(--radius-pill);border-color:rgba(0,199,230,.35);background:var(--brand-cyan-bg);color:var(--brand-cyan);font-size:13px;font-weight:700;height:28px}
+.lv.adv{border-color:rgba(162,59,255,.4);background:var(--brand-violet-bg);color:#C78BFF}
+.igc{height:24px;padding:0 10px;background:var(--brand-cyan-bg);color:var(--brand-cyan);font-weight:700}
+.pager button{border-radius:var(--radius-sm);min-width:44px;height:44px}
+.empty{border-color:var(--border-default);border-radius:var(--radius-md)}
+.sheet{background:var(--bg-surface-2);border-color:var(--border-subtle);border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.sheet .sGo{background:var(--brand-gradient);color:var(--text-on-brand);border-radius:var(--radius-sm)}
+.sheet .sClr{border-color:var(--border-default);border-radius:var(--radius-sm)}
+.sheetBg{background:rgba(6,9,19,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.art{max-width:760px}
+.art h1{font-size:36px;font-weight:700}
+.info{color:var(--text-secondary);border-color:var(--border-subtle)}.info span{border-color:var(--border-default)}
+.art .lead,.art .bd p,.art .bd li{font-size:16px;line-height:1.75;color:var(--text-secondary)}
+.art .lead{color:var(--text-primary)}
+.art .bd h2{font-size:22px;font-weight:700;color:var(--text-primary)}
+.tip{background:var(--bg-surface-2);border-color:var(--border-subtle);border-left-color:var(--brand-cyan);border-radius:var(--radius-sm)}
+.tip p,.art .bd .tip p{color:var(--text-secondary)}
+.vid{border-radius:var(--radius-md)}
+.practice{border-radius:var(--radius-md);background:linear-gradient(var(--bg-surface-1),var(--bg-surface-1)) padding-box,var(--brand-gradient) border-box}
+.btnP{min-height:48px;height:auto;border-radius:var(--radius-sm);background:var(--brand-gradient);color:var(--text-on-brand);font-weight:600;font-size:15px}
+.btnP:active{transform:scale(.98);filter:brightness(.92)}
+.rc{border-color:var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-1)}
+.disc{color:var(--text-muted);border-color:var(--border-subtle)}
+footer.ft{border-color:var(--border-subtle);color:var(--text-muted);padding-bottom:var(--safe-bottom)}
+footer.ft .ga{color:var(--text-muted)}
+.pBar{display:none}
+@media (max-width:820px),(max-height:480px){
+  .top .wrap{height:56px}
+  h1.pt{font-size:28px}
+  .art h1{font-size:26px}
+  .card h2{font-size:15px}
+  .lv{height:22px;font-size:11px}
+}
+@media (max-width:820px) and (min-height:481px){
+  body.isNote{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .pBar{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(11,18,33,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--border-subtle)}
+  .pBar .igc{flex:none;margin:0}
+  .pBar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:var(--radius-sm);background:var(--brand-gradient);color:var(--text-on-brand);font-weight:600;font-size:15px}
+  .pBar a svg{width:16px;height:16px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 <!-- Google Analytics（GA4）--><script async src="https://www.googletagmanager.com/gtag/js?id=G-PM9G35890R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-PM9G35890R");</script>
 </head>
@@ -264,6 +344,7 @@ footer.ft .wrap{flex-wrap:wrap}
 'use strict';
 /* ================= 語言（繁中／English／日本語／한국어）：與 FX App 同結構，key 為繁中，值為 [en, ja, ko] ================= */
 const I18N={
+'開始這一課的練習':['Practise this lesson','この講座を練習する','이 강좌 연습하기'],
 '風險課 {n}':['Risk {n}','リスク講座 {n}','리스크 강좌 {n}'],'K 線課 {n}':['Candles {n}','ローソク足講座 {n}','캔들 강좌 {n}'],'工具課 {n}':['Tools {n}','ツール講座 {n}','도구 강좌 {n}'],
 '本網站使用 Google Analytics 統計瀏覽次數和使用的頁面，用來改善教學內容；不會收集姓名或 Email。':['This site uses Google Analytics to count visits and the pages used, to improve the lessons; it does not collect your name or email.','本サイトは教材改善のため Google Analytics で閲覧数と利用ページを集計しています。氏名やメールアドレスは収集しません。','이 사이트는 교육 내용 개선을 위해 Google Analytics로 방문 수와 이용 페이지를 집계하며, 이름이나 이메일은 수집하지 않습니다.'],
 '學院':['Academy','アカデミー','아카데미'],
@@ -485,6 +566,7 @@ ${n.video?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/
 <div class="bd">${body.map(blk).join('')}</div>${practice}
 <p class="disc">${esc(t('本站內容為教學與復盤用途，範例行情為教學合成資料或過去行情，不構成任何投資建議，也不預測未來價格。'))}</p>
 ${rel.length?`<section class="rel"><h2>${esc(t('相關筆記'))}</h2><div class="relG">${rel.map(x=>`<a class="rc" href="${esc(noteHref(x))}">${thumb(x)}<div><b>${esc(loc(x,'title'))}</b><small>${esc(t(x.topic))} ・ ${esc(t('閱讀約 {n} 分鐘',{n:x.readMin||1}))}</small></div></a>`).join('')}</div></section>`:''}</article>`;
+  if(practice){const pb=document.createElement('div');pb.className='pBar';pb.innerHTML=`${CODE[n.lesson]?`<span class="igc">${esc(CODE[n.lesson])}</span>`:''}<a href="${esc(APP+'#lab='+encodeURIComponent(n.lesson)+'&lang='+L+'&back='+encodeURIComponent(back))}">${SVG(IC.play)}${esc(t('開始這一課的練習'))}</a>`;v.appendChild(pb)}
   document.title=loc(n,'title')+'｜'+t('HAIYI 學院');
 }
 

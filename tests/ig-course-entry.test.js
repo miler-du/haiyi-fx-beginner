@@ -27,7 +27,7 @@ async function drive(p){const steps=await p.evaluate(()=>R.sc.steps.map(s=>s.wai
  // 1. 第一次進站：自動出現入口卡（風險課 1），可略過到學院
  for(const size of ['portrait','landscape','desktop']){const c=await ctx(b,size,'zh-TW',false);const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
    await p.goto(B+'index.html');await p.waitForTimeout(900);
-   const st=await p.evaluate(()=>({open:$('#introDlg').open,title:$('#inTitle').textContent,start:$('#inStart').getAttribute('href'),skip:$('#inSkip').getAttribute('href')}));
+   const st=await p.evaluate(()=>({open:$('#introDlg').open,title:$('#inCode').textContent+'・'+$('#inTitle').textContent,start:$('#inStart').getAttribute('href'),skip:$('#inSkip').getAttribute('href')}));
    ok(size+' 第一次進站出現入口卡',st.open&&st.title.startsWith('風險課 1'),st.title);ok(size+' 入口卡開始→風險課 1',st.start==='#lab=risk-stop');ok(size+' 略過→學院',st.skip==='./learn.html');
    await p.screenshot({path:OUT+`first-${size}.png`});
    await p.click('#inList');await p.waitForTimeout(400);ok(size+' 看全部課程關掉入口卡',!(await p.evaluate(()=>$('#introDlg').open)));

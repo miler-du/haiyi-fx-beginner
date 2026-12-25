@@ -3,278 +3,377 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070b18">
+<meta name="theme-color" content="#060913">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>HAIYI FX｜新手練習</title>
 <meta name="description" content="用虛擬資金，一步一步學會點差、保證金和停損。">
 <style>
+/* HAIYI FX 新手練習｜設計系統 v3（冷靜精密的暗色訓練場） */
 :root{
-  --bg:#070b18;--panel:#0c1326;--panel2:#111a33;--line:#1e2a4c;--line2:#2c3b63;
-  --tx:#e8ecf8;--mut:#9aa8c8;--dim:#6b7899;
-  --cy:#00C7E6;--vi:#A23BFF;--cyBg:rgba(0,199,230,.12);--viBg:rgba(162,59,255,.14);
-  --up:#26a69a;--dn:#ef5350;--warn:#f2c14e;--err:#ff7b7b;
-  --buy:#2f7de1;--sell:#e0473f;
-  --r:14px;--safeB:env(safe-area-inset-bottom,0px)
+  --bg-canvas:#060913;--bg-surface-1:#0B1221;--bg-surface-2:#121C30;--bg-surface-3:#192640;--bg-overlay:rgba(6,9,19,.78);
+  --text-primary:#F4F8FF;--text-secondary:#B8C5D9;--text-muted:#7E91AD;--text-on-brand:#04101B;
+  --border-subtle:rgba(148,163,184,.14);--border-default:rgba(148,163,184,.26);--border-focus:#00C7E6;
+  --brand-cyan:#00C7E6;--brand-violet:#A23BFF;--brand-gradient:linear-gradient(90deg,#00C7E6 0%,#A23BFF 100%);
+  --brand-cyan-bg:rgba(0,199,230,.14);--brand-violet-bg:rgba(162,59,255,.14);
+  --candle-up:#26a69a;--candle-down:#ef5350;
+  --status-success:#26a69a;--status-success-bg:rgba(38,166,154,.12);
+  --status-warning:#F59E0B;--status-warning-bg:rgba(245,158,11,.10);--status-warning-border:rgba(245,158,11,.40);
+  --status-danger:#ef5350;--status-danger-bg:rgba(239,83,80,.12);
+  --font-sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Hiragino Sans","Malgun Gothic","Segoe UI",sans-serif;
+  --text-h1:28px;--text-h2:20px;--text-h3:16px;--text-body:14px;--text-input:16px;--text-num-lg:18px;--text-num-sm:13px;--text-micro:12px;
+  --radius-xs:6px;--radius-sm:10px;--radius-md:14px;--radius-lg:18px;--radius-pill:999px;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
+  --safe-bottom:calc(92px + env(safe-area-inset-bottom,0px));--safeB:env(safe-area-inset-bottom,0px);
+  --shadow-modal:0 20px 48px rgba(2,5,14,.72);--shadow-focus:0 0 0 3px rgba(0,199,230,.28);
+  --gutter:16px;
+  /* 舊名稱對照（練習引擎沿用） */
+  --cy:var(--brand-cyan);--vi:var(--brand-violet);--up:var(--candle-up);--dn:var(--candle-down);--warn:var(--status-warning);--err:var(--status-danger);
 }
+@media (min-width:821px){:root{--text-h1:40px;--text-h2:26px;--text-body:15px}}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Hiragino Sans","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
-a{color:var(--cy)}
+html{scroll-padding-top:72px}
+body{background:var(--bg-canvas);color:var(--text-primary);font:400 var(--text-body)/1.6 var(--font-sans);-webkit-text-size-adjust:100%;overflow-x:clip}
+a{color:var(--brand-cyan)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
 .ic{width:20px;height:20px;flex:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.num,.qBox b,.acct b,.sumGrid b,.res b,.kv span:last-child,.pos .pl,.tbl td,.inRow input,.lotIn,.sideBtn .px{font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--gutter)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-/* ---------- 頂部 ---------- */
-.top{border-bottom:1px solid var(--line);background:rgba(7,11,24,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
-.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
-.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font-weight:800;letter-spacing:.06em;margin-right:auto}
-.brand small{font-weight:600;color:var(--mut);letter-spacing:0;margin-left:4px}
+[hidden]{display:none!important}
+
+/* ---------- 頂部導覽 ---------- */
+.top{border-bottom:1px solid var(--border-subtle);background:rgba(6,9,19,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+.top{position:sticky}.top .wrap{position:relative;display:flex;align-items:center;gap:8px;min-height:56px}
+.brand{white-space:nowrap;display:flex;align-items:center;min-height:44px;color:var(--text-primary);text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.06em;margin-right:auto}
+.brand small{display:none}
 .nav{display:flex;align-items:center;gap:4px}
-.nav a{white-space:nowrap;color:var(--mut);text-decoration:none;padding:10px 10px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
-.nav a:hover{color:var(--tx);background:var(--panel2)}
-.langSel{min-height:44px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:0 10px;font-size:16px}
-/* ---------- 首頁 ---------- */
-.hero{padding:44px 0 26px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
-.eyebrow{color:var(--cy);font-weight:700;font-size:.9rem;letter-spacing:.08em}
-.hero h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.15;margin:.25em 0 .35em}
-.hero p{color:var(--mut);margin:0 0 22px;max-width:34em}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:700;text-decoration:none;color:var(--tx)}
-.btn.pri{border:0;background:linear-gradient(100deg,var(--cy),#4f8dff 55%,var(--vi));color:#05101f}
-.btn.ghost{background:transparent}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.heroArt{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#0e1834,#0a1124);padding:18px;position:relative;overflow:hidden}
+.nav a{white-space:nowrap;color:var(--text-secondary);text-decoration:none;padding:0 12px;border-radius:var(--radius-sm);min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.nav a:hover{color:var(--text-primary);background:var(--bg-surface-2)}
+.langSel{min-height:44px;background:var(--bg-surface-2);border:1px solid var(--border-default);border-radius:var(--radius-sm);padding:0 10px;font-size:var(--text-input);color:var(--text-primary)}
+.menuBtn{display:none;width:44px;height:44px;border-radius:var(--radius-sm);border:1px solid var(--border-default);background:var(--bg-surface-2);align-items:center;justify-content:center;padding:0}
+.menuBtn svg{width:22px;height:22px}
+@media (max-width:820px){
+  .menuBtn{display:inline-flex}
+  .nav .navLinks{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg-surface-1);border-bottom:1px solid var(--border-subtle);padding:8px var(--gutter) 12px;flex-direction:column;align-items:stretch;gap:2px;box-shadow:var(--shadow-modal)}
+  .nav.open .navLinks{display:flex}
+  .nav .navLinks a{min-height:48px;font-size:16px;color:var(--text-primary)}
+  .langSel{max-width:92px;padding:0 6px}
+}
+.navLinks{display:flex;align-items:center;gap:4px}
+
+/* ---------- 按鈕 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--radius-sm);border:1px solid var(--border-default);background:var(--bg-surface-2);color:var(--text-primary);font-size:14px;font-weight:600;line-height:1.25;text-align:center;text-decoration:none;transition:background-color .12s ease,transform .12s ease,filter .12s ease}
+.btn:active{background:var(--bg-surface-3);transform:scale(.98)}
+.btn.pri{min-height:48px;padding:0 20px;border:0;background:var(--brand-gradient);color:var(--text-on-brand);font-size:15px}
+.btn.pri:active{filter:brightness(.92)}
+.btn.ghost{background:var(--bg-surface-2)}
+.btn.txt{background:none;border:0;color:var(--text-secondary);text-decoration:underline;text-underline-offset:4px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ---------- 開頭區 ---------- */
+.hero{padding-block:24px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:6px;color:var(--brand-cyan);font-weight:600;font-size:13px}
+.eyebrow svg{width:16px;height:16px}
+.hero h1{font-size:var(--text-h1);line-height:1.3;font-weight:700;margin:10px 0 10px;text-wrap:balance}
+.hero p{color:var(--text-secondary);margin:0 0 20px;max-width:34em}
+.ctas{display:grid;gap:10px}
+.ctas .btn{width:100%}
+.heroArt{display:none;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);background:var(--bg-surface-1);padding:20px}
 .heroArt svg{width:100%;height:auto;display:block}
-.sec{padding:22px 0}
-.sec h2{font-size:1.35rem;margin:0 0 4px}
-.sec .sub{color:var(--mut);margin:0 0 16px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stepCard{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:8px;position:relative}
-.stepCard .cTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.stepCard h3{margin:4px 0 0;font-size:1.08rem;line-height:1.35}
-.stepCard p{margin:0;color:var(--mut);font-size:.94rem}
-.stepCard .meta{display:flex;gap:10px;color:var(--dim);font-size:.85rem;margin-top:auto;padding-top:6px}
-.stepCard .btn{margin-top:6px}
-.doneTag{color:var(--cy);font-size:.85rem;font-weight:700;display:flex;gap:4px;align-items:center}
-.freeBox{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.freeBox p{margin:0;color:var(--mut);flex:1 1 260px}
+@media (min-width:821px){
+  .hero{grid-template-columns:minmax(0,3fr) minmax(0,2fr);padding-block:56px 40px;gap:40px}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}.ctas .btn{width:auto}
+  .heroArt{display:block}
+}
+
+/* ---------- 區塊 ---------- */
+.sec{padding-block:32px 0}
+.sec h2{font-size:var(--text-h2);line-height:1.35;font-weight:700;margin:0 0 6px}
+.sec .sub{color:var(--text-secondary);margin:0 0 16px}
+.fine{color:var(--text-muted);font-size:var(--text-micro);line-height:1.5;margin:10px 0 0}
+
+/* ---------- 課程目錄 ---------- */
+#courses{scroll-margin-top:72px}
+.course{margin-top:24px}.course:first-child{margin-top:0}
+.course>h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:var(--text-h3);font-weight:600}
+.course>h3 svg{width:18px;height:18px;color:var(--brand-cyan)}
+.course>h3 small{color:var(--text-muted);font-weight:500;font-size:var(--text-micro)}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (orientation:landscape) and (max-height:500px),(min-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.stepCard{min-height:148px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-1);padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.stepCard .cTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stepCard .cTop .meta{margin:0;padding:0}
+.stepCard h3{margin:2px 0 0;font-size:var(--text-h3);line-height:1.4;font-weight:600}
+.stepCard p{margin:0;color:var(--text-secondary);font-size:var(--text-body)}
+.stepCard p b{color:var(--brand-cyan);font-weight:600}
+.stepCard .meta{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--text-muted);font-size:var(--text-micro);margin-top:auto;padding-top:4px}
+.stepCard .btn{margin-top:8px;width:100%}
+.stepCard.next{border:1.5px solid var(--brand-cyan)}
+.stepCard.done{opacity:.88}
+.code{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:var(--radius-pill);font-size:var(--text-micro);font-weight:700;color:var(--brand-cyan);background:var(--brand-cyan-bg);width:max-content;white-space:nowrap}
+.code svg{width:13px;height:13px}
+.course[data-c="kline"] .code{color:#C78BFF;background:var(--brand-violet-bg)}
+.course[data-c="tool"] .code{color:var(--text-secondary);background:var(--bg-surface-3)}
+.doneTag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:var(--radius-pill);background:var(--status-success-bg);color:var(--status-success);font-size:var(--text-micro);font-weight:700}
+.doneTag .ic{width:14px;height:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 0}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;background:var(--bg-surface-2);border-radius:var(--radius-xs);padding:8px 10px;min-width:0}
+.facts small{color:var(--text-muted);font-size:var(--text-micro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.facts b{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- 四個名詞 ---------- */
+.concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (orientation:landscape) and (max-height:500px){.concepts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:821px){.concepts{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.concept{border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-1);padding:14px;overflow-wrap:anywhere}
+.concept b{display:flex;align-items:center;gap:6px;color:var(--brand-cyan);font-size:15px;margin-bottom:4px}
+.concept p{margin:0;color:var(--text-secondary);font-size:13px;line-height:1.55}
+
+/* ---------- 保證金表 ---------- */
+.tblWrap{overflow-x:auto;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-1)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:12px;border-bottom:1px solid var(--border-subtle);text-align:right;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th:first-child,.tbl td:first-child{text-align:left;position:sticky;left:0;background:var(--bg-surface-1)}
+.tbl th{color:var(--text-muted);font-weight:500;font-size:var(--text-micro)}
+.tbl td:first-child{font-weight:600}
+
+/* ---------- 自由練習 ---------- */
+.freeBox{border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-1);padding:16px;display:grid;gap:14px}
+.freeBox p{margin:0;color:var(--text-secondary)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);font-weight:600}
-.chip[aria-pressed="true"]{border-color:var(--cy);background:var(--cyBg);color:#bff4ff}
-.tbl{width:100%;border-collapse:collapse;font-size:.94rem;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.tbl th:first-child,.tbl td:first-child{text-align:left}
-.tbl th{color:var(--mut);font-weight:600;background:var(--panel2)}
-.tblWrap{overflow-x:auto}
-.fine{color:var(--dim);font-size:.85rem;margin:8px 0 0}
-/* ---------- 基礎／進階切換 ---------- */
-.concepts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}
-.concept{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px 16px}
-.concept b{display:block;color:var(--cy);margin-bottom:2px}
-.concept p{margin:0;color:var(--mut);font-size:.92rem}
-.keyGrid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start}
-.video{border:1px dashed var(--line2);border-radius:var(--r);background:linear-gradient(160deg,#0e1834,#0a1124);aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px}
-.video .play{width:56px;height:56px;border-radius:50%;border:1.6px solid var(--cy);display:grid;place-items:center;margin:0 auto 8px;color:var(--cy)}
-.video b{display:block}.video p{margin:4px 0 0;color:var(--mut);font-size:.9rem}
+#freePairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (orientation:landscape) and (max-height:500px),(min-width:600px){#freePairs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chip{min-height:44px;padding:0 14px;border-radius:var(--radius-sm);border:1px solid var(--border-default);background:var(--bg-surface-2);color:var(--text-primary);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{border-color:var(--brand-cyan);background:var(--brand-cyan-bg);color:var(--text-primary)}
+#freeGo{width:100%}
+@media (min-width:821px){#freeGo{width:max-content}}
+
+/* ---------- 金鑰教學 ---------- */
+#apikey{padding-block-start:40px}
+.keyNote{border-left:3px solid var(--brand-violet);padding:10px 12px;background:var(--brand-violet-bg);border-radius:0 var(--radius-sm) var(--radius-sm) 0;color:var(--text-secondary);margin:0 0 16px}
+.keyGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media (orientation:landscape) and (max-height:500px),(min-width:821px){.keyGrid{grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:24px}.keyGrid .video{position:sticky;top:80px}}
+.video{border:1px dashed var(--border-default);border-radius:var(--radius-md);background:var(--bg-surface-1);aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px}
+.video .play{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--brand-cyan);display:grid;place-items:center;margin:0 auto 10px;color:var(--brand-cyan)}
+.video b{display:block;font-size:15px}.video p{margin:4px 0 0;color:var(--text-muted);font-size:13px}
 .keySteps{margin:0;padding:0;list-style:none;counter-reset:k;display:grid;gap:10px}
-.keySteps li{counter-increment:k;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px 12px 52px;position:relative}
-.keySteps li::before{content:counter(k);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;border:1px solid var(--cy);color:var(--cy);display:grid;place-items:center;font-weight:800;font-size:.85rem}
-.keySteps b{display:block}.keySteps span{color:var(--mut);font-size:.94rem}
-.keyWarn{border:1px solid rgba(242,193,78,.45);background:rgba(242,193,78,.08);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.94rem}
-.keyWarn b{color:var(--warn)}
-.keyLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.keyLinks a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--line2);border-radius:10px;text-decoration:none}
+.keySteps li{counter-increment:k;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-1);padding:14px 14px 14px 56px;position:relative}
+.keySteps li::before{content:counter(k);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--brand-cyan);color:var(--brand-cyan);display:grid;place-items:center;font-weight:700;font-size:13px}
+.keySteps b{display:block;font-size:15px;font-weight:600}.keySteps span{color:var(--text-secondary);font-size:var(--text-body)}
+.keyWarn{border:1px solid var(--status-warning-border);background:var(--status-warning-bg);border-radius:var(--radius-md);padding:12px 14px;margin-top:12px}
+.keyWarn b{color:var(--status-warning)}
+.keyLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.keyLinks a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--border-default);background:var(--bg-surface-2);border-radius:var(--radius-sm);text-decoration:none;font-size:14px;font-weight:600}
+
+/* ---------- 頁尾 ---------- */
 .backLink{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.foot{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 calc(28px + var(--safeB));color:var(--dim);font-size:.85rem}
-.foot .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
-.foot a{color:var(--mut);display:inline-flex;min-height:44px;align-items:center}
+.foot{border-top:1px solid var(--border-subtle);background:var(--bg-canvas);margin-top:48px;padding:28px 0 var(--safe-bottom);color:var(--text-muted);font-size:var(--text-micro);line-height:1.6}
+.foot .fBrand{display:block;color:var(--text-primary);font-weight:800;font-size:15px;letter-spacing:.06em;margin-bottom:4px}
+.foot .links{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:6px}
+.foot a{color:var(--text-secondary);display:inline-flex;min-height:44px;align-items:center;font-size:13px}
+.foot p{margin:6px 0 0;max-width:72em}
+
 /* ---------- 練習畫面 ---------- */
 #sim[hidden],#home[hidden]{display:none}
-.simBar{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 16px;border-bottom:1px solid var(--line);background:#0a1024;position:sticky;top:0;z-index:15}
-.modeTag{font-size:.8rem;font-weight:700;color:#bff4ff;background:var(--cyBg);border:1px solid rgba(0,199,230,.45);padding:3px 8px;border-radius:999px;white-space:nowrap}
-.simTitle{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
-.iconBtn{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-weight:600}
-.simGrid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14px 16px calc(20px + var(--safeB));max-width:1440px;margin:0 auto}
-.card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px}
-.quote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.quote .pair{font-weight:800;font-size:1.15rem}
-.quote .tf{color:var(--mut);font-size:.85rem;border:1px solid var(--line2);border-radius:6px;padding:1px 6px}
+.simBar{display:flex;align-items:center;gap:8px;min-height:48px;padding:2px 12px;border-bottom:1px solid var(--border-subtle);background:rgba(6,9,19,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);position:sticky;top:56px;z-index:15}
+.modeTag{font-size:var(--text-micro);font-weight:700;color:var(--brand-cyan);background:var(--brand-cyan-bg);padding:3px 10px;border-radius:var(--radius-pill);white-space:nowrap}
+.simTitle{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.iconBtn{min-width:44px;min-height:44px;border-radius:var(--radius-sm);border:1px solid var(--border-default);background:var(--bg-surface-2);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-weight:600;font-size:14px}
+.simGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 10px calc(20px + var(--safeB));max-width:1440px;margin:0 auto}
+.card{border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-1);padding:12px}
+.acct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border-subtle);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);overflow:hidden;margin:0 0 10px}
+.acct div{background:var(--bg-surface-2);padding:6px 10px;min-width:0}
+.acct small{display:block;color:var(--text-muted);font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct b{display:block;font-size:var(--text-num-sm);font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.quote .pair{font-weight:700;font-size:15px}
+.quote .tf{color:var(--text-muted);font-size:var(--text-micro);border:1px solid var(--border-default);border-radius:var(--radius-xs);padding:0 6px}
 .qBox{display:flex;gap:8px;margin-left:auto}
-.qBox div{min-width:104px;border-radius:10px;padding:4px 10px;border:1px solid var(--line2);background:var(--panel2);text-align:center;line-height:1.3}
-.qBox small{display:block;color:var(--mut);font-size:.75rem}
-.qBox b{font-variant-numeric:tabular-nums}
-.qBox .s b{color:#ff9a97}.qBox .b b{color:#7fb3ff}
-.spreadTag{font-size:.8rem;color:var(--mut)}
-.chartBox{position:relative;height:min(52vh,460px);min-height:240px;border-radius:10px;background:#080e1f;border:1px solid var(--line)}
+.qBox div{min-width:104px;border-radius:var(--radius-sm);padding:4px 10px;border:1px solid var(--border-subtle);background:var(--bg-surface-2);text-align:center;line-height:1.3}
+.qBox small{display:block;color:var(--text-muted);font-size:11px}
+.qBox b{font-size:var(--text-num-lg);font-weight:600;transition:background-color .3s ease-out;border-radius:4px;padding:0 2px}
+.qBox .s b{color:#ff8a87}.qBox .b b{color:#5fd0c4}
+.spreadTag{font-size:var(--text-micro);color:var(--text-muted)}
+.chartBox{position:relative;height:clamp(240px,38vh,360px);border-radius:var(--radius-sm);background:#070c18;border:1px solid var(--border-subtle)}
 .chartBox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.replay{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
-.replay .btn{min-height:44px;padding:0 14px}
-.replay .prog{margin-left:auto;color:var(--mut);font-size:.85rem}
-.acct{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
-.acct div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
-.acct small{display:block;color:var(--mut);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.acct b{font-variant-numeric:tabular-nums;font-size:1rem}
-.up{color:var(--up)}.dn{color:var(--dn)}.flat{color:var(--mut)}
+.chartTag{position:absolute;left:8px;top:6px;z-index:1;display:flex;gap:6px;align-items:center;pointer-events:none;font-size:var(--text-micro);color:var(--text-secondary);background:rgba(6,9,19,.72);border-radius:var(--radius-xs);padding:2px 8px;font-weight:600}
+.replay{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.replay .btn{min-height:44px;padding:0 12px;font-size:14px;white-space:nowrap}
+.replay .chip{flex:none;padding:0 12px}
+.replay .prog{margin-left:auto;color:var(--text-muted);font-size:var(--text-micro);white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--candle-up)}.dn{color:var(--candle-down)}.flat{color:var(--text-muted)}
+.ohlc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 0;font-size:13px}
+.ohlc div{background:var(--bg-surface-2);border:1px solid var(--border-subtle);border-radius:var(--radius-xs);padding:6px 8px;font-variant-numeric:tabular-nums}
+.ohlc small{display:block;color:var(--text-muted);font-size:11px}
+.ohlc .cap{grid-column:1/-1;background:none;border:0;padding:0;color:var(--text-muted)}
+/* 下單區 */
+#ticket{padding:12px 16px}
 .side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sideBtn{min-height:58px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:800;line-height:1.2}
-.sideBtn small{display:block;font-weight:500;color:var(--mut);font-size:.8rem;margin-top:2px}
-.sideBtn.buy[aria-pressed="true"]{background:var(--buy);border-color:var(--buy)}
-.sideBtn.sell[aria-pressed="true"]{background:var(--sell);border-color:var(--sell)}
-.sideBtn[aria-pressed="true"] small{color:#e8f0ff}
+.sideBtn{min-height:52px;border-radius:var(--radius-sm);border:1.5px solid var(--border-default);background:var(--bg-surface-2);font-weight:700;font-size:15px;line-height:1.2;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background-color .12s ease,transform .12s ease}
+.sideBtn:active{transform:scale(.98)}
+.sideBtn small{display:block;font-weight:500;color:var(--text-muted);font-size:11px}
+.sideBtn .px{font-size:14px;font-weight:600}
+.sideBtn.buy{border-color:rgba(38,166,154,.55)}.sideBtn.buy .px{color:#5fd0c4}
+.sideBtn.sell{border-color:rgba(239,83,80,.55)}.sideBtn.sell .px{color:#ff8a87}
+.sideBtn.buy[aria-pressed="true"]{background:var(--candle-up);border-color:var(--candle-up);color:#fff}
+.sideBtn.sell[aria-pressed="true"]{background:var(--candle-down);border-color:var(--candle-down);color:#fff}
+.sideBtn[aria-pressed="true"] small,.sideBtn[aria-pressed="true"] .px{color:#fff}
 .fld{margin-top:14px}
-.fldHead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;margin-bottom:6px}
-.help{width:28px;height:28px;min-width:28px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--mut);font-size:.85rem;padding:0;position:relative}
+.fldHead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600;font-size:14px;margin-bottom:6px}
+.help{width:28px;height:28px;min-width:28px;border-radius:50%;border:1px solid var(--border-default);background:transparent;color:var(--text-muted);font-size:13px;padding:0;position:relative}
 .help::after{content:"";position:absolute;inset:-8px}
-.tip{background:#13204a;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:.88rem;color:#d6def3;margin:6px 0 0}
+.tip{background:var(--bg-surface-2);border-left:3px solid var(--brand-cyan);border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;line-height:1.45;color:var(--text-secondary);margin:6px 0}
 .tip a{display:inline-block;margin-top:4px}
 .lotRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .lotRow .chip{padding:0 6px}
-.lotIn{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#0a1124;padding:0 10px;font-size:16px;text-align:center}
-.lotNote{font-size:.82rem;color:var(--mut);margin-top:6px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex:1 0 100%;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
-.seg button{min-height:44px;min-width:52px;padding:0 10px;border:0;background:transparent;color:var(--mut);font-size:.88rem;font-weight:600}
-.seg button[aria-pressed="true"]{background:var(--cyBg);color:#bff4ff}
+.lotIn{width:100%;min-height:44px;border-radius:var(--radius-sm);border:1px solid var(--border-default);background:var(--bg-surface-3);padding:0 10px;font-size:var(--text-input);font-weight:500;text-align:center}
+.lotNote{font-size:var(--text-micro);color:var(--text-muted);margin-top:6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex:1 0 100%;border:1px solid var(--border-default);border-radius:var(--radius-sm);overflow:hidden}
+.seg button{min-height:44px;min-width:52px;padding:0 10px;border:0;background:transparent;color:var(--text-muted);font-size:13px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--brand-cyan-bg);color:var(--text-primary)}
 .inRow{display:flex;align-items:center;gap:8px}
-.inRow .pre{color:var(--mut);min-width:40px;font-size:.9rem}
-.inRow input{flex:1;min-width:0;min-height:46px;border-radius:10px;border:1px solid var(--line2);background:#0a1124;padding:0 12px;font-size:16px;font-variant-numeric:tabular-nums}
-.inRow input:focus,.lotIn:focus{outline:2px solid var(--cy);outline-offset:1px}
-.conv{font-size:.84rem;color:var(--mut);margin-top:5px;min-height:1.3em}
+.inRow .pre{color:var(--text-muted);min-width:40px;font-size:13px}
+.inRow input{flex:1;min-width:0;min-height:44px;border-radius:var(--radius-sm);border:1px solid var(--border-default);background:var(--bg-surface-3);padding:0 12px;font-size:var(--text-input);font-weight:500}
+.inRow input:focus,.lotIn:focus{outline:none;border-color:var(--border-focus);box-shadow:var(--shadow-focus)}
+.riskPill{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:var(--radius-pill);background:var(--status-warning-bg);border:1px solid var(--status-warning-border);color:var(--status-warning);font-size:var(--text-micro);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.conv{font-size:var(--text-micro);color:var(--text-muted);margin-top:5px;min-height:1.3em}
+.conv.bad{color:var(--status-danger)}
 .riskApply{width:100%;margin-top:6px;min-height:44px}
-[hidden]{display:none!important}
-#riskBox .inRow input::placeholder{color:var(--dim)}
-.conv.bad{color:var(--err)}
-.sum{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+#riskBox .inRow input::placeholder{color:var(--text-muted)}
+.sum{margin-top:16px;border-top:1px solid var(--border-subtle);padding-top:12px}
 .sumGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sumGrid div{background:var(--panel2);border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
-.sumGrid small{display:block;color:var(--mut);font-size:.78rem}
-.sumGrid b{font-variant-numeric:tabular-nums}
-.riskW{border-color:rgba(242,193,78,.6)!important}.riskW b{color:var(--warn)}
-.riskR{border-color:rgba(255,123,123,.7)!important}.riskR b{color:var(--err)}
-.sentence{margin:10px 0 0;font-size:.95rem;color:#d6def3;background:var(--cyBg);border:1px solid rgba(0,199,230,.35);border-radius:10px;padding:8px 10px}
+.sumGrid div{background:var(--bg-surface-2);border-radius:var(--radius-sm);padding:8px 10px;border:1px solid var(--border-subtle)}
+.sumGrid small{display:block;color:var(--text-muted);font-size:11px}
+.sumGrid b{font-size:14px;font-weight:600}
+.riskW{border-color:var(--status-warning-border)!important;background:var(--status-warning-bg)!important}.riskW b{color:var(--status-warning)}
+.riskR{border-color:rgba(239,83,80,.6)!important;background:var(--status-danger-bg)!important}.riskR b{color:var(--status-danger)}
+.sentence{margin:10px 0 0;font-size:13px;color:var(--text-secondary);background:var(--brand-cyan-bg);border-radius:var(--radius-sm);padding:8px 10px}
 details.more{margin-top:10px}
-details.more summary{min-height:44px;display:flex;align-items:center;color:var(--mut);cursor:pointer;font-weight:600}
-.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
-.kv span:first-child{color:var(--mut)}
-.kv span:last-child{font-variant-numeric:tabular-nums}
-.submit{width:100%;margin-top:12px;min-height:54px;font-size:1.05rem}
-.submit.buy{background:var(--buy);color:#fff;border:0}
-.submit.sell{background:var(--sell);color:#fff;border:0}
-.err{color:var(--err);font-size:.9rem;margin-top:8px;min-height:1.2em}
-.posCard{margin-top:14px}
-.posCard h3{font-size:1rem;margin:0 0 8px}
-.pos{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;background:var(--panel2)}
+details.more summary{min-height:44px;display:flex;align-items:center;color:var(--text-muted);cursor:pointer;font-weight:600;font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--border-subtle);font-size:13px}
+.kv span:first-child{color:var(--text-muted)}
+.submit{width:100%;margin-top:12px;min-height:52px;font-size:16px;font-weight:700}
+.submit.buy{background:var(--candle-up);color:#fff;border:0}
+.submit.sell{background:var(--candle-down);color:#fff;border:0}
+.err{color:var(--status-danger);font-size:13px;margin-top:8px;min-height:1.2em}
+.posCard{margin-top:10px}
+.posCard h3{font-size:15px;font-weight:600;margin:0 0 8px}
+.pos{border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;background:var(--bg-surface-2)}
 .pos+.pos{margin-top:8px}
-.pos .l1{font-weight:700}
-.pos .l2{font-size:.84rem;color:var(--mut)}
-.pos .pl{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
-.pos .x{grid-column:2;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#1a2547;font-weight:700;padding:0 14px}
-.empty{color:var(--dim);font-size:.92rem}
-.histList{margin-top:10px;font-size:.88rem;color:var(--mut)}
-.histList div{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding:6px 0}
-/* ---------- 引導 ---------- */
+.pos .l1{font-weight:600;font-size:14px}
+.pos .l2{font-size:var(--text-micro);color:var(--text-muted)}
+.pos .pl{font-weight:700;text-align:right}
+.pos .x{grid-column:2;min-height:44px;border-radius:var(--radius-sm);border:1px solid var(--border-default);background:var(--bg-surface-3);font-weight:700;padding:0 14px}
+.empty{color:var(--text-muted);font-size:13px}
+.histList{margin-top:10px;font-size:13px;color:var(--text-muted)}
+.histList div{display:flex;justify-content:space-between;border-top:1px dashed var(--border-subtle);padding:6px 0}
+@media (min-width:981px){
+  .simGrid{grid-template-columns:minmax(0,7fr) minmax(320px,3fr);gap:14px;padding:14px 16px calc(20px + var(--safeB))}
+  .simGrid>div:last-child{position:sticky;top:116px;align-self:start;max-height:calc(100dvh - 130px);overflow:auto;border-radius:var(--radius-md)}
+  .chartBox{height:min(56vh,520px)}
+  .acct{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (max-width:980px){.quote{display:none}}
+.qBox{display:none!important}
+@media (min-width:981px){.chartTag{display:none}}
+@media (max-width:980px){body:has(#sim:not([hidden])) .top{display:none}body:has(#sim:not([hidden])) .simBar{top:0}}
+
+/* ---------- 引導卡 ---------- */
 #guide[hidden]{display:none}
-.gRing{position:fixed;z-index:40;border-radius:12px;box-shadow:0 0 0 3px var(--cy),0 0 0 9999px rgba(3,6,15,.58);pointer-events:none;transition:all .25s ease}
-.gCard{position:fixed;z-index:41;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 20px));background:#101b3d;border:1px solid var(--cy);border-radius:16px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.gRing{position:fixed;z-index:40;border-radius:12px;box-shadow:0 0 0 3px var(--brand-cyan),0 0 0 9999px rgba(6,9,19,.58);pointer-events:none;transition:all .25s ease}
+.gCard{position:fixed;z-index:41;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 20px));background:var(--bg-surface-2);border:1px solid var(--border-default);border-left:3px solid var(--brand-cyan);border-radius:var(--radius-md);padding:12px 14px;box-shadow:var(--shadow-modal);animation:fadeIn .18s ease}
 .gCard{pointer-events:none}.gCard button,.gCard a,.gCard input,.gCard select{pointer-events:auto}
-.gCard .gStep{font-size:.8rem;color:var(--cy);font-weight:700}
-.gCard p{margin:6px 0 10px;line-height:1.55}
-.gCard .gHint{color:var(--warn);font-size:.9rem;margin:-4px 0 10px}
+.gCard .gStep{font-size:var(--text-micro);color:var(--brand-cyan);font-weight:700}
+.gCard p{margin:4px 0 10px;font-size:14px;line-height:1.5}
+.gCard .gHint{color:var(--status-warning);font-size:13px;margin:-4px 0 10px}
 .gBtns{display:flex;gap:8px;justify-content:space-between;align-items:center}
 .gQuiz{display:grid;gap:8px;margin:0 0 10px}
-.gQuiz button{min-height:44px;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:#0c1633;color:var(--tx);font-size:.95rem;line-height:1.4}
-.gQuiz button.no{border-color:#ef5350;color:#ffb3b0}
-.ohlc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 0;font-size:.85rem}
-.ohlc div{background:#0c1633;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
-.ohlc small{display:block;color:var(--mut);font-size:.75rem}
-.ohlc .cap{grid-column:1/-1;background:none;border:0;padding:0;color:var(--mut)}
-.gBtns .skip{background:none;border:0;color:var(--mut);min-height:44px;padding:0 6px;text-decoration:underline}
+.gQuiz button{min-height:44px;text-align:left;padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-default);background:var(--bg-surface-3);color:var(--text-primary);font-size:14px;line-height:1.4}
+.gQuiz button.no{border-color:var(--status-danger);color:#ffb3b0}
+.gBtns .skip{background:none;border:0;color:var(--text-muted);min-height:44px;padding:0 6px;text-decoration:underline;font-size:13px}
 .gBtns .btn{min-height:44px}
-.gCard.mini p{margin:4px 0 6px;font-size:.92rem}
-/* ---------- 結束畫面 ---------- */
-dialog{color:var(--tx);background:#0e1733;border:1px solid var(--line2);border-radius:18px;padding:20px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
-dialog::backdrop{background:rgba(3,6,15,.7)}
-dialog h2{margin:0 0 4px}
+.gCard.mini p{margin:4px 0 6px;font-size:13px}
+
+/* ---------- 視窗 ---------- */
+dialog{color:var(--text-primary);background:var(--bg-surface-2);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:24px 20px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 24px);box-shadow:var(--shadow-modal)}
+dialog[open]{animation:popIn .22s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:var(--bg-overlay);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog h2{margin:0 0 4px;font-size:var(--text-h2);line-height:1.35}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
-.res div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
-.res small{display:block;color:var(--mut);font-size:.8rem}
-.res b{font-size:1.1rem;font-variant-numeric:tabular-nums}
-.recap{background:var(--viBg);border:1px solid rgba(162,59,255,.45);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.res div{background:var(--bg-surface-1);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:10px}
+.res small{display:block;color:var(--text-muted);font-size:var(--text-micro)}
+.res b{font-size:var(--text-num-lg);font-weight:600}
+.recap{background:var(--brand-violet-bg);border-left:3px solid var(--brand-violet);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:10px 12px;margin:0 0 14px;font-size:14px;color:var(--text-secondary)}
 .dBtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .dBtns .btn{padding:0 8px}
-.toast{position:fixed;left:50%;bottom:calc(20px + var(--safeB));transform:translateX(-50%);background:#16224a;border:1px solid var(--line2);padding:10px 16px;border-radius:12px;z-index:60;max-width:calc(100vw - 24px);font-size:.92rem}
-/* ---------- 響應式 ---------- */
-@media (max-width:980px){
-  .simGrid{grid-template-columns:1fr}
-  .acct{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (max-width:820px){
-  .hero{grid-template-columns:1fr;padding-top:26px}
-  .heroArt{display:none}
-  .steps{grid-template-columns:1fr}.concepts{grid-template-columns:1fr 1fr}.keyGrid{grid-template-columns:1fr}
-  .nav a{padding:10px 6px;font-size:.92rem}.top .wrap{gap:6px;padding:0 12px}.langSel{padding:0 4px;max-width:96px}
-}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--safeB));transform:translateX(-50%);background:var(--bg-surface-3);border:1px solid var(--border-default);padding:10px 16px;border-radius:var(--radius-sm);z-index:60;max-width:calc(100vw - 24px);font-size:14px;box-shadow:var(--shadow-modal)}
+/* 入口卡 */
+#introDlg{overflow:hidden;padding-top:27px}
+#introDlg::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--brand-gradient)}
+#introDlg .inHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-8px -6px 8px 0}
+#introDlg .eyebrow{font-size:13px}
+.xBtn{width:44px;height:44px;flex:none;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center}
+.xBtn:hover{background:var(--bg-surface-3);color:var(--text-primary)}
+#introDlg .code{margin-bottom:8px}
+#introDlg .inLearn{color:var(--text-secondary);margin:6px 0 12px}
+#introDlg .inMeta{display:flex;flex-wrap:wrap;gap:6px 0;margin-bottom:18px;color:var(--text-muted);font-size:var(--text-micro)}
+#introDlg .inMeta span{display:inline-flex;align-items:center}
+#introDlg .inMeta span+span::before{content:"";width:1px;height:12px;background:var(--border-default);margin:0 10px}
+#introDlg .inBtns{grid-template-columns:1fr;gap:10px}
+.inList{display:block;margin:6px auto 0;min-height:44px;padding:0 12px;color:var(--text-secondary);text-decoration:underline;text-underline-offset:4px;background:none;border:0;font:inherit;font-size:14px}
+
+/* ---------- 手機 ---------- */
 @media (max-width:560px){
-  .wrap{padding:0 14px}
-  .brand small{display:none}
-  .simGrid{padding:10px 10px calc(16px + var(--safeB));gap:10px}
-  .card{padding:12px}
-  .chartBox{height:36vh;min-height:220px}
-  .qBox div{min-width:88px;padding:3px 8px}
-  .acct{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .acct div:last-child{grid-column:span 2}
-  .simTitle{font-size:.92rem}
+  .dBtns{grid-template-columns:1fr}
   .modeTag{display:none}
 }
+@media (max-width:380px){.top .wrap{gap:6px}.langSel{max-width:84px}.replay .btn{padding:0 10px}.replay .btn span{font-size:13px}}
 /* 手機橫向：左圖右單 */
 @media (orientation:landscape) and (max-height:500px){
+  :root{--gutter:calc(24px + env(safe-area-inset-left,0px))}
   .top{position:static}
-  .simBar{position:static;min-height:48px}
-  .simGrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:8px 10px calc(10px + var(--safeB));gap:10px}
-  .chartBox{height:calc(100dvh - 190px);min-height:160px}
+  .simBar{position:static;min-height:44px}
+  .simGrid{grid-template-columns:minmax(0,7fr) minmax(0,3fr);padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(10px + var(--safeB)) calc(10px + env(safe-area-inset-left,0px));gap:10px}
+  .simGrid>div:last-child{max-height:calc(100dvh - 60px);overflow:auto;position:sticky;top:8px;align-self:start}
+  .chartBox{height:calc(100dvh - 190px);min-height:150px}
   .acct{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .gCard{width:min(400px,calc(50vw - 20px));left:auto;right:10px;transform:none}
-  .hero{grid-template-columns:1fr;padding-top:18px}.heroArt{display:none}.steps{grid-template-columns:repeat(3,1fr)}
+  body:has(#sim:not([hidden])) .top{display:none}
+  .gCard{width:min(380px,calc(50vw - 20px));left:auto;right:10px;transform:none}
+  .hero{padding-block-start:18px}
 }
-@media (prefers-reduced-motion:reduce){.gRing{transition:none}}
-/* IG 課程入口 */
-.hero h1{text-wrap:balance}.hero .ctas{margin-bottom:6px}
-#courses{scroll-margin-top:70px}
-.course{margin-top:18px}.course:first-child{margin-top:0}
-.course h3{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:1.1rem}.course h3 small{color:var(--dim);font-weight:600;font-size:.85rem}
-.code{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:#05101f;background:var(--cy);width:max-content}
-.course[data-c="kline"] .code{background:var(--vi);color:#fff}.course[data-c="tool"] .code{background:var(--panel2);color:var(--tx);border:1px solid var(--line2)}
-.stepCard.ig{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset}
-.keyDet>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:48px;padding:10px 0;font-size:1.35rem;font-weight:800}
-.keyDet>summary::-webkit-details-marker{display:none}.keyDet>summary::after{content:"＋";margin-left:auto;color:var(--cy)}.keyDet[open]>summary::after{content:"－"}
-.keyDet>summary small{font-size:.85rem;font-weight:600;color:var(--dim)}
-.keyNote{border-left:3px solid var(--vi);padding:8px 12px;background:var(--viBg);border-radius:0 8px 8px 0;color:var(--tx);margin:0 0 14px}
-#introDlg .inLearn{color:var(--mut);margin:6px 0 10px}#introDlg .inMeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-#introDlg .inMeta span{font-size:.85rem;color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
-#introDlg .inBtns{grid-template-columns:1fr}#introDlg .inBtns .btn{min-height:48px}
-.inList{display:block;margin:10px auto 0;min-height:44px;padding:0 12px;color:var(--mut);text-decoration:underline;text-underline-offset:4px;background:none;border:0;font:inherit}
-@media (max-width:420px){.nav a{padding:10px 4px;font-size:.88rem}.langSel{max-width:84px}}
-@media (max-width:380px){.top .wrap{padding:0 8px;gap:4px}.nav{gap:0}.nav a{padding:10px 3px}.langSel{max-width:76px}}
-
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.flashUp{background:rgba(38,166,154,.15)}.flashDn{background:rgba(239,83,80,.15)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .btn:active,.sideBtn:active{transform:none}
+}
 </style>
 <!-- Google Analytics（GA4）--><script async src="https://www.googletagmanager.com/gtag/js?id=G-PM9G35890R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-PM9G35890R");</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./index.html" id="brand">HAIYI FX<small data-t>新手練習</small></a>
-  <nav class="nav">
-    <a href="./learn.html" data-t>HAIYI 學院</a>
-    <a href="#courses" id="navCourses" data-t>課程目錄</a>
+  <nav class="nav" id="nav">
+    <div class="navLinks" id="navLinks"><a href="./learn.html" data-t>HAIYI 學院</a><a href="#courses" id="navCourses" data-t>課程目錄</a></div>
     <label class="sr" for="lang" data-t>語言</label>
     <select id="lang" class="langSel"></select>
+    <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="1.4"/></svg></button>
   </nav>
 </div></header>
 
 <main id="home">
   <section class="wrap hero">
     <div>
-      <div class="eyebrow" data-t>外匯・黃金・虛擬資金</div>
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4l3-6h3M11 12l3 6h3"/></svg><span data-t>外匯・黃金・虛擬資金</span></div>
       <h1 data-t>在用真錢之前，先練習風險</h1>
-      <p data-t>每一課都一步一步帶你操作一次，約 3 分鐘。全部使用虛擬資金，不影響任何真實帳戶。</p>
+      <p data-t>透過 100% 虛擬資金與模擬行情，一步步學會點差、保證金與停損計算。沒有真實交易，也沒有投資明牌。</p>
       <div class="ctas"><a class="btn pri" id="ctaStart" href="#lab=risk-stop"></a><a class="btn ghost" href="./learn.html" data-t>略過教學，逛 HAIYI 學院</a></div>
     </div>
     <div class="heroArt" aria-hidden="true">
@@ -352,6 +451,7 @@ dialog h2{margin:0 0 4px}
   </section>
 
   <footer class="foot"><div class="wrap">
+    <span class="fBrand">HAIYI FX</span>
     <div class="links"><a href="./learn.html" data-t>HAIYI 學院</a><a href="#courses" data-t>課程目錄</a><a href="#free" data-t>自由練習</a></div>
     <p data-t>本平台所有數據與模擬操作僅供金融知識與風險管理教育使用，範例行情為教學合成資料或過去行情，不構成任何金融商品之投資建議或買賣邀約，亦無代客操作或真實資金交易功能。</p>
     <p data-t>本網站使用 Google Analytics 統計瀏覽次數和使用的頁面，用來改善教學內容；不會收集姓名或 Email。練習紀錄只存在你的裝置。</p>
@@ -368,12 +468,20 @@ dialog h2{margin:0 0 4px}
   <div class="simGrid">
     <div>
       <div class="card">
+        <div class="acct" id="acct">
+          <div><small data-t>本金</small><b id="accBal"></b></div>
+          <div><small data-t>淨值</small><b id="accEq"></b></div>
+          <div id="accFloat"><small data-t>浮動損益</small><b id="accFl"></b></div>
+          <div id="accMargin"><small data-t>已用保證金</small><b id="accMg"></b></div>
+          <div id="accLevel"><small data-t>維持率</small><b id="accLv"></b></div>
+          <div id="accSpread"><small data-t>點差</small><b id="accSp"></b></div>
+        </div>
         <div class="quote" id="quote">
           <span class="pair" id="qPair"></span><span class="tf" id="qTf"></span>
           <span class="spreadTag" id="qSpread"></span>
           <div class="qBox"><div class="s"><small data-t>賣出價</small><b id="qBid"></b></div><div class="b"><small data-t>買入價</small><b id="qAsk"></b></div></div>
         </div>
-        <div class="chartBox" id="chartBox"><canvas id="cv" aria-label="K 線圖"></canvas></div>
+        <div class="chartBox" id="chartBox"><span class="chartTag" aria-hidden="true"><span id="ctPair"></span><span id="ctTf"></span></span><canvas id="cv" aria-label="K 線圖"></canvas></div>
         <div class="ohlc" id="ohlc" hidden></div>
         <div class="replay" id="replay">
           <button class="btn" id="btnNext" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l8 7-8 7M17 5v14"/></svg><span data-t>下一根</span></button>
@@ -381,25 +489,18 @@ dialog h2{margin:0 0 4px}
           <button class="chip" id="btnSpeed" type="button" aria-pressed="false">1x</button>
           <span class="prog" id="prog"></span>
         </div>
-        <div class="acct" id="acct">
-          <div><small data-t>本金</small><b id="accBal"></b></div>
-          <div><small data-t>淨值</small><b id="accEq"></b></div>
-          <div id="accFloat"><small data-t>浮動損益</small><b id="accFl"></b></div>
-          <div id="accMargin"><small data-t>已用保證金</small><b id="accMg"></b></div>
-          <div id="accLevel"><small data-t>維持率</small><b id="accLv"></b></div>
-        </div>
       </div>
     </div>
     <div>
       <div class="card" id="ticket">
         <div class="side">
-          <button class="sideBtn buy" id="sideBuy" type="button" aria-pressed="false"><span data-t>買入</span><small data-t>預期會漲</small></button>
-          <button class="sideBtn sell" id="sideSell" type="button" aria-pressed="false"><span data-t>賣出</span><small data-t>預期會跌</small></button>
+          <button class="sideBtn sell" id="sideSell" type="button" aria-pressed="false"><span data-t>賣出</span><span class="px" id="pxBid"></span><small data-t>預期會跌</small></button>
+          <button class="sideBtn buy" id="sideBuy" type="button" aria-pressed="false"><span data-t>買入</span><span class="px" id="pxAsk"></span><small data-t>預期會漲</small></button>
         </div>
         <div class="fld" id="slBox">
           <div class="fldHead"><span data-t>停損：價格到哪裡就認賠出場？</span><button class="help" type="button" data-help="sl" aria-label="?">?</button><div class="seg" id="slSeg"></div></div>
           <div class="tip" id="tip-sl" hidden></div>
-          <div class="inRow"><span class="pre" id="slPre"></span><input id="slIn" inputmode="decimal" autocomplete="off"></div>
+          <div class="inRow"><span class="pre" id="slPre"></span><input id="slIn" inputmode="decimal" autocomplete="off"><span class="riskPill" id="slRisk" hidden></span></div>
           <div class="conv" id="slConv"></div>
           <p class="fine" data-t>真實平台（例如 MT5）停損停利填的是「價格」；金額和點數是幫你換算用的。</p>
         </div>
@@ -444,8 +545,8 @@ dialog h2{margin:0 0 4px}
 <div id="guide" hidden><div class="gRing" id="gRing"></div><div class="gCard" id="gCard" role="dialog" aria-live="polite"><div class="gStep" id="gStep"></div><p id="gText"></p><div class="gQuiz" id="gQuiz" hidden></div><p class="gHint" id="gHint" hidden></p><div class="gBtns"><button class="skip" id="gSkip" type="button" data-t>略過引導</button><button class="btn pri" id="gAct" type="button" hidden></button><button class="btn pri" id="gNext" type="button" data-t>下一步</button></div></div></div>
 
 <dialog id="endDlg"><h2 id="endTitle"></h2><div class="res" id="endRes"></div><p class="recap" id="endRecap"></p><div class="dBtns"><button class="btn" id="endRetry" type="button" data-t>重練</button><a class="btn" id="endNote" data-t>回到筆記</a><a class="btn pri" id="endNext"></a></div></dialog>
-<dialog id="introDlg" aria-labelledby="inTitle"><div class="eyebrow" id="inFrom"></div><h2 id="inTitle"></h2><p class="inLearn" id="inLearn"></p><div class="inMeta" id="inMeta"></div>
-<div class="dBtns inBtns"><a class="btn pri" id="inStart" data-t>開始練習</a><a class="btn" href="./learn.html" id="inSkip" data-t>略過教學，逛 HAIYI 學院</a></div><button class="inList" type="button" id="inList" data-t>看全部課程</button></dialog>
+<dialog id="introDlg" aria-labelledby="inTitle"><div class="inHead"><div class="eyebrow" id="inFrom"></div><button class="xBtn" type="button" id="inX" aria-label="關閉"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="code" id="inCode"></span><h2 id="inTitle"></h2><p class="inLearn" id="inLearn"></p><div class="inMeta" id="inMeta"></div>
+<div class="dBtns inBtns"><a class="btn pri" id="inStart" autofocus data-t>開始練習</a><a class="btn" href="./learn.html" id="inSkip" data-t>略過教學，逛 HAIYI 學院</a></div><button class="inList" type="button" id="inList" data-t>看全部課程</button></dialog>
 <dialog id="missDlg"><h2 data-t>這題練習還在製作中</h2><p data-t>你點的練習目前還沒有內容。可以先回學院閱讀筆記，或從課程目錄挑一課。</p><div class="dBtns" style="grid-template-columns:1fr 1fr"><a class="btn" href="./learn.html" data-t>回學院</a><a class="btn pri" href="#" data-t>回新手練習</a></div></dialog>
 
 <script>
@@ -662,8 +763,9 @@ const loadDone=()=>{try{return JSON.parse(localStorage.getItem(DKEY))||{}}catch(
 const saveDone=d=>{try{localStorage.setItem(DKEY,JSON.stringify(d))}catch(_){}};
 
 Object.assign(I18N,{"先從基礎教學看懂外匯、點差和保證金，再到進階教學練習停損、K 線、指標和回測。每一題都一步一步帶你操作。": ["Start with the basics to understand forex, spread and margin, then practise stop-losses, candles, indicators and backtesting in the advanced lessons. Every exercise walks you through step by step.", "まず基礎レッスンで FX・スプレッド・証拠金を理解し、次に上級レッスンで損切り・ローソク足・指標・バックテストを練習します。どの問題も一歩ずつ案内します。", "먼저 기초 레슨에서 외환, 스프레드, 증거금을 이해하고, 고급 레슨에서 손절, 캔들, 지표, 백테스트를 연습합니다. 모든 문제를 한 단계씩 안내합니다."], "基礎教學": ["Basics", "基礎レッスン", "기초 레슨"], "基礎教學：認識外匯": ["Basics: what forex is", "基礎レッスン：FX を知る", "기초 레슨: 외환 알아보기"], "先弄懂四個名詞，再實際下一張模擬單。全部使用虛擬資金，不影響任何真實帳戶。": ["Learn four terms, then place one simulated order. Everything uses virtual money and never touches a real account.", "4 つの用語を理解してから、模擬注文を 1 回出してみます。すべて仮想資金で、実際の口座には影響しません。", "네 가지 용어를 익힌 뒤 모의 주문을 한 번 넣어 봅니다. 모두 가상 자금이며 실제 계좌에 영향이 없습니다."], "外匯": ["Forex", "FX（外国為替）", "외환"], "用一種貨幣換另一種貨幣。EUR/USD 1.0850 代表 1 歐元可以換 1.0850 美元。": ["Exchanging one currency for another. EUR/USD 1.0850 means 1 euro buys 1.0850 US dollars.", "ある通貨を別の通貨に交換すること。EUR/USD 1.0850 は 1 ユーロで 1.0850 米ドルに換えられるという意味です。", "한 통화를 다른 통화로 바꾸는 것입니다. EUR/USD 1.0850은 1유로로 1.0850달러를 바꿀 수 있다는 뜻입니다."], "點差": ["Spread", "スプレッド", "스프레드"], "買價和賣價的差距。一開倉就先付出的成本。": ["The gap between the buy and sell price. It is a cost you pay the moment you open a trade.", "買値と売値の差。建玉した瞬間に支払うコストです。", "매수가와 매도가의 차이입니다. 진입하는 순간 먼저 내는 비용입니다."], "保證金": ["Margin", "証拠金", "증거금"], "開倉時先押著的錢，不是費用，平倉後會退回。": ["Money set aside when you open a trade. It is not a fee and comes back when you close.", "建玉時に預けるお金。手数料ではなく、決済すると戻ります。", "진입할 때 맡겨 두는 돈입니다. 수수료가 아니며 청산하면 돌려받습니다."], "手數": ["Lots", "ロット", "랏"], "下單的數量。1 手是 10 萬單位，這裡從 0.01 手開始練。": ["The size of an order. 1 lot is 100,000 units; here you start with 0.01 lot.", "注文の数量。1 ロットは 10 万通貨で、ここでは 0.01 ロットから練習します。", "주문 수량입니다. 1랏은 10만 단위이며 여기서는 0.01랏부터 연습합니다."], "金鑰（API Key）申請教學": ["How to get an API key", "API キーの取得方法", "API 키 발급 방법"], "新手練習使用內建教學行情，不需要金鑰。要在 HAIYI FX 完整版看即時報價時，才需要申請自己的 Twelve Data 金鑰。": ["Beginner practice uses built-in teaching data and needs no key. You only need your own Twelve Data key to see live quotes in the full HAIYI FX app.", "初心者練習は内蔵の教材相場を使うため、キーは不要です。HAIYI FX 完全版でリアルタイム相場を見るときだけ、自分の Twelve Data キーが必要です。", "초보자 연습은 내장 교육용 시세를 쓰므로 키가 필요 없습니다. HAIYI FX 정식 버전에서 실시간 시세를 볼 때만 본인의 Twelve Data 키가 필요합니다."], "註冊帳號": ["Create an account", "アカウント登録", "계정 만들기"], "前往 Twelve Data 官網，按 Sign up，用 Email 註冊。": ["Go to the Twelve Data website, press Sign up and register with your email.", "Twelve Data 公式サイトで Sign up を押し、メールアドレスで登録します。", "Twelve Data 공식 사이트에서 Sign up을 눌러 이메일로 가입합니다."], "驗證信箱": ["Verify your email", "メール認証", "이메일 인증"], "打開 Twelve Data 寄來的確認信，點信裡的連結完成驗證。": ["Open the confirmation email from Twelve Data and click the link inside to verify.", "Twelve Data から届いた確認メールを開き、リンクを押して認証します。", "Twelve Data에서 온 확인 메일을 열고 링크를 눌러 인증합니다."], "複製金鑰": ["Copy your key", "キーをコピー", "키 복사"], "登入後進入 Dashboard 的 API Keys 頁面，複製自己的金鑰。": ["After signing in, open the API Keys page in the Dashboard and copy your key.", "ログイン後、Dashboard の API Keys ページで自分のキーをコピーします。", "로그인 후 Dashboard의 API Keys 페이지에서 본인 키를 복사합니다."], "貼到完整版": ["Paste it into the full app", "完全版に貼り付け", "정식 버전에 붙여넣기"], "打開 HAIYI FX 完整版，點右上角「設定」→「行情金鑰」，貼上後儲存。": ["Open the full HAIYI FX app, tap Settings (top right) → Market data key, paste it and save.", "HAIYI FX 完全版を開き、右上の「設定」→「相場キー」に貼り付けて保存します。", "HAIYI FX 정식 버전을 열고 오른쪽 위 ‘설정’ → ‘시세 키’에 붙여넣고 저장합니다."], "替金鑰加密碼": ["Lock your key", "キーにパスワードを設定", "키에 비밀번호 설정"], "儲存時可以設定金鑰密碼，之後打開「行情金鑰」要先輸入密碼。": ["When saving you can set a key password; after that, opening Market data key asks for it first.", "保存時にキー用パスワードを設定できます。以後「相場キー」を開くときに入力が必要です。", "저장할 때 키 비밀번호를 설정할 수 있으며, 이후 ‘시세 키’를 열 때 먼저 입력해야 합니다."], "金鑰就像密碼": ["Treat your key like a password.", "キーはパスワードと同じです。", "키는 비밀번호와 같습니다."], "不要傳給別人，也不要貼到社群或群組。錄影或截圖時，請遮住金鑰、信箱和通知。如果外洩，到 Dashboard 重新產生一組。": ["Never send it to anyone or post it in social media or group chats. Hide the key, your email and notifications when recording or taking screenshots. If it leaks, generate a new one in the Dashboard.", "他人に送ったり、SNS やグループに貼ったりしないでください。録画やスクリーンショットではキー・メールアドレス・通知を隠してください。漏れた場合は Dashboard で再発行します。", "다른 사람에게 보내거나 SNS·단체방에 올리지 마세요. 녹화나 캡처할 때는 키, 이메일, 알림을 가리세요. 유출되면 Dashboard에서 새로 발급하세요."], "免費方案有每分鐘和每天的使用次數限制，實際以 Twelve Data 官方方案頁為準。": ["The free plan limits requests per minute and per day; see the official Twelve Data pricing page for current terms.", "無料プランには 1 分ごと・1 日ごとの利用回数制限があります。最新の条件は Twelve Data 公式の料金ページをご確認ください。", "무료 요금제는 분당·일일 요청 횟수 제한이 있으며, 실제 조건은 Twelve Data 공식 요금 페이지를 따릅니다."], "Twelve Data 官網": ["Twelve Data website", "Twelve Data 公式サイト", "Twelve Data 공식 사이트"], "官方註冊步驟": ["Official sign-up guide", "公式の登録手順", "공식 가입 안내"], "官方方案": ["Official plans", "公式プラン", "공식 요금제"], "教學影片準備中": ["Video coming soon", "解説動画は準備中です", "영상 준비 중"], "影片上線後會放在這裡，先照右邊 5 個步驟完成。": ["The video will appear here. For now, follow the 5 steps.", "動画は公開後ここに表示されます。まずは 5 つの手順で進めてください。", "영상이 공개되면 여기에 표시됩니다. 우선 5단계를 따라 하세요."], "看教學影片": ["Watch the video", "動画を見る", "영상 보기"], "基礎完成後，進入進階教學": ["Done with the basics? Move on to the advanced lessons.", "基礎が終わったら上級レッスンへ", "기초를 마쳤다면 고급 레슨으로"], "停損、復盤、K 線、均線、布林通道和回測，每一題都能實際操作。": ["Stop-losses, trade review, candles, moving averages, Bollinger Bands and backtesting, all hands-on.", "損切り・振り返り・ローソク足・移動平均・ボリンジャーバンド・バックテストを、すべて実際に操作できます。", "손절, 복기, 캔들, 이동평균, 볼린저 밴드, 백테스트를 모두 직접 해 볼 수 있습니다."], "前往進階教學": ["Go to advanced lessons", "上級レッスンへ", "고급 레슨으로"], "← 回基礎教學": ["← Back to basics", "← 基礎レッスンへ戻る", "← 기초 레슨으로"], "停損、看圖與回測": ["Stop-losses, charts and backtesting", "損切り・チャート・バックテスト", "손절, 차트, 백테스트"], "先決定最多虧多少，再學看 K 線、均線、布林通道，最後用回測檢查規則。建議先完成基礎教學。": ["Decide your maximum loss first, then learn candles, moving averages and Bollinger Bands, and finally test a rule with a backtest. Finishing the basics first is recommended.", "まず最大損失を決め、次にローソク足・移動平均・ボリンジャーバンドを学び、最後にバックテストでルールを確かめます。先に基礎レッスンを終えることをおすすめします。", "먼저 최대 손실을 정하고, 캔들·이동평균·볼린저 밴드를 배운 뒤 백테스트로 규칙을 확인합니다. 기초 레슨을 먼저 마치길 권합니다."], "基礎 {n}": ["Basics {n}", "基礎 {n}", "기초 {n}"], "進階 {n}": ["Advanced {n}", "上級 {n}", "고급 {n}"], "回進階教學": ["Back to advanced", "上級レッスンへ戻る", "고급 레슨으로"], "開始基礎教學": ["Start the basics", "基礎レッスンを始める", "기초 레슨 시작"], "進階教學｜HAIYI FX": ["Advanced lessons | HAIYI FX", "上級レッスン｜HAIYI FX", "고급 레슨 | HAIYI FX"]});
-Object.assign(I18N,{"下一課":["Next lesson","次の講座へ","다음 강좌"],"課程目錄": ["Courses", "講座一覧", "강좌 목록"], "看完 IG 課程，馬上練同一課": ["Watched the IG lesson? Practise the same one now", "IG の講座を見たら、同じ内容をすぐ練習", "IG 강좌를 봤다면 같은 내용을 바로 연습"], "每一課都和 HAIYI FX 的 IG 課程同名。選你剛看的那一課，一步一步操作一次，約 3 分鐘。全部使用虛擬資金，不影響任何真實帳戶。": ["Every lesson has the same name as a HAIYI FX Instagram lesson. Pick the one you just saw and walk through it step by step in about 3 minutes. Everything uses virtual money and never touches a real account.", "どの講座も HAIYI FX の Instagram 講座と同じ名前です。見たばかりの講座を選び、約 3 分で一歩ずつ操作します。すべて仮想資金で、実際の口座には影響しません。", "모든 강좌는 HAIYI FX 인스타그램 강좌와 이름이 같습니다. 방금 본 강좌를 골라 약 3분 동안 한 단계씩 해 보세요. 모두 가상 자금이며 실제 계좌에 영향이 없습니다."], "略過教學，逛 HAIYI 學院": ["Skip and browse HAIYI Academy", "スキップして HAIYI 学院へ", "건너뛰고 HAIYI 아카데미 둘러보기"], "IG 貼文寫的是哪一課，就點哪一課。不知道從哪開始，就從風險課 1 開始。": ["Tap the lesson named in the Instagram post. Not sure where to start? Start with Risk 1.", "Instagram の投稿に書かれた講座を選んでください。迷ったらリスク講座 1 から。", "인스타그램 게시물에 적힌 강좌를 누르세요. 어디서 시작할지 모르겠다면 리스크 강좌 1부터."], "先看懂四個名詞": ["Four terms to know first", "まず知っておきたい 4 つの用語", "먼저 알아 둘 네 가지 용어"], "外匯、點差、保證金、手數。練習時看不懂，可以回來這裡查。": ["Forex, spread, margin and lots. Come back here whenever a lesson uses a word you don't know.", "FX・スプレッド・証拠金・ロット。練習中にわからない言葉があれば、ここに戻って確認できます。", "외환, 스프레드, 증거금, 랏. 연습 중 모르는 말이 나오면 여기서 확인하세요."], "新手練習不需要金鑰": ["Not needed for beginner practice", "初心者練習ではキーは不要", "초보자 연습에는 키가 필요 없음"], "HAIYI FX 完整版目前是邀請制：要先用 Google 登入、填寫基本資料、同意條款，再輸入邀請碼。沒有邀請碼的話，先用這裡的新手練習就可以。": ["The full HAIYI FX app is invite-only for now: sign in with Google, fill in your basic details, accept the terms, then enter an invite code. Without a code, keep using this beginner practice.", "HAIYI FX 完全版は現在招待制です。Google でログインし、基本情報を入力して規約に同意した後、招待コードを入力します。招待コードがない場合は、この初心者練習をお使いください。", "HAIYI FX 정식 버전은 현재 초대제입니다. Google로 로그인하고 기본 정보를 입력한 뒤 약관에 동의하고 초대 코드를 입력합니다. 초대 코드가 없다면 이 초보자 연습을 이용하세요."], "登入 HAIYI FX 完整版後，點右上角「設定」→「行情金鑰」，貼上後儲存。": ["After signing in to the full HAIYI FX app, tap Settings (top right) → Market data key, paste it and save.", "HAIYI FX 完全版にログインしたら、右上の「設定」→「相場キー」に貼り付けて保存します。", "HAIYI FX 정식 버전에 로그인한 뒤 오른쪽 위 ‘설정’ → ‘시세 키’에 붙여넣고 저장합니다."], "本網站使用 Google Analytics 統計瀏覽次數和使用的頁面，用來改善教學內容；不會收集姓名或 Email。練習紀錄只存在你的裝置。": ["This site uses Google Analytics to count visits and the pages used, to improve the lessons; it does not collect your name or email. Your practice record stays on your device.", "本サイトは教材改善のため Google Analytics で閲覧数と利用ページを集計しています。氏名やメールアドレスは収集しません。練習記録はお使いの端末にのみ保存されます。", "이 사이트는 교육 내용 개선을 위해 Google Analytics로 방문 수와 이용 페이지를 집계하며, 이름이나 이메일은 수집하지 않습니다. 연습 기록은 사용자 기기에만 저장됩니다."], "開始練習": ["Start practice", "練習を始める", "연습 시작"], "看全部課程": ["See all lessons", "すべての講座を見る", "전체 강좌 보기"], "你點的練習目前還沒有內容。可以先回學院閱讀筆記，或從課程目錄挑一課。": ["This practice isn't ready yet. Read the notes in the Academy, or pick a lesson from the course list.", "この練習はまだ準備中です。学院でノートを読むか、講座一覧から選んでください。", "이 연습은 아직 준비 중입니다. 아카데미에서 노트를 읽거나 강좌 목록에서 골라 보세요."], "風險課": ["Risk", "リスク講座", "리스크 강좌"], "K 線課": ["Candles", "ローソク足講座", "캔들 강좌"], "工具課": ["Tools", "ツール講座", "도구 강좌"], "風險課 {n}": ["Risk {n}", "リスク講座 {n}", "리스크 강좌 {n}"], "K 線課 {n}": ["Candles {n}", "ローソク足講座 {n}", "캔들 강좌 {n}"], "工具課 {n}": ["Tools {n}", "ツール講座 {n}", "도구 강좌 {n}"], "{n} 課": ["{n} lessons", "{n} 講", "{n}강"], "看課程目錄": ["See the course list", "講座一覧を見る", "강좌 목록 보기"], "第一次來？從{c}開始": ["New here? Start with {c}", "はじめての方は {c} から", "처음이라면 {c}부터"], "接著練：{c}": ["Continue: {c}", "続き：{c}", "이어서: {c}"], "回課程目錄": ["Back to courses", "講座一覧へ戻る", "강좌 목록으로"], "第一次來？從這一課開始": ["New here? Start with this lesson", "はじめての方はこの講座から", "처음이라면 이 강좌부터"], "虛擬資金": ["Virtual money", "仮想資金", "가상 자금"]});
+Object.assign(I18N,{"下一課":["Next lesson","次の講座へ","다음 강좌"],"課程目錄": ["Courses", "講座一覧", "강좌 목록"], "看完 IG 課程，馬上練同一課": ["Watched the IG lesson? Practise the same one now", "IG の講座を見たら、同じ内容をすぐ練習", "IG 강좌를 봤다면 같은 내용을 바로 연습"], "每一課都和 HAIYI FX 的 IG 課程同名。選你剛看的那一課，一步一步操作一次，約 3 分鐘。全部使用虛擬資金，不影響任何真實帳戶。": ["Every lesson has the same name as a HAIYI FX Instagram lesson. Pick the one you just saw and walk through it step by step in about 3 minutes. Everything uses virtual money and never touches a real account.", "どの講座も HAIYI FX の Instagram 講座と同じ名前です。見たばかりの講座を選び、約 3 分で一歩ずつ操作します。すべて仮想資金で、実際の口座には影響しません。", "모든 강좌는 HAIYI FX 인스타그램 강좌와 이름이 같습니다. 방금 본 강좌를 골라 약 3분 동안 한 단계씩 해 보세요. 모두 가상 자금이며 실제 계좌에 영향이 없습니다."], "略過教學，逛 HAIYI 學院": ["Skip and browse HAIYI Academy", "スキップして HAIYI 学院へ", "건너뛰고 HAIYI 아카데미 둘러보기"], "IG 貼文寫的是哪一課，就點哪一課。不知道從哪開始，就從風險課 1 開始。": ["Tap the lesson named in the Instagram post. Not sure where to start? Start with Risk 1.", "Instagram の投稿に書かれた講座を選んでください。迷ったらリスク講座 1 から。", "인스타그램 게시물에 적힌 강좌를 누르세요. 어디서 시작할지 모르겠다면 리스크 강좌 1부터."], "先看懂四個名詞": ["Four terms to know first", "まず知っておきたい 4 つの用語", "먼저 알아 둘 네 가지 용어"], "外匯、點差、保證金、手數。練習時看不懂，可以回來這裡查。": ["Forex, spread, margin and lots. Come back here whenever a lesson uses a word you don't know.", "FX・スプレッド・証拠金・ロット。練習中にわからない言葉があれば、ここに戻って確認できます。", "외환, 스프레드, 증거금, 랏. 연습 중 모르는 말이 나오면 여기서 확인하세요."], "新手練習不需要金鑰": ["Not needed for beginner practice", "初心者練習ではキーは不要", "초보자 연습에는 키가 필요 없음"], "HAIYI FX 完整版目前是邀請制：要先用 Google 登入、填寫基本資料、同意條款，再輸入邀請碼。沒有邀請碼的話，先用這裡的新手練習就可以。": ["The full HAIYI FX app is invite-only for now: sign in with Google, fill in your basic details, accept the terms, then enter an invite code. Without a code, keep using this beginner practice.", "HAIYI FX 完全版は現在招待制です。Google でログインし、基本情報を入力して規約に同意した後、招待コードを入力します。招待コードがない場合は、この初心者練習をお使いください。", "HAIYI FX 정식 버전은 현재 초대제입니다. Google로 로그인하고 기본 정보를 입력한 뒤 약관에 동의하고 초대 코드를 입력합니다. 초대 코드가 없다면 이 초보자 연습을 이용하세요."], "登入 HAIYI FX 完整版後，點右上角「設定」→「行情金鑰」，貼上後儲存。": ["After signing in to the full HAIYI FX app, tap Settings (top right) → Market data key, paste it and save.", "HAIYI FX 完全版にログインしたら、右上の「設定」→「相場キー」に貼り付けて保存します。", "HAIYI FX 정식 버전에 로그인한 뒤 오른쪽 위 ‘설정’ → ‘시세 키’에 붙여넣고 저장합니다."], "本網站使用 Google Analytics 統計瀏覽次數和使用的頁面，用來改善教學內容；不會收集姓名或 Email。練習紀錄只存在你的裝置。": ["This site uses Google Analytics to count visits and the pages used, to improve the lessons; it does not collect your name or email. Your practice record stays on your device.", "本サイトは教材改善のため Google Analytics で閲覧数と利用ページを集計しています。氏名やメールアドレスは収集しません。練習記録はお使いの端末にのみ保存されます。", "이 사이트는 교육 내용 개선을 위해 Google Analytics로 방문 수와 이용 페이지를 집계하며, 이름이나 이메일은 수집하지 않습니다. 연습 기록은 사용자 기기에만 저장됩니다."], "開始練習": ["Start practice", "練習を始める", "연습 시작"], "看全部課程": ["See all lessons", "すべての講座を見る", "전체 강좌 보기"], "你點的練習目前還沒有內容。可以先回學院閱讀筆記，或從課程目錄挑一課。": ["This practice isn't ready yet. Read the notes in the Academy, or pick a lesson from the course list.", "この練習はまだ準備中です。学院でノートを読むか、講座一覧から選んでください。", "이 연습은 아직 준비 중입니다. 아카데미에서 노트를 읽거나 강좌 목록에서 골라 보세요."], "風險課": ["Risk", "リスク講座", "리스크 강좌"], "K 線課": ["Candles", "ローソク足講座", "캔들 강좌"], "工具課": ["Tools", "ツール講座", "도구 강좌"], "風險課 {n}": ["Risk {n}", "リスク講座 {n}", "리스크 강좌 {n}"], "K 線課 {n}": ["Candles {n}", "ローソク足講座 {n}", "캔들 강좌 {n}"], "工具課 {n}": ["Tools {n}", "ツール講座 {n}", "도구 강좌 {n}"], "{n} 課": ["{n} lessons", "{n} 講", "{n}강"], "看課程目錄": ["See the course list", "講座一覧を見る", "강좌 목록 보기"], "第一次來？從 {c} 開始": ["New here? Start with {c}", "はじめての方は {c} から", "처음이라면 {c}부터"], "接著練：{c}": ["Continue: {c}", "続き：{c}", "이어서: {c}"], "回課程目錄": ["Back to courses", "講座一覧へ戻る", "강좌 목록으로"], "第一次來？從這一課開始": ["New here? Start with this lesson", "はじめての方はこの講座から", "처음이라면 이 강좌부터"], "虛擬資金": ["Virtual money", "仮想資金", "가상 자금"]});
 Object.assign(I18N,{"每一課都一步一步帶你操作一次，約 3 分鐘。全部使用虛擬資金，不影響任何真實帳戶。":["Each lesson walks you through it step by step in about 3 minutes. Everything uses virtual money and never touches a real account.","どの講座も約 3 分で一歩ずつ操作します。すべて仮想資金で、実際の口座には影響しません。","모든 강좌는 약 3분 동안 한 단계씩 함께 해 봅니다. 모두 가상 자금이며 실제 계좌에 영향이 없습니다."],"選一課開始練。不知道從哪開始，就從風險課 1 開始。":["Pick a lesson to practise. Not sure where to start? Start with Risk 1.","講座を選んで練習しましょう。迷ったらリスク講座 1 から。","강좌를 골라 연습하세요. 어디서 시작할지 모르겠다면 리스크 강좌 1부터."],"你要練的這一課":["Your lesson","今回の講座","연습할 강좌"]});
+Object.assign(I18N,{"透過 100% 虛擬資金與模擬行情，一步步學會點差、保證金與停損計算。沒有真實交易，也沒有投資明牌。":["Learn spreads, margin and stop-loss maths step by step with 100% virtual money and simulated prices. No real trading, and no stock tips.","100% 仮想資金とシミュレーション相場で、スプレッド・証拠金・損切りの計算を一歩ずつ学べます。実際の取引も、投資の推奨もありません。","100% 가상 자금과 모의 시세로 스프레드, 증거금, 손절 계산을 한 단계씩 배워 보세요. 실제 거래도, 종목 추천도 없습니다."],"立即開始練習":["Start practising","今すぐ練習","지금 연습 시작"],"模擬本金":["Virtual balance","仮想資金","가상 원금"],"商品":["Symbol","銘柄","상품"],"最多虧":["Max loss","最大損失","최대 손실"],"手數":["Lots","ロット","랏"],"時間":["Time","時間","시간"],"點差":["Spread","スプレッド","스프레드"],"{n} 點":["{n} pips","{n} pips","{n} 핍"],"預估最大風險 {v}":["Est. max risk {v}","想定最大リスク {v}","예상 최대 위험 {v}"],"影片上線後會放在這裡，先照這 5 個步驟完成。":["The video will appear here. For now, follow these 5 steps.","動画は公開後ここに表示されます。まずはこの 5 ステップで進めてください。","영상은 공개 후 여기에 표시됩니다. 먼저 이 5단계를 따라 하세요."],"選單":["Menu","メニュー","메뉴"],"關閉":["Close","閉じる","닫기"]});
 /* ================= 情境資料 ================= */
 let SC=[];
 const OLD_LABS={forex:'spread-margin',candle:'candle',bb:'bollinger',ma:'ma-cross',backtest:'backtest',draw:'',history:'',quotes:''};  // 舊進階工具深連結 → 新練習題
@@ -680,18 +782,25 @@ const introSeen=()=>{try{return !!localStorage.getItem(INTRO_KEY)}catch(_){retur
 const markIntro=()=>{try{localStorage.setItem(INTRO_KEY,'1')}catch(_){}};
 
 /* ================= 首頁 ================= */
+// 建議下一課的重點數字：本金、商品，以及這一課要填的最多虧／手數
+function facts(s){const w=k=>{const x=s.steps.find(st=>st.waitFor.startsWith(k+':'));return x?x.waitFor.split(':')[1]:null};
+  const risk=w('risk'),lots=w('lots'),c=PAIRS[s.pair],f=[[t('模擬本金'),fm(s.balance||1000).replace('.00','')],[t('商品'),s.pair]];
+  if(risk)f.push([t('最多虧'),fm(+risk).replace('.00','')]);else if(c)f.push([t('點差'),t('{n} 點',{n:f1(c.spread/c.pip)})]);
+  f.push(lots?[t('手數'),lots+' '+t('手')]:[t('時間'),t('約 3 分鐘')]);
+  return`<div class="facts">${f.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`}
 let freePair='EUR/USD';
 function renderHome(){
   const done=loadDone();
-  const card=s=>{const ok=!!done[s.id];return`<article class="stepCard${ok?' done':''}"><div class="cTop"><span class="code">${esc(lessonNo(s))}</span>${ok?`<span class="doneTag">${svg(IC.check)}${esc(t('已完成'))}</span>`:''}</div>
-    <h3>${esc(tx(s.title))}</h3><p>${esc(tx(s.learn)||'')}</p><div class="meta"><span>${esc(s.pair)}</span><span>${esc(t('約 3 分鐘'))}</span></div>
-    <a class="btn${ok?'':' pri'}" href="#lab=${encodeURIComponent(s.id)}">${esc(t(ok?'再練一次':'開始練習'))}</a></article>`};
+  const nx=SC.find(s=>!done[s.id]);
+  const card=s=>{const ok=!!done[s.id],isN=s===nx;return`<article class="stepCard${ok?' done':''}${isN?' next':''}"><div class="cTop"><span class="code">${esc(lessonNo(s))}</span>${ok?`<span class="doneTag">${svg(IC.check)}${esc(t('已完成'))}</span>`:`<span class="meta">${esc(s.pair)}・${esc(t('約 3 分鐘'))}</span>`}</div>
+    <h3>${esc(tx(s.title))}</h3><p>${esc(tx(s.learn)||'')}</p>${isN?facts(s):''}${ok?`<div class="meta"><span>${esc(s.pair)}</span><span>${esc(t('約 3 分鐘'))}</span></div>`:''}
+    <a class="btn${ok?'':isN?' pri':''}" href="#lab=${encodeURIComponent(s.id)}">${esc(t(ok?'再練一次':isN?'立即開始練習':'開始練習'))}</a></article>`};
   $('#courseList').innerHTML=COURSES.map(([k,n])=>{const l=SC.filter(s=>crs(s)===k);return l.length?`<div class="course" data-c="${k}"><h3>${esc(t(n))}<small>${esc(t('{n} 課',{n:l.length}))}</small></h3><div class="steps">${l.map(card).join('')}</div></div>`:''}).join('');
   const next=SC.find(s=>!done[s.id]),c=$('#ctaStart');
   if(!next){c.textContent=t('看課程目錄');c.href='#courses'}
-  else{c.textContent=next===SC[0]?t('第一次來？從{c}開始',{c:lessonNo(next)}):t('接著練：{c}',{c:lessonNo(next)});c.href='#lab='+encodeURIComponent(next.id)}
+  else{c.textContent=next===SC[0]?t('第一次來？從 {c} 開始',{c:lessonNo(next)}):t('接著練：{c}',{c:lessonNo(next)});c.href='#lab='+encodeURIComponent(next.id)}
   $('#keyVideo').innerHTML=KEY_VIDEO?`<a class="btn pri" href="${esc(KEY_VIDEO)}" target="_blank" rel="noopener noreferrer">${esc(t('看教學影片'))}</a>`
-    :`<div><div class="play"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 7l8 5-8 5z"/></svg></div><b>${esc(t('教學影片準備中'))}</b><p>${esc(t('影片上線後會放在這裡，先照右邊 5 個步驟完成。'))}</p></div>`;
+    :`<div><div class="play"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 7l8 5-8 5z"/></svg></div><b>${esc(t('教學影片準備中'))}</b><p>${esc(t('影片上線後會放在這裡，先照這 5 個步驟完成。'))}</p></div>`;
   $('#freePairs').innerHTML=Object.keys(PAIRS).map(p=>`<button class="chip" type="button" data-p="${p}" aria-pressed="${p===freePair}">${p}</button>`).join('');
   $('#freeGo').href='#free='+encodeURIComponent(freePair);
   $('#levTbl').innerHTML=`<thead><tr><th>${esc(t('商品'))}</th><th>${esc(t('槓桿'))}</th><th>${esc(t('保證金比例'))}</th><th>${esc(t('0.01 手保證金'))}</th><th>${esc(t('0.01 手每點'))}</th></tr></thead><tbody>`+
@@ -784,6 +893,7 @@ updTicket.soft=function(){
   const okSL=sl.set&&!sl.pending&&!sl.bad,okTP=tp.set&&!tp.pending&&!tp.bad;
   $('#sMaxL').textContent=okSL?fm(sl.amt):sl.set?'—':t('未設停損：虧損沒有上限');
   $('#sMaxL').className=okSL?'':'dn';
+  const pill=$('#slRisk');pill.hidden=!okSL;if(okSL)pill.textContent=t('預估最大風險 {v}',{v:fm(-sl.amt)});
   $('#sMaxP').textContent=okTP?fm(tp.amt):t('未設');
   $('#sRR').textContent=okSL&&okTP?'1 : '+(tp.amt/sl.amt).toFixed(2):'—';
   const risk=okSL?sl.amt/R.bal*100:null,rb=$('#sRiskBox');rb.classList.toggle('riskW',risk!=null&&risk>2&&risk<=5);rb.classList.toggle('riskR',risk!=null&&risk>5);
@@ -877,9 +987,11 @@ $('#btnSpeed').onclick=()=>{R.speed=R.speed===1?2:1;$('#btnSpeed').textContent=R
 $('#posBody').addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(!b)return;const p=R.pos.find(x=>x.id===+b.dataset.close);if(!p)return;closePos(p,closePx(p),'manual');render();gEvent('close')});
 
 /* ---- 畫面 ---- */
+function flashPx(id,txt,v){const el=$(id);if(!el)return;const o=+el.dataset.v;el.textContent=txt;el.dataset.v=v;if(o&&o!==v){el.classList.remove('flashUp','flashDn');void el.offsetWidth;el.classList.add(v>o?'flashUp':'flashDn');clearTimeout(el._f);el._f=setTimeout(()=>el.classList.remove('flashUp','flashDn'),300)}}
 function render(){
   if(!R)return;const c=PAIRS[R.pair],a=acct();
   $('#qPair').textContent=R.pair;$('#qTf').textContent=R.sc?R.sc.tf:'M15';$('#qBid').textContent=fp(R.pair,bid());$('#qAsk').textContent=fp(R.pair,ask());
+  $('#ctPair').textContent=R.pair;$('#ctTf').textContent=R.sc?R.sc.tf:'M15';flashPx('#pxBid',fp(R.pair,bid()),bid());flashPx('#pxAsk',fp(R.pair,ask()),ask());$('#accSp').textContent=t('{n} 點',{n:f1(c.spread/c.pip)});
   $('#qSpread').textContent=t('點差 {n} 點',{n:f1(c.spread/c.pip)});
   $('#accBal').textContent=fm(R.bal);$('#accEq').textContent=fm(a.eq);
   const fl=$('#accFl');fl.textContent=fm(a.fl);fl.className=sgn(a.fl);
@@ -1036,10 +1148,10 @@ function startFree(p){stopAll();newRun('free',PAIRS[p]?p:'EUR/USD');$('#modeTag'
 let introSc=null,introIG=false;
 function showIntro(sc,fromIG){introSc=sc;introIG=fromIG;markIntro();
   $('#inFrom').textContent=t(fromIG?'你要練的這一課':'第一次來？從這一課開始');
-  $('#inTitle').textContent=lessonNo(sc)+'・'+tx(sc.title);$('#inLearn').textContent=tx(sc.learn)||'';
+  $('#inCode').textContent=lessonNo(sc);$('#inCode').dataset.c=crs(sc);$('#inTitle').textContent=tx(sc.title);$('#inLearn').textContent=tx(sc.learn)||'';
   $('#inMeta').innerHTML=[sc.pair,t('約 3 分鐘'),t('虛擬資金')].map(x=>`<span>${esc(x)}</span>`).join('');
   $('#inStart').href='#lab='+encodeURIComponent(sc.id);const d=$('#introDlg');if(!d.open)d.showModal()}
-$('#introDlg').addEventListener('click',e=>{if(e.target.closest('a'))$('#introDlg').close()});
+$('#introDlg').addEventListener('click',e=>{const d=$('#introDlg');if(e.target.closest('a')||e.target===d)d.close()});$('#inX').onclick=()=>$('#introDlg').close();
 $('#introDlg').addEventListener('close',()=>{introSc=null});
 $('#inList').onclick=()=>{$('#introDlg').close();$('#courses').scrollIntoView({block:'start'})};
 function route(){
@@ -1060,7 +1172,12 @@ $('#btnExit').onclick=()=>{const b=R&&R.sc?safeBack():null;if(b)location.href=b;
 $('#btnRestart').onclick=()=>{if(R.sc)startLesson(R.sc);else startFree(R.pair)};
 $('#missDlg').addEventListener('click',e=>{if(e.target.closest('a'))$('#missDlg').close()});
 window.addEventListener('hashchange',route);
-$('#lang').innerHTML=LANGS.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');$('#lang').value=L;
+const LSHORT={'zh-TW':'繁中','en':'EN','ja':'日本語','ko':'한국어'};
+function langOpts(){const sh=innerWidth<=820,v=$('#lang').value||L;$('#lang').innerHTML=LANGS.map(x=>`<option value="${x[0]}">${sh?LSHORT[x[0]]:x[1]}</option>`).join('');$('#lang').value=v}
+langOpts();$('#lang').value=L;matchMedia('(max-width:820px)').addEventListener('change',langOpts);
+$('#menuBtn').onclick=()=>{const n=$('#nav'),o=!n.classList.contains('open');n.classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',o)};
+$('#navLinks').addEventListener('click',()=>{$('#nav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')});
+document.addEventListener('click',e=>{if(!e.target.closest('#nav')){$('#nav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}});
 $('#lang').onchange=()=>{L=$('#lang').value;try{localStorage.setItem(LKEY,L)}catch(_){}applyI18n();if(introSc)showIntro(introSc,introIG);if($('#sim').hidden)renderHome();else{const st=R&&R.sc;if(st){$('#simTitle').textContent=lessonNo(st)+'・'+tx(st.title);$('#modeTag').textContent=t('教學模式｜虛擬資金')}else{$('#modeTag').textContent=t('自由練習｜虛擬資金');$('#simTitle').textContent=t('自由練習')+'・'+R.pair}updTicket();render();playBtn();if(curStep())gShow()}};
 applyI18n();playBtn();
 fetch('./scenarios.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{SC=Array.isArray(d)?d:[];route()}).catch(()=>{SC=[];route()});
