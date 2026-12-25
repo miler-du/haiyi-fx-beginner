@@ -41,7 +41,7 @@ async function drive(p){const steps=await p.evaluate(()=>R.sc.steps.map(s=>s.wai
  for(const [u,exp] of [['index.html?c=risk1','risk-stop'],['index.html?c=risk2','spread-margin'],['index.html#c=kline1','candle'],['index.html?c=tool1','backtest'],['index.html?c=RISK3','stop-loss']]){
    const c=await ctx(b,'portrait','zh-TW',true);const p=await c.newPage();await p.goto(B+u);await p.waitForTimeout(800);
    const st=await p.evaluate(()=>({open:$('#introDlg').open,from:$('#inFrom').textContent,start:$('#inStart').getAttribute('href'),url:location.pathname+location.search+location.hash}));
-   ok('短網址 '+u,st.open&&st.start==='#lab='+exp&&st.from.includes('IG')&&!/c=/.test(st.url),JSON.stringify(st));
+   ok('短網址 '+u,st.open&&st.start==='#lab='+exp&&st.from==='你要練的這一課'&&!/c=/.test(st.url),JSON.stringify(st));
    if(u.endsWith('risk1'))await p.screenshot({path:OUT+'ig-risk1-portrait.png'});await c.close()}
  {const c=await ctx(b,'portrait','zh-TW',true);const p=await c.newPage();await p.goto(B+'index.html?c=zzz9');await p.waitForTimeout(700);ok('錯的代號顯示製作中',await p.evaluate(()=>$('#missDlg').open));await c.close()}
  // 3. 風險課 1 整題（四種語言，手機直向）＋三種畫面
