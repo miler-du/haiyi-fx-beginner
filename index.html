@@ -285,12 +285,14 @@ details.more summary{min-height:44px;display:flex;align-items:center;color:var(-
 @media (max-width:980px){.quote{display:none}}
 .qBox{display:none!important}
 @media (min-width:981px){.chartTag{display:none}}
-@media (max-width:980px){body:has(#sim:not([hidden])) .top{display:none}body:has(#sim:not([hidden])) .simBar{top:0}}
+@media (max-width:980px){body:has(#sim:not([hidden])) .top{display:none}body:has(#sim:not([hidden])) .simBar{top:0;background:var(--bg-canvas);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 /* ---------- 引導卡 ---------- */
 #guide[hidden]{display:none}
-.gRing{position:fixed;z-index:40;border-radius:12px;box-shadow:0 0 0 3px var(--brand-cyan),0 0 0 9999px rgba(6,9,19,.58);pointer-events:none;transition:all .25s ease}
-.gCard{position:fixed;z-index:41;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 20px));background:var(--bg-surface-2);border:1px solid var(--border-default);border-left:3px solid var(--brand-cyan);border-radius:var(--radius-md);padding:12px 14px;box-shadow:var(--shadow-modal);animation:fadeIn .18s ease}
+.gRing{position:fixed;z-index:40;border-radius:12px;box-shadow:0 0 0 3px var(--brand-cyan),0 0 0 9999px rgba(6,9,19,.58);pointer-events:none;left:0;top:0;will-change:transform;transition:box-shadow .15s ease}
+.gRing.ok{box-shadow:0 0 0 3px var(--candle-up),0 0 0 9999px rgba(6,9,19,.58)}
+.gCard{position:fixed;z-index:41;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 20px));background:var(--bg-surface-2);border:1px solid var(--border-default);border-left:3px solid var(--brand-cyan);border-radius:var(--radius-md);padding:12px 14px;box-shadow:var(--shadow-modal);animation:fadeIn .18s ease;transition:opacity .16s ease}
+.gCard.moving{opacity:0;pointer-events:none}.gCard.moving *{pointer-events:none}
 .gCard{pointer-events:none}.gCard button,.gCard a,.gCard input,.gCard select{pointer-events:auto}
 .gCard .gStep{font-size:var(--text-micro);color:var(--brand-cyan);font-weight:700}
 .gCard p{margin:4px 0 10px;font-size:14px;line-height:1.5}
@@ -1063,23 +1065,37 @@ function gShow(){
   $('#gNext').hidden=st.waitFor!=='next';R.stepBase=R.mark!=null?R.mark:R.idx;R.mark=null;R.pickBase=R.pick;
   const q=$('#gQuiz');if(st.quiz){q.innerHTML=st.quiz.choices.map((c,i)=>`<button type="button" data-q="${i}">${esc(tx(c))}</button>`).join('');q.hidden=false}else{q.innerHTML='';q.hidden=true}
   const ga=$('#gAct');ga.hidden=st.waitFor!=='backtest';if(!ga.hidden)ga.textContent=t('跑回測');
-  const el=$(st.highlight);if(el){const r=el.getBoundingClientRect();if(innerWidth<981||r.bottom>innerHeight-40||r.top<60)el.scrollIntoView({block:'center',behavior:'smooth'})}
-  setTimeout(gPlace,320);gPlace();
+  $('#gRing').classList.remove('ok');
+  const el=$(st.highlight);if(el&&needScroll(el)){$('#gCard').classList.add('moving');el.scrollIntoView({block:'center',behavior:'smooth'})}
+  gPlace();
   if(/^(lots|side|slAmount|slPrice):/.test(st.waitFor))setTimeout(()=>gEvent('show'),60);
 }
-function gPlace(){
-  const st=curStep();if(!st||$('#guide').hidden)return;const el=$(st.highlight),ring=$('#gRing'),card=$('#gCard');if(!el)return;
-  const r=el.getBoundingClientRect(),p=6;Object.assign(ring.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+p*2+'px',height:r.height+p*2+'px'});
-  const land=matchMedia('(orientation:landscape) and (max-height:500px)').matches;
-  if(land){card.style.top='auto';card.style.bottom='10px';return}
-  const ch=card.offsetHeight||150,below=innerHeight-r.bottom,above=r.top;
-  if(below>=ch+24){card.style.top=Math.min(innerHeight-ch-12,r.bottom+14)+'px';card.style.bottom='auto'}
-  else if(above>=ch+24){card.style.top=Math.max(12,r.top-ch-14)+'px';card.style.bottom='auto'}
-  else if(r.top+r.height/2>innerHeight/2){card.style.top='12px';card.style.bottom='auto'}   // 放不下時，放到目標的另一半畫面，不擋住按鈕
-  else{card.style.top='auto';card.style.bottom='12px'}
-  const top=parseFloat(card.style.top);if(card.style.top!=='auto'&&(top<8||top>innerHeight-ch-8)){card.style.top='auto';card.style.bottom='12px'}
-}
-setInterval(gPlace,400);window.addEventListener('scroll',gPlace,{passive:true});
+// 目標完整在畫面內、而且上方或下方放得下說明卡，就不捲動
+function needScroll(el){const r=el.getBoundingClientRect(),top=innerWidth<981?8:116,ch=$('#gCard').offsetHeight||150;
+  if(r.top<top||r.bottom>innerHeight-8)return true;if(matchMedia('(orientation:landscape) and (max-height:500px)').matches)return false;
+  return innerHeight-r.bottom<ch+24&&r.top-top<ch+24}
+// 說明卡要放的位置：{top} 或 {bottom}
+function cardSpot(r,ch){if(matchMedia('(orientation:landscape) and (max-height:500px)').matches)return{bottom:10,side:r.left+r.width/2>innerWidth/2?'left':'right'};   // 橫向：放在目標的另一邊
+  const below=innerHeight-r.bottom,above=r.top;let top=null;
+  if(below>=ch+24)top=Math.min(innerHeight-ch-12,r.bottom+14);
+  else if(above>=ch+24)top=Math.max(12,r.top-ch-14);
+  else if(r.top+r.height/2>innerHeight/2)top=12;   // 放不下時，放到目標的另一半畫面，不擋住按鈕
+  if(top==null||top<8||top>innerHeight-ch-8)return{bottom:12};return{top}}
+// 引導框每一格畫面都貼著目標；畫面在動時說明卡先淡出，停下來才放到新位置（不會跳）
+const G2={raf:0,key:'',moved:0};
+function gPlace(){if(!G2.raf)G2.raf=requestAnimationFrame(gTick)}
+function gTick(now){G2.raf=0;const st=curStep();if(!st||$('#guide').hidden)return;const el=$(st.highlight),ring=$('#gRing'),card=$('#gCard');if(!el)return;
+  const r=el.getBoundingClientRect(),p=6,key=[r.left,r.top,r.width,r.height,innerWidth,innerHeight].map(Math.round).join();
+  if(key!==G2.key){G2.key=key;G2.moved=now;ring.style.transform=`translate(${r.left-p}px,${r.top-p}px)`;ring.style.width=r.width+p*2+'px';ring.style.height=r.height+p*2+'px'}
+  const sp=cardSpot(r,card.offsetHeight||150),cur=card.style.top!=='auto'&&card.style.top?{top:parseFloat(card.style.top)}:{bottom:parseFloat(card.style.bottom)||12};
+  const far=sp.top!=null?(cur.top==null||Math.abs(cur.top-sp.top)>40):cur.bottom==null;
+  const still=now-G2.moved>90;
+  const side=sp.side||'';if(card.dataset.side!==side){card.dataset.side=side;card.style.left=side==='left'?'10px':'';card.style.right=side==='left'?'auto':''}
+  if(still||!far){if(sp.top!=null){card.style.top=sp.top+'px';card.style.bottom='auto'}else{card.style.top='auto';card.style.bottom=sp.bottom+'px'}if(still)card.classList.remove('moving')}
+  else card.classList.add('moving');
+  if(now-G2.moved<1000||card.classList.contains('moving'))G2.raf=requestAnimationFrame(gTick)}
+document.addEventListener('scroll',gPlace,{passive:true,capture:true});   // 也接住圖表區、下單區自己的捲動
+['pointerup','input','change','keyup','transitionend'].forEach(e=>document.addEventListener(e,gPlace,{passive:true}));
 function gHint(m){const h=$('#gHint');h.textContent=m;h.hidden=false;gPlace()}
 function gDone(){R.step++;if(R.step>=R.sc.steps.length){$('#guide').hidden=true;finish();return}gShow()}
 function gEvent(kind){
@@ -1101,7 +1117,7 @@ function gEvent(kind){
   else if(k==='advance')ok=R.idx-R.stepBase>=+arg;
   else if(k==='close')ok=kind==='close'&&!R.pos.length;
   else if(k==='closed')ok=!R.pos.length&&R.hist.length>0;
-  if(ok){R.mark=R.idx;setTimeout(gDone,k==='open'||k==='closed'||k==='close'?450:250);return}
+  if(ok){R.mark=R.idx;$('#gRing').classList.add('ok');setTimeout(gDone,k==='open'||k==='closed'||k==='close'?300:140);return}
   // 做錯時提示（不自動跳過）
   if(st.hint&&((k==='lots'&&kind==='lots')||(k==='side'&&kind==='side')||(k==='slAmount'&&kind==='sl'&&tk.sl.mode!=='amount')||(k==='slPrice'&&kind==='sl'&&tk.sl.mode!=='price')))gHint(tx(st.hint));
   if(k==='closed'&&kind==='close'&&R.pos.length===0)setTimeout(gDone,450);
