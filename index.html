@@ -112,7 +112,10 @@ button{cursor:pointer;touch-action:manipulation}
 .stepCard p{margin:0;color:var(--text-secondary);font-size:var(--text-body)}
 .stepCard p b{color:var(--brand-cyan);font-weight:600}
 .stepCard .meta{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--text-muted);font-size:var(--text-micro);margin-top:auto;padding-top:4px}
-.stepCard .btn{margin-top:8px;width:100%}
+.stepCard .btn{margin-top:auto;width:100%}
+.stepCard .meta+.btn{margin-top:8px}
+.stepCard>p+.btn,.stepCard>.facts+.btn{margin-top:auto}
+.stepCard .facts{margin-bottom:8px}
 .stepCard.next{border:1.5px solid var(--brand-cyan)}
 .stepCard.done{opacity:.88}
 .code{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:var(--radius-pill);font-size:var(--text-micro);font-weight:700;color:var(--brand-cyan);background:var(--brand-cyan-bg);width:max-content;white-space:nowrap}
@@ -122,8 +125,8 @@ button{cursor:pointer;touch-action:manipulation}
 .doneTag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:var(--radius-pill);background:var(--status-success-bg);color:var(--status-success);font-size:var(--text-micro);font-weight:700}
 .doneTag .ic{width:14px;height:14px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 0}
-.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;background:var(--bg-surface-2);border-radius:var(--radius-xs);padding:8px 10px;min-width:0}
-.facts small{color:var(--text-muted);font-size:var(--text-micro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.facts div{display:flex;flex-direction:column;gap:2px;background:var(--bg-surface-2);border-radius:var(--radius-xs);padding:8px 10px;min-width:0}
+.facts small{color:var(--text-muted);font-size:var(--text-micro);line-height:1.3}
 .facts b{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* ---------- 四個名詞 ---------- */
